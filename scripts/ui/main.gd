@@ -7,13 +7,15 @@ const MapView := preload("res://scripts/ui/map_view.gd")
 const MapOverlay := preload("res://scripts/ui/map_overlay.gd")
 const BudgetPanel := preload("res://scripts/ui/budget_panel.gd")
 const EconomyPanel := preload("res://scripts/ui/economy_panel.gd")
+const CabinetScreen := preload("res://scripts/ui/cabinet_screen.gd")
+const Politics := preload("res://scripts/sim/politics.gd")
 const Cal := preload("res://scripts/sim/calendar.gd")
 const Budget := preload("res://scripts/sim/budget.gd")
 
 const MINISTRIES := [
 	["economy", "Gospodarka", true], ["budget", "Budżet i finanse", true],
 	["nbp", "Bank centralny", false], ["energy", "Energia", false], ["trade", "Handel", false],
-	["society", "Społeczeństwo", false], ["parliament", "Parlament", false], ["cabinet", "Rząd", false],
+	["society", "Społeczeństwo", false], ["parliament", "Parlament", false], ["cabinet", "Rząd", true],
 	["media", "Media i sondaże", false], ["diplomacy", "Dyplomacja", false], ["army", "Wojsko", false],
 	["services", "Służby", false],
 ]
@@ -62,10 +64,36 @@ func _ready() -> void:
 	Game.speed_changed.connect(_on_speed)
 	Game.news_added.connect(_update_news)
 	Game.budget_changed.connect(_update_kpis)
+	Game.government_changed.connect(_update_kpis)
 	_update_date()
 	_update_kpis()
 	_update_news()
 	_on_speed(Game.speed, Game.paused)
+	if not Game.sim.pol.formed:
+		_show_cabinet_formation()
+
+
+var _formation: Control
+
+
+func _show_cabinet_formation() -> void:
+	_formation = CabinetScreen.new()
+	_formation.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_formation.offset_left = 40
+	_formation.offset_top = 74
+	_formation.offset_right = -40
+	_formation.offset_bottom = -56
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.45)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	ui.add_child(dim)
+	ui.add_child(_formation)
+	_formation.sworn_in.connect(func():
+		_formation.queue_free()
+		dim.queue_free()
+		_formation = null
+		_update_kpis())
 
 
 # ---------------------------------------------------------------- górny pasek
@@ -194,7 +222,16 @@ func _update_kpis() -> void:
 		"Kurs euro w złotych. USD/PLN: %s\nSłabszy złoty pomaga eksportowi, ale droży import i podnosi inflację." % Style.num(e.usd, 3))
 	_set_kpi("y10", Style.pct(e.y10, 2), "", Style.TEXT_DIM,
 		"Rentowność obligacji 10-letnich: tyle rynek chce za pożyczanie państwu.\nRating: %s" % sim.RATINGS[e.rating])
-	_set_kpi("support", "—", "", Style.TEXT_DIM, "Sondaże i poparcie grup społecznych pojawią się w kolejnej wersji.", Style.TEXT_DIM)
+	if sim.pol.formed:
+		var sp: float = sim.pol.support
+		var tip := "Poparcie dla partii rządzących (wynik w 2019: 43,6%%)\nKoalicja: %d mandatów, większość: %s\n" % [
+			Politics.coalition_seats(sim), "tak" if Politics.has_majority(sim) else "NIE"]
+		for k in sim.pol.support_parts:
+			tip += "\n  %s  %s pkt" % [k, Style.signed(float(sim.pol.support_parts[k]), 1)]
+		_set_kpi("support", Style.pct(sp), "", Style.TEXT_DIM, tip,
+			Style.BAD if sp < 35.0 else (Style.WARN if sp < 40.0 else Style.TEXT))
+	else:
+		_set_kpi("support", "—", "", Style.TEXT_DIM, "Najpierw zaprzysięż rząd.", Style.TEXT_DIM)
 	var days_left := _days_to_election(sim)
 	_set_kpi("election", "%d dni" % days_left, "", Style.TEXT_DIM, "Następne wybory parlamentarne: jesień 2023 (kadencja 4 lata).", Style.TEXT_DIM)
 
@@ -291,6 +328,9 @@ func open_panel(id: String) -> void:
 			panel = BudgetPanel.new()
 		"economy":
 			panel = EconomyPanel.new()
+		"cabinet":
+			panel = CabinetScreen.new()
+			panel.live = true
 		_:
 			return
 	_modal = ColorRect.new()

@@ -37,6 +37,7 @@ static func load_db() -> Dictionary:
 		"map": load_json("res://data/world_map.json"),
 		"poland": load_json("res://data/poland_2020.json"),
 		"budget": load_json("res://data/budget_2020.json"),
+		"politics": load_json("res://data/politics_2020.json"),
 	}
 
 
@@ -53,6 +54,8 @@ func set_speed(s: int) -> void:
 
 
 func set_paused(p: bool) -> void:
+	if not p and not sim.pol.formed:
+		p = true  # czas rusza dopiero po zaprzysiężeniu rządu
 	paused = p
 	speed_changed.emit(speed, paused)
 
@@ -93,13 +96,37 @@ func advance_day() -> void:
 	day_passed.emit()
 	if "month" in ev:
 		month_passed.emit()
+		government_changed.emit()
 	if sim.news.size() != n_news:
 		news_added.emit()
 
 
-func apply_budget(taxes: Dictionary, spend: Dictionary) -> void:
+signal government_changed
+
+
+func apply_budget(taxes: Dictionary, spend: Dictionary) -> bool:
 	var n_news: int = sim.news.size()
-	sim.apply_budget(taxes, spend)
+	var ok: bool = sim.apply_budget(taxes, spend)
 	budget_changed.emit()
+	government_changed.emit()
+	if sim.news.size() != n_news:
+		news_added.emit()
+	return ok
+
+
+func form_cabinet(picks: Dictionary, fictional: bool) -> void:
+	var n_news: int = sim.news.size()
+	sim.Politics.form_cabinet(sim, picks, fictional)
+	sim.revenue = sim.Budget.revenues(sim)
+	government_changed.emit()
+	budget_changed.emit()
+	if sim.news.size() != n_news:
+		news_added.emit()
+
+
+func appoint(ministry: String, pid: String) -> void:
+	var n_news: int = sim.news.size()
+	sim.Politics.appoint(sim, ministry, pid)
+	government_changed.emit()
 	if sim.news.size() != n_news:
 		news_added.emit()

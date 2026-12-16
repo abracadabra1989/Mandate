@@ -4,6 +4,7 @@ extends PanelContainer
 
 const Style := preload("res://scripts/ui/style.gd")
 const Budget := preload("res://scripts/sim/budget.gd")
+const Politics := preload("res://scripts/sim/politics.gd")
 
 signal closed
 
@@ -298,11 +299,20 @@ func refresh() -> void:
 	# Prognoza ministra
 	var changed := _changed()
 	_apply_btn.disabled = not changed
+	var q := Politics.forecast_quality(sim, "finanse")
+	var who := Politics.display_name(sim, Politics.minister(sim, "finanse")) if Politics.minister(sim, "finanse") != "" else "Urzędnicy ministerstwa"
+	var qcol: Color = [Style.GOOD, Style.WARN, Style.BAD][int(q.level)]
+	var src := "\n[color=%s]Dane: %s · dokładność prognoz: %s[/color]" % [_hex(qcol), who, q.label]
+	if sim.pol.formed and not Politics.has_majority(sim):
+		src += "\n[color=%s]Rząd nie ma większości w Sejmie: zmiany zostaną odrzucone.[/color]" % _hex(Style.BAD)
 	if not changed:
-		_forecast.text = "[b]Minister finansów:[/b] budżet wykonuje się zgodnie z planem. Zmień stawki lub kwoty, a pokażę skutki przed ich wprowadzeniem."
+		_forecast.text = "[b]Minister finansów:[/b] budżet wykonuje się zgodnie z planem. Zmień stawki lub kwoty, a pokażę skutki przed ich wprowadzeniem." + src
 		return
 	var new_rev_t := Budget.total(new_rev)
 	var d_rev := new_rev_t - rev_t
+	# Prognoza pochodzi od ministra: słaby myli się, nielojalny może ją podkolorować.
+	var noise := sin(float(hash(str(draft_taxes))) * 0.001)
+	d_rev = d_rev * (1.0 + float(q.bias) * 3.0 + float(q.error) * 3.0 * noise) + absf(new_rev_t) * float(q.bias) * 0.05
 	var d_exp := 0.0
 	for s in draft_spend:
 		d_exp += float(draft_spend[s]) - float(_base_spend[s])
@@ -318,7 +328,7 @@ func refresh() -> void:
 	if 100.0 * -new_bal / gdp > 3.0:
 		txt += "\n[color=%s]Uwaga: deficyt powyżej 3%% PKB łamie reguły UE i podniesie koszt długu.[/color]" % _hex(Style.WARN)
 	txt += "\n[color=%s]Skutki dla gospodarki (popyt, zatrudnienie, inwestycje) pojawią się w ciągu kolejnych miesięcy.[/color]" % _hex(Style.TEXT_DIM)
-	_forecast.text = txt
+	_forecast.text = txt + src
 
 
 func _kpi(title: String, value: String, col: Color) -> void:

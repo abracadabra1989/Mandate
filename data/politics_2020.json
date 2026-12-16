@@ -1,0 +1,756 @@
+{
+ "note": "Stan po wyborach do Sejmu 13 października 2019. Cechy polityków (kompetencja, lojalność, popularność, poglądy) to założenia gry do strojenia, a nie oceny prawdziwych osób. Gra jest fikcją alternatywną od 1 stycznia 2020.",
+ "seats_total": 460,
+ "majority": 231,
+ "election": {
+  "date": "13 października 2019",
+  "turnout": 61.7,
+  "next": "jesień 2023"
+ },
+ "parties": [
+  {
+   "id": "pis",
+   "name": "Prawo i Sprawiedliwość",
+   "short": "PiS",
+   "color": "#1f4e8c",
+   "seats": 200,
+   "list": "Zjednoczona Prawica",
+   "vote": 43.6,
+   "econ": -20,
+   "social": 70
+  },
+  {
+   "id": "por",
+   "name": "Porozumienie",
+   "short": "Porozumienie",
+   "color": "#3c8dbc",
+   "seats": 18,
+   "list": "Zjednoczona Prawica",
+   "econ": 30,
+   "social": 45
+  },
+  {
+   "id": "sp",
+   "name": "Solidarna Polska",
+   "short": "SP",
+   "color": "#0f2f5c",
+   "seats": 17,
+   "list": "Zjednoczona Prawica",
+   "econ": -10,
+   "social": 90
+  },
+  {
+   "id": "ko",
+   "name": "Koalicja Obywatelska",
+   "short": "KO",
+   "color": "#f28c28",
+   "seats": 134,
+   "vote": 27.4,
+   "econ": 35,
+   "social": -25
+  },
+  {
+   "id": "lew",
+   "name": "Lewica",
+   "short": "Lewica",
+   "color": "#c8102e",
+   "seats": 49,
+   "vote": 12.6,
+   "econ": -50,
+   "social": -70
+  },
+  {
+   "id": "psl",
+   "name": "Koalicja Polska (PSL)",
+   "short": "PSL",
+   "color": "#2e8b3a",
+   "seats": 30,
+   "vote": 8.6,
+   "econ": -5,
+   "social": 30
+  },
+  {
+   "id": "konf",
+   "name": "Konfederacja",
+   "short": "Konfederacja",
+   "color": "#1b1b2f",
+   "seats": 11,
+   "vote": 6.8,
+   "econ": 80,
+   "social": 80
+  },
+  {
+   "id": "mn",
+   "name": "Mniejszość Niemiecka",
+   "short": "MN",
+   "color": "#8a8a8a",
+   "seats": 1,
+   "vote": 0.2,
+   "econ": 0,
+   "social": 0
+  }
+ ],
+ "player_party": "pis",
+ "coalition": [
+  "pis",
+  "por",
+  "sp"
+ ],
+ "partners": [
+  {
+   "party": "por",
+   "leader": "gowin",
+   "demands": [
+    {
+     "type": "ministry",
+     "ministry": "rozwoj",
+     "text": "Ministerstwo Rozwoju dla Porozumienia"
+    },
+    {
+     "type": "tax_max",
+     "tax": "cit",
+     "param": "rate",
+     "value": 19,
+     "text": "CIT nie wyższy niż 19%"
+    },
+    {
+     "type": "tax_max_sum",
+     "tax": "social",
+     "value": 31.64,
+     "text": "Bez podwyżek składek ZUS"
+    },
+    {
+     "type": "spend_min",
+     "line": "business",
+     "ratio": 0.95,
+     "text": "Dotacje dla firm nie mniejsze niż dziś"
+    }
+   ]
+  },
+  {
+   "party": "sp",
+   "leader": "ziobro",
+   "demands": [
+    {
+     "type": "ministry",
+     "ministry": "sprawiedliwosc",
+     "text": "Ministerstwo Sprawiedliwości dla Solidarnej Polski"
+    },
+    {
+     "type": "spend_min",
+     "line": "courts",
+     "ratio": 1.0,
+     "text": "Wydatki na sądy i więziennictwo nie mniejsze niż dziś"
+    },
+    {
+     "type": "spend_min",
+     "line": "police",
+     "ratio": 1.0,
+     "text": "Wydatki na policję i służby nie mniejsze niż dziś"
+    }
+   ]
+  }
+ ],
+ "ministries": [
+  {
+   "id": "finanse",
+   "name": "Finanse",
+   "full": "Ministerstwo Finansów",
+   "effect": "Ściągalność podatków i trafność prognoz budżetu."
+  },
+  {
+   "id": "rozwoj",
+   "name": "Rozwój",
+   "full": "Ministerstwo Rozwoju",
+   "effect": "Inwestycje firm."
+  },
+  {
+   "id": "klimat",
+   "name": "Klimat i energia",
+   "full": "Ministerstwo Klimatu",
+   "effect": "Koszty energii, a przez nie inflacja."
+  },
+  {
+   "id": "msz",
+   "name": "Sprawy zagraniczne",
+   "full": "Ministerstwo Spraw Zagranicznych",
+   "effect": "Pozycja eksporterów za granicą."
+  },
+  {
+   "id": "obrona",
+   "name": "Obrona",
+   "full": "Ministerstwo Obrony Narodowej",
+   "effect": "Na razie poparcie; wojsko w kolejnych wersjach."
+  },
+  {
+   "id": "msw",
+   "name": "Sprawy wewnętrzne",
+   "full": "Ministerstwo Spraw Wewnętrznych i Administracji",
+   "effect": "Na razie poparcie; służby w kolejnych wersjach."
+  },
+  {
+   "id": "zdrowie",
+   "name": "Zdrowie",
+   "full": "Ministerstwo Zdrowia",
+   "effect": "Jakość ochrony zdrowia, a przez nią poparcie."
+  },
+  {
+   "id": "edukacja",
+   "name": "Edukacja",
+   "full": "Ministerstwo Edukacji Narodowej",
+   "effect": "Jak mocno szkoły podnoszą wydajność po latach."
+  },
+  {
+   "id": "sprawiedliwosc",
+   "name": "Sprawiedliwość",
+   "full": "Ministerstwo Sprawiedliwości",
+   "effect": "Na razie poparcie i koalicja; sądy w kolejnych wersjach."
+  }
+ ],
+ "politicians": [
+  {
+   "id": "koscinski",
+   "name": "Tadeusz Kościński",
+   "party": "",
+   "role": "minister finansów",
+   "posts": [
+    "finanse"
+   ],
+   "competence": 70,
+   "loyalty": 62,
+   "popularity": 34,
+   "econ": 20,
+   "social": 30
+  },
+  {
+   "id": "czerwinska",
+   "name": "Teresa Czerwińska",
+   "party": "",
+   "role": "była minister finansów",
+   "posts": [
+    "finanse"
+   ],
+   "competence": 74,
+   "loyalty": 48,
+   "popularity": 38,
+   "econ": 25,
+   "social": 20
+  },
+  {
+   "id": "szalamacha",
+   "name": "Paweł Szałamacha",
+   "party": "pis",
+   "role": "poseł",
+   "posts": [
+    "finanse",
+    "rozwoj"
+   ],
+   "competence": 62,
+   "loyalty": 72,
+   "popularity": 32,
+   "econ": -5,
+   "social": 60
+  },
+  {
+   "id": "kwiecinski",
+   "name": "Jerzy Kwieciński",
+   "party": "",
+   "role": "były minister inwestycji i rozwoju",
+   "posts": [
+    "finanse",
+    "rozwoj"
+   ],
+   "competence": 68,
+   "loyalty": 60,
+   "popularity": 33,
+   "econ": 15,
+   "social": 40
+  },
+  {
+   "id": "emilewicz",
+   "name": "Jadwiga Emilewicz",
+   "party": "por",
+   "role": "minister rozwoju",
+   "posts": [
+    "rozwoj"
+   ],
+   "competence": 65,
+   "loyalty": 56,
+   "popularity": 48,
+   "econ": 35,
+   "social": 35
+  },
+  {
+   "id": "gowin",
+   "name": "Jarosław Gowin",
+   "party": "por",
+   "role": "wicepremier, minister nauki",
+   "posts": [
+    "rozwoj",
+    "edukacja"
+   ],
+   "competence": 66,
+   "loyalty": 42,
+   "popularity": 52,
+   "econ": 35,
+   "social": 45
+  },
+  {
+   "id": "buda",
+   "name": "Waldemar Buda",
+   "party": "pis",
+   "role": "wiceminister",
+   "posts": [
+    "rozwoj"
+   ],
+   "competence": 58,
+   "loyalty": 80,
+   "popularity": 30,
+   "econ": -10,
+   "social": 65
+  },
+  {
+   "id": "kurtyka",
+   "name": "Michał Kurtyka",
+   "party": "",
+   "role": "minister klimatu",
+   "posts": [
+    "klimat"
+   ],
+   "competence": 73,
+   "loyalty": 56,
+   "popularity": 34,
+   "econ": 20,
+   "social": 10
+  },
+  {
+   "id": "sasin",
+   "name": "Jacek Sasin",
+   "party": "pis",
+   "role": "wicepremier, minister aktywów państwowych",
+   "posts": [
+    "klimat",
+    "rozwoj"
+   ],
+   "competence": 56,
+   "loyalty": 86,
+   "popularity": 40,
+   "econ": -40,
+   "social": 70
+  },
+  {
+   "id": "tchorzewski",
+   "name": "Krzysztof Tchórzewski",
+   "party": "pis",
+   "role": "poseł, były minister energii",
+   "posts": [
+    "klimat"
+   ],
+   "competence": 58,
+   "loyalty": 76,
+   "popularity": 30,
+   "econ": -35,
+   "social": 65
+  },
+  {
+   "id": "naimski",
+   "name": "Piotr Naimski",
+   "party": "pis",
+   "role": "pełnomocnik ds. infrastruktury energetycznej",
+   "posts": [
+    "klimat"
+   ],
+   "competence": 70,
+   "loyalty": 72,
+   "popularity": 26,
+   "econ": -20,
+   "social": 70
+  },
+  {
+   "id": "czaputowicz",
+   "name": "Jacek Czaputowicz",
+   "party": "",
+   "role": "minister spraw zagranicznych",
+   "posts": [
+    "msz"
+   ],
+   "competence": 64,
+   "loyalty": 56,
+   "popularity": 30,
+   "econ": 10,
+   "social": 40
+  },
+  {
+   "id": "rau",
+   "name": "Zbigniew Rau",
+   "party": "pis",
+   "role": "poseł, przewodniczący komisji",
+   "posts": [
+    "msz"
+   ],
+   "competence": 66,
+   "loyalty": 70,
+   "popularity": 28,
+   "econ": 0,
+   "social": 60
+  },
+  {
+   "id": "szymanski",
+   "name": "Konrad Szymański",
+   "party": "pis",
+   "role": "minister ds. Unii Europejskiej",
+   "posts": [
+    "msz"
+   ],
+   "competence": 71,
+   "loyalty": 72,
+   "popularity": 28,
+   "econ": 10,
+   "social": 55
+  },
+  {
+   "id": "waszczykowski",
+   "name": "Witold Waszczykowski",
+   "party": "pis",
+   "role": "europoseł, były minister",
+   "posts": [
+    "msz"
+   ],
+   "competence": 52,
+   "loyalty": 60,
+   "popularity": 34,
+   "econ": 0,
+   "social": 70
+  },
+  {
+   "id": "blaszczak",
+   "name": "Mariusz Błaszczak",
+   "party": "pis",
+   "role": "minister obrony narodowej",
+   "posts": [
+    "obrona",
+    "msw"
+   ],
+   "competence": 58,
+   "loyalty": 90,
+   "popularity": 42,
+   "econ": -15,
+   "social": 75
+  },
+  {
+   "id": "macierewicz",
+   "name": "Antoni Macierewicz",
+   "party": "pis",
+   "role": "poseł, były minister obrony",
+   "posts": [
+    "obrona"
+   ],
+   "competence": 50,
+   "loyalty": 52,
+   "popularity": 40,
+   "econ": -20,
+   "social": 90
+  },
+  {
+   "id": "dworczyk",
+   "name": "Michał Dworczyk",
+   "party": "pis",
+   "role": "szef Kancelarii Premiera",
+   "posts": [
+    "obrona",
+    "msw"
+   ],
+   "competence": 63,
+   "loyalty": 84,
+   "popularity": 34,
+   "econ": -10,
+   "social": 65
+  },
+  {
+   "id": "kownacki",
+   "name": "Bartosz Kownacki",
+   "party": "pis",
+   "role": "poseł, były wiceminister obrony",
+   "posts": [
+    "obrona"
+   ],
+   "competence": 55,
+   "loyalty": 68,
+   "popularity": 26,
+   "econ": -10,
+   "social": 75
+  },
+  {
+   "id": "kaminski",
+   "name": "Mariusz Kamiński",
+   "party": "pis",
+   "role": "minister spraw wewnętrznych",
+   "posts": [
+    "msw"
+   ],
+   "competence": 62,
+   "loyalty": 90,
+   "popularity": 34,
+   "econ": -15,
+   "social": 80
+  },
+  {
+   "id": "brudzinski",
+   "name": "Joachim Brudziński",
+   "party": "pis",
+   "role": "europoseł, były minister spraw wewnętrznych",
+   "posts": [
+    "msw"
+   ],
+   "competence": 62,
+   "loyalty": 88,
+   "popularity": 40,
+   "econ": -15,
+   "social": 75
+  },
+  {
+   "id": "wasik",
+   "name": "Maciej Wąsik",
+   "party": "pis",
+   "role": "wiceminister spraw wewnętrznych",
+   "posts": [
+    "msw"
+   ],
+   "competence": 56,
+   "loyalty": 88,
+   "popularity": 24,
+   "econ": -15,
+   "social": 80
+  },
+  {
+   "id": "jaki",
+   "name": "Patryk Jaki",
+   "party": "sp",
+   "role": "europoseł",
+   "posts": [
+    "msw",
+    "sprawiedliwosc"
+   ],
+   "competence": 58,
+   "loyalty": 48,
+   "popularity": 50,
+   "econ": -20,
+   "social": 90
+  },
+  {
+   "id": "szumowski",
+   "name": "Łukasz Szumowski",
+   "party": "",
+   "role": "minister zdrowia",
+   "posts": [
+    "zdrowie"
+   ],
+   "competence": 70,
+   "loyalty": 62,
+   "popularity": 50,
+   "econ": 10,
+   "social": 55
+  },
+  {
+   "id": "niedzielski",
+   "name": "Adam Niedzielski",
+   "party": "",
+   "role": "prezes NFZ",
+   "posts": [
+    "zdrowie"
+   ],
+   "competence": 72,
+   "loyalty": 60,
+   "popularity": 28,
+   "econ": 15,
+   "social": 40
+  },
+  {
+   "id": "radziwill",
+   "name": "Konstanty Radziwiłł",
+   "party": "pis",
+   "role": "senator, były minister zdrowia",
+   "posts": [
+    "zdrowie"
+   ],
+   "competence": 58,
+   "loyalty": 74,
+   "popularity": 30,
+   "econ": -10,
+   "social": 80
+  },
+  {
+   "id": "kraska",
+   "name": "Waldemar Kraska",
+   "party": "pis",
+   "role": "wiceminister zdrowia",
+   "posts": [
+    "zdrowie"
+   ],
+   "competence": 55,
+   "loyalty": 80,
+   "popularity": 24,
+   "econ": -15,
+   "social": 70
+  },
+  {
+   "id": "piontkowski",
+   "name": "Dariusz Piontkowski",
+   "party": "pis",
+   "role": "minister edukacji narodowej",
+   "posts": [
+    "edukacja"
+   ],
+   "competence": 55,
+   "loyalty": 82,
+   "popularity": 28,
+   "econ": -15,
+   "social": 75
+  },
+  {
+   "id": "czarnek",
+   "name": "Przemysław Czarnek",
+   "party": "pis",
+   "role": "wojewoda lubelski",
+   "posts": [
+    "edukacja"
+   ],
+   "competence": 58,
+   "loyalty": 84,
+   "popularity": 36,
+   "econ": -15,
+   "social": 92
+  },
+  {
+   "id": "zalewska",
+   "name": "Anna Zalewska",
+   "party": "pis",
+   "role": "europosłanka, była minister edukacji",
+   "posts": [
+    "edukacja"
+   ],
+   "competence": 54,
+   "loyalty": 78,
+   "popularity": 32,
+   "econ": -15,
+   "social": 75
+  },
+  {
+   "id": "ziobro",
+   "name": "Zbigniew Ziobro",
+   "party": "sp",
+   "role": "minister sprawiedliwości",
+   "posts": [
+    "sprawiedliwosc"
+   ],
+   "competence": 62,
+   "loyalty": 38,
+   "popularity": 50,
+   "econ": -25,
+   "social": 92
+  },
+  {
+   "id": "wojcik",
+   "name": "Michał Wójcik",
+   "party": "sp",
+   "role": "wiceminister sprawiedliwości",
+   "posts": [
+    "sprawiedliwosc"
+   ],
+   "competence": 56,
+   "loyalty": 56,
+   "popularity": 24,
+   "econ": -20,
+   "social": 85
+  },
+  {
+   "id": "kaleta",
+   "name": "Sebastian Kaleta",
+   "party": "sp",
+   "role": "wiceminister sprawiedliwości",
+   "posts": [
+    "sprawiedliwosc"
+   ],
+   "competence": 56,
+   "loyalty": 54,
+   "popularity": 24,
+   "econ": -20,
+   "social": 85
+  },
+  {
+   "id": "ast",
+   "name": "Marek Ast",
+   "party": "pis",
+   "role": "poseł, przewodniczący komisji ustawodawczej",
+   "posts": [
+    "sprawiedliwosc"
+   ],
+   "competence": 58,
+   "loyalty": 80,
+   "popularity": 20,
+   "econ": -15,
+   "social": 75
+  }
+ ],
+ "cabinet_2019": {
+  "finanse": "koscinski",
+  "rozwoj": "emilewicz",
+  "klimat": "kurtyka",
+  "msz": "czaputowicz",
+  "obrona": "blaszczak",
+  "msw": "kaminski",
+  "zdrowie": "szumowski",
+  "edukacja": "piontkowski",
+  "sprawiedliwosc": "ziobro"
+ },
+ "fictional_first": [
+  "Adam",
+  "Barbara",
+  "Cezary",
+  "Dorota",
+  "Edward",
+  "Filip",
+  "Grażyna",
+  "Henryk",
+  "Irena",
+  "Janusz",
+  "Katarzyna",
+  "Leszek",
+  "Magdalena",
+  "Norbert",
+  "Olga",
+  "Piotr",
+  "Renata",
+  "Stanisław",
+  "Teresa",
+  "Urszula",
+  "Wiktor",
+  "Zofia"
+ ],
+ "fictional_last": [
+  "Nowicki",
+  "Wróblewski",
+  "Zieliński",
+  "Kalinowski",
+  "Mazur",
+  "Sobczak",
+  "Krawczyk",
+  "Lisowski",
+  "Pawlak",
+  "Domański",
+  "Górecki",
+  "Jasiński",
+  "Bielecki",
+  "Czarnecki",
+  "Urban",
+  "Malinowski",
+  "Szulc",
+  "Rogalski",
+  "Wilk",
+  "Kołodziej",
+  "Borowiec",
+  "Chmiel",
+  "Laskowski",
+  "Ostrowski"
+ ]
+}

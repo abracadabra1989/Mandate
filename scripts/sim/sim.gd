@@ -6,6 +6,7 @@ extends RefCounted
 
 const Budget := preload("res://scripts/sim/budget.gd")
 const Cal := preload("res://scripts/sim/calendar.gd")
+const Politics := preload("res://scripts/sim/politics.gd")
 
 const WEEK := 7.0 / 365.0
 const PROD_TREND := 2.5       # % rocznie, wzrost wydajności pracy
@@ -23,6 +24,7 @@ var sectors: Array = []
 var sector_ids: Array = []
 var provinces: Array = []
 var prov_index := {}
+var pol := {}            # rząd, koalicja, poparcie (politics.gd)
 var e := {}              # bieżący stan makro
 var e0 := {}             # stan startowy
 var tax_params := {}
@@ -90,6 +92,7 @@ func setup(p_db: Dictionary, seed_value: int = 2020) -> void:
 		prov_index[p.id] = provinces.size()
 		provinces.append(pr)
 	e.unemp = national_unemployment()
+	Politics.setup(self)
 	# Budżet
 	for t in db.budget.taxes:
 		if t.has("params"):
@@ -184,11 +187,12 @@ func step_week() -> void:
 	var i_target: float = e0.I * (e.pot / e0.pot) * (1.0 + 1.5 * (e.gap - e0.gap)) \
 		* (1.0 - 0.03 * (rr - e0.rr)) * (1.0 - 2.0 * (cit_eff - e0.cit_eff)) \
 		+ 0.6 * (subsidy - spend_start.business)
+	i_target *= 1.0 + 0.02 * Politics.eff(self, "rozwoj")
 	e.I += (i_target - e.I) * minf(1.0, dt * 2.0)
 	# Zakupy państwa (realnie, bez importu).
 	e.G = e0.G * _purchases_net() / e.price / e0.purch
 	# Eksport: popyt za granicą i konkurencyjność (kurs realny).
-	e.foreign_idx *= 1.0 + (e.foreign_growth + EXPORT_GAIN) / 100.0 * dt
+	e.foreign_idx *= 1.0 + (e.foreign_growth + EXPORT_GAIN + 0.3 * Politics.eff(self, "msz")) / 100.0 * dt
 	e.foreign_price *= 1.0 + 1.3 / 100.0 * dt
 	var comp := competitiveness()
 	var x_target: float = e0.X * e.foreign_idx * pow(comp, 0.8)
@@ -217,6 +221,7 @@ func step_week() -> void:
 	_update_sectors(dt)
 	e.unemp = national_unemployment()
 	e.price *= 1.0 + e.infl / 100.0 * dt
+	Politics.step_week(self)
 
 
 func _update_long_term(dt: float) -> void:
@@ -230,6 +235,7 @@ func _update_long_term(dt: float) -> void:
 				inf_target += rel * float(s.productivity)
 			else:
 				hc_target += rel * float(s.productivity)
+	hc_target *= 1.0 + 0.3 * Politics.eff(self, "edukacja")
 	e.hc += (clampf(hc_target, -1.5, 1.5) - e.hc) * dt / 6.0
 	e.infra += (clampf(inf_target, -1.0, 1.0) - e.infra) * dt / 3.0
 
@@ -321,6 +327,7 @@ func step_month() -> void:
 	year_sum.exp += exp_y / 12.0
 	year_sum.months += 1
 	e.debt += (exp_y - rev_y) / 12.0
+	Politics.step_month(self)
 	_snapshot()
 	_monthly_news()
 
@@ -385,12 +392,13 @@ func _update_inflation_parts() -> void:
 		"wages": 0.25 * (e.wage_growth - PROD_TREND - e.infl_e),
 		"imports": 0.2 * fx_change,
 		"taxes": tax,
+		"energy": -0.2 * Politics.eff(self, "klimat"),
 	}
 
 
 func _infl_from_parts() -> float:
 	var p: Dictionary = e.infl_parts
-	return p.expect + p.demand + p.wages + p.imports
+	return p.expect + p.demand + p.wages + p.imports + p.get("energy", 0.0)
 
 
 func _taylor() -> float:
@@ -456,18 +464,33 @@ func _rating_review() -> void:
 # ---------------------------------------------------------------- decyzje gracza
 
 ## Wprowadza nowe ustawienia podatków i wydatków. Zmiany VAT/akcyzy podnoszą ceny przez 6 miesięcy.
-func apply_budget(new_taxes: Dictionary, new_spend: Dictionary) -> void:
+## Po zaprzysiężeniu rządu zmiany wymagają większości w Sejmie. Zwraca false, gdy Sejm je odrzucił.
+func apply_budget(new_taxes: Dictionary, new_spend: Dictionary) -> bool:
+	if pol.formed and not Politics.has_majority(self):
+		add_news("Sejm odrzucił zmiany w budżecie: rząd nie ma większości (%d z %d potrzebnych mandatów)." % [
+			Politics.coalition_seats(self), int(db.politics.majority)], "alarm")
+		return false
 	var impact := Budget.price_impact(tax_params, new_taxes)
 	if absf(impact) > 0.001:
 		price_shocks.append({"per_month": impact / 6.0, "left": 6})
 	var before := Budget.total(revenue)
+	var hh_before := _household_flows(revenue, spend_target)
 	tax_params = new_taxes.duplicate(true)
 	for k in new_spend:
 		spend_target[k] = float(new_spend[k])
 	revenue = Budget.revenues(self)
 	var dr := Budget.total(revenue) - before
-	add_news("Rząd zmienił budżet. Wpływy roczne %s %s, wydatki docelowe %s." % [
+	Politics.budget_shock(self, _household_flows(revenue, spend_target) - hh_before, _disposable_real() * e.price)
+	add_news("Sejm przyjął zmiany w budżecie. Wpływy roczne %s %s, wydatki docelowe %s." % [
 		"rosną o" if dr >= 0.0 else "spadają o", fmt_bln(absf(dr)), fmt_bln(Budget.total(spend_target))], "budget")
+	return true
+
+
+## Ile ludzie dostają od państwa minus ile płacą (świadczenia minus podatki od nich), mld zł rocznie.
+func _household_flows(rev: Dictionary, spend: Dictionary) -> float:
+	var transfers: float = float(spend.pensions) + float(spend.family) + float(spend.social)
+	var taxes: float = float(rev.pit) + 0.45 * float(rev.social) + float(rev.health) + float(rev.vat) + float(rev.excise)
+	return transfers - taxes
 
 
 # ---------------------------------------------------------------- odczyty

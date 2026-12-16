@@ -19,6 +19,13 @@ Silnik: **Godot 4.4** (renderer GL Compatibility), czysty GDScript, interfejs bu
 - **Budżet**: gracz ustawia każdy podatek (PIT: stawki, próg, kwota wolna, ulga na dziecko; CIT; VAT;
   akcyza; składki ZUS i zdrowotna; podatek bankowy) i każdą z 15 pozycji wydatków. Minister finansów
   pokazuje prognozę skutków przed wprowadzeniem zmian.
+- **Rząd**: gra zaczyna się od tworzenia gabinetu po wyborach 2019. Zjednoczona Prawica ma 235 mandatów,
+  ale bez Porozumienia i Solidarnej Polski nie ma większości. Koalicjanci mają żądania (ministerstwa, podatki,
+  wydatki) i zadowolenie. Do 9 resortów jest 34 prawdziwych kandydatów (opcja fikcyjnych nazwisk) z cechami:
+  kompetencja, lojalność, popularność, poglądy. Kompetencja ministra wpływa na gospodarkę (podatki, inwestycje,
+  energia, eksport, edukacja), a słaby lub nielojalny minister daje niepewne prognozy. Nielojalny może
+  wywołać przeciek, sabotaż albo bunt z odejściem posłów. Bez większości Sejm odrzuca zmiany w budżecie.
+  Poparcie rządu zależy od gospodarki, ministrów, koalicji i decyzji budżetowych.
 - **Panele**: Gospodarka (źródła wzrostu i inflacji, sektory, wykresy), Budżet i finanse, panel województwa.
 
 ## Uruchomienie
@@ -37,10 +44,10 @@ Zrzuty ekranu: `SCREENS=/tmp/zrzuty xvfb-run -a godot --rendering-driver opengl3
 
 ## Układ
 
-- `data/` – dane: `world_map.json` (mapa), `poland_2020.json` (makro, województwa, sektory), `budget_2020.json` (podatki, wydatki), `SOURCES.md`
+- `data/` – dane: `world_map.json` (mapa), `poland_2020.json` (makro, województwa, sektory), `budget_2020.json` (podatki, wydatki), `politics_2020.json` (partie, mandaty, koalicja, kandydaci), `SOURCES.md`
 - `tools/` – skrypty Pythona budujące dane (`build_map.py`, `poland_data.py`)
 - `scripts/core/game.gd` – autoload `Game`: dane, czas, sygnały
-- `scripts/sim/` – symulacja (`sim.gd` gospodarka i finanse, `budget.gd` podatki, `calendar.gd`)
+- `scripts/sim/` – symulacja (`sim.gd` gospodarka i finanse, `budget.gd` podatki, `politics.gd` rząd i koalicja, `calendar.gd`)
 - `scripts/ui/` – interfejs (mapa, napisy na mapie, panele, wykresy, styl)
 - `tests/` – testy uruchamiane też na GitHubie (zakładka Actions)
 
