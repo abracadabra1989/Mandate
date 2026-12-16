@@ -39,15 +39,19 @@ func _ready() -> void:
 		head.add_child(close)
 	else:
 		tt.add_child(Style.label("Tworzenie rządu", 24, Style.ACCENT, true))
-		tt.add_child(Style.label("Wybory do Sejmu 13 października 2019 wygrała Zjednoczona Prawica. Jako premier obsadzasz 9 resortów. Bez Porozumienia i Solidarnej Polski nie ma większości.", 13, Style.TEXT_DIM))
+		tt.add_child(Style.label("Twoja partia wygrała wybory 13 października 2019 (190 mandatów), ale do większości brakuje 41. Zaproś koalicjantów i obsadź 10 resortów.", 13, Style.TEXT_DIM))
 	var cols := HBoxContainer.new()
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	cols.add_theme_constant_override("separation", 18)
 	root.add_child(cols)
+	var lsc := ScrollContainer.new()
+	lsc.custom_minimum_size.x = 440
+	lsc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	cols.add_child(lsc)
 	_left = VBoxContainer.new()
-	_left.custom_minimum_size.x = 430
+	_left.custom_minimum_size.x = 425
 	_left.add_theme_constant_override("separation", 8)
-	cols.add_child(_left)
+	lsc.add_child(_left)
 	var sc := ScrollContainer.new()
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -70,13 +74,13 @@ func _ready() -> void:
 		note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		note.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		foot.add_child(note)
-		var real := Button.new()
-		real.text = "Skład z listopada 2019"
-		real.tooltip_text = "Wypełnij resorty tak, jak w prawdziwym rządzie Mateusza Morawieckiego."
-		real.pressed.connect(func():
-			picks = Game.db.politics.cabinet_2019.duplicate()
+		var auto := Button.new()
+		auto.text = "Dobierz skład automatycznie"
+		auto.tooltip_text = "Koalicjanci dostają żądane resorty i stanowiska według liczby posłów, reszta najlepsi ludzie twojej partii."
+		auto.pressed.connect(func():
+			picks = Politics.auto_picks(Game.sim)
 			_rebuild())
-		foot.add_child(real)
+		foot.add_child(auto)
 		_swear = Button.new()
 		_swear.text = "  Zaprzysiężenie rządu  "
 		_swear.add_theme_font_override("font", Style.font_bold())
@@ -96,6 +100,13 @@ func _on_gov_changed() -> void:
 func _on_swear() -> void:
 	Game.form_cabinet(picks, _fict.button_pressed)
 	sworn_in.emit()
+
+
+func _rename(t: String) -> void:
+	t = t.strip_edges()
+	if t != "" and t != Game.sim.pol.player_name:
+		Game.sim.pol.player_name = t
+		_rebuild()
 
 
 func _pick(mid: String, pid: String) -> void:
@@ -129,8 +140,14 @@ func _rebuild() -> void:
 		for m in picks:
 			if picks[m] != "":
 				filled += 1
-		_swear.disabled = filled < picks.size()
-		_swear.tooltip_text = "" if not _swear.disabled else "Obsadź wszystkie resorty (%d z %d)." % [filled, picks.size()]
+		var maj := Politics.has_majority(sim)
+		_swear.disabled = filled < picks.size() or not maj
+		if not maj:
+			_swear.tooltip_text = "Rząd potrzebuje większości w Sejmie: zaproś koalicjantów."
+		elif filled < picks.size():
+			_swear.tooltip_text = "Obsadź wszystkie resorty (%d z %d)." % [filled, picks.size()]
+		else:
+			_swear.tooltip_text = ""
 
 
 func _build_left(sim) -> void:
@@ -146,6 +163,19 @@ func _build_left(sim) -> void:
 		for k in parts:
 			_left.add_child(_kv("    " + String(k), Style.signed(float(parts[k]), 1, " pkt"), Style.GOOD if float(parts[k]) >= 0.0 else Style.BAD))
 		_left.add_child(HSeparator.new())
+	if not live:
+		var nh := HBoxContainer.new()
+		_left.add_child(nh)
+		var nl := Style.label("Nazwa twojej partii", 13, Style.TEXT_DIM)
+		nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nh.add_child(nl)
+		var le := LineEdit.new()
+		le.text = sim.pol.player_name
+		le.custom_minimum_size.x = 220
+		le.max_length = 40
+		le.text_submitted.connect(func(t): _rename(t))
+		le.focus_exited.connect(func(): _rename(le.text))
+		nh.add_child(le)
 	_left.add_child(Style.label("SEJM: %d MANDATÓW" % int(d.seats_total), 12, Style.TEXT_DIM, true))
 	_hemi = _Hemicycle.new()
 	_hemi.custom_minimum_size = Vector2(420, 200)
@@ -155,10 +185,12 @@ func _build_left(sim) -> void:
 	var maj: int = int(d.majority)
 	_left.add_child(_kv("Koalicja rządząca", "%d / %d potrzebnych" % [seats, maj], Style.GOOD if seats >= maj else Style.BAD))
 	_left.add_child(HSeparator.new())
-	_left.add_child(Style.label("KOALICJANCI I ICH ŻĄDANIA", 12, Style.TEXT_DIM, true))
+	_left.add_child(Style.label("KOALICJANCI I ICH ŻĄDANIA" if live else "PARTIE: ZAPROŚ DO KOALICJI", 12, Style.TEXT_DIM, true))
 	for p in d.partners:
 		var pid: String = p.party
 		var pr := Politics.party(sim, pid)
+		if live and not (pid in sim.pol.coalition) and not (pid in sim.pol.left):
+			continue
 		var card := PanelContainer.new()
 		card.add_theme_stylebox_override("panel", Style.box(Style.BG_ROW, Color(pr.color).darkened(0.2), 6, 8))
 		_left.add_child(card)
@@ -167,18 +199,31 @@ func _build_left(sim) -> void:
 		card.add_child(v)
 		var h := HBoxContainer.new()
 		v.add_child(h)
+		var in_coal: bool = pid in sim.pol.coalition
+		if not live:
+			var cb := CheckBox.new()
+			cb.button_pressed = in_coal
+			cb.tooltip_text = "Zaproś do koalicji"
+			cb.toggled.connect(func(on):
+				Politics.toggle_partner(Game.sim, pid, on)
+				for m in picks:
+					if picks[m] != "" and Politics.politician(Game.sim, picks[m]).party == pid and not on:
+						picks[m] = ""
+				_rebuild())
+			h.add_child(cb)
 		var nm := Style.label("%s  (%d posłów)" % [pr.name, int(sim.pol.seats.get(pid, 0))], 14, Style.TEXT, true)
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(nm)
-		var in_coal: bool = pid in sim.pol.coalition
 		var sat: float = sim.pol.partners[pid].sat if live else Politics.partner_target(sim, p)
 		if not in_coal:
-			h.add_child(Style.label("poza koalicją", 13, Style.BAD, true))
+			h.add_child(Style.label("poza koalicją" if live else "", 13, Style.BAD, true))
 		else:
 			h.add_child(Style.label("zadowolenie %d" % int(round(sat)), 13, Style.scale_color(1.0 - sat / 100.0), true))
+		if in_coal:
+			v.add_child(Style.label("Oczekuje stanowisk: %d, ma: %d" % [Politics.expected_posts(sim, pid), Politics.posts_of(sim, pid)], 12, Style.TEXT_DIM))
 		for dm in p.demands:
 			var met := Politics.demand_met(sim, pid, dm)
-			var l := Style.label(("✓  " if met else "✗  ") + String(dm.text), 12, Style.GOOD if met else Style.BAD)
+			var l := Style.label(("✓  " if met else "✗  ") + String(dm.text), 12, (Style.GOOD if met else Style.BAD) if in_coal else Style.TEXT_DIM)
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			v.add_child(l)
 
@@ -213,12 +258,7 @@ func _ministry_row(sim, m: Dictionary) -> Control:
 	chips.add_theme_constant_override("h_separation", 6)
 	chips.add_theme_constant_override("v_separation", 6)
 	v.add_child(chips)
-	for p in sim.db.politics.politicians:
-		if not (mid in p.posts):
-			continue
-		var pp: String = p.party
-		if pp != "" and not (pp in sim.pol.coalition):
-			continue
+	for p in Politics.candidates(sim, mid):
 		chips.add_child(_chip(sim, mid, p))
 	return box
 
@@ -238,7 +278,7 @@ func _chip(sim, mid: String, p: Dictionary) -> Control:
 	var name := Politics.display_name(sim, pid)
 	var loy := Politics.loyalty(sim, pid)
 	b.tooltip_text = "%s\n%s, w 2020: %s\n\nKompetencja %d   Lojalność %d   Popularność %d\nPoglądy: gospodarka %s, obyczaje %s%s" % [
-		name, pr.short if p.party != "" else "fachowiec bezpartyjny", p.role if not sim.pol.fictional else "polityk",
+		name, pr.short if p.party != "" else "fachowiec bezpartyjny", p.role if not sim.pol.fictional or p.get("fictional", false) else "polityk",
 		int(p.competence), int(loy), int(p.popularity), _econ_word(float(p.econ)), _soc_word(float(p.social)),
 		("\nTeraz w resorcie: " + Politics.ministry(sim, elsewhere).name) if elsewhere != "" else ""]
 	var h := HBoxContainer.new()
@@ -308,7 +348,7 @@ class _Traits extends Control:
 
 ## Półkole Sejmu: 460 miejsc w rzędach, kolory partii od lewej do prawej.
 class _Hemicycle extends Control:
-	const ORDER := ["lew", "ko", "psl", "mn", "niez", "por", "pis", "sp", "konf"]
+	const ORDER := ["lew", "ko", "psl", "mn", "gracz", "niez", "por", "pis", "sp", "konf"]
 	var seats: Array = []  # [kolor, w_koalicji]
 
 	func setup(sim) -> void:

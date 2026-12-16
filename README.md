@@ -19,13 +19,15 @@ Silnik: **Godot 4.4** (renderer GL Compatibility), czysty GDScript, interfejs bu
 - **Budżet**: gracz ustawia każdy podatek (PIT: stawki, próg, kwota wolna, ulga na dziecko; CIT; VAT;
   akcyza; składki ZUS i zdrowotna; podatek bankowy) i każdą z 15 pozycji wydatków. Minister finansów
   pokazuje prognozę skutków przed wprowadzeniem zmian.
-- **Rząd**: gra zaczyna się od tworzenia gabinetu po wyborach 2019. Zjednoczona Prawica ma 235 mandatów,
-  ale bez Porozumienia i Solidarnej Polski nie ma większości. Koalicjanci mają żądania (ministerstwa, podatki,
-  wydatki) i zadowolenie. Do 9 resortów jest 34 prawdziwych kandydatów (opcja fikcyjnych nazwisk) z cechami:
-  kompetencja, lojalność, popularność, poglądy. Kompetencja ministra wpływa na gospodarkę (podatki, inwestycje,
-  energia, eksport, edukacja), a słaby lub nielojalny minister daje niepewne prognozy. Nielojalny może
-  wywołać przeciek, sabotaż albo bunt z odejściem posłów. Bez większości Sejm odrzuca zmiany w budżecie.
-  Poparcie rządu zależy od gospodarki, ministrów, koalicji i decyzji budżetowych.
+- **Rząd**: gra zaczyna się od tworzenia gabinetu. Fikcyjna partia gracza (nazwę ustawia gracz) wygrała wybory 2019
+  ze 190 mandatami; prawdziwe partie mają swoje wyniki przeskalowane na resztę Sejmu. Do większości (231)
+  trzeba zaprosić koalicjantów: każdy ma żądania (resort, podatki, wydatki, deficyt) i oczekuje stanowisk
+  według liczby posłów. Do 10 resortów jest 80 kandydatów: fikcyjni politycy partii gracza, prawdziwi politycy
+  koalicjantów (opcja fikcyjnych nazwisk) i fachowcy, z cechami: kompetencja, lojalność, popularność, poglądy.
+  Kompetencja ministra wpływa na gospodarkę (podatki, inwestycje, energia, eksport, edukacja), a słaby lub
+  nielojalny minister daje niepewne prognozy. Nielojalny może wywołać przeciek, sabotaż albo bunt z odejściem
+  posłów. Bez większości Sejm odrzuca zmiany w budżecie. Poparcie rządu zależy od gospodarki, ministrów,
+  koalicji i decyzji budżetowych.
 - **Panele**: Gospodarka (źródła wzrostu i inflacji, sektory, wykresy), Budżet i finanse, panel województwa.
 
 ## Uruchomienie

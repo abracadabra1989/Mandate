@@ -69,41 +69,54 @@ func _init() -> void:
 		sim4.advance_day()
 	check(sim3.e.C > sim4.e.C, "niższy PIT zwiększa konsumpcję")
 	check(sim3.debt_to_gdp() > sim4.debt_to_gdp(), "niższy PIT zwiększa dług")
-	# Rząd: skład z listopada 2019, rok gry, koalicja trwa
+	# Rząd: partia gracza (190) + PiS, automatyczny skład, rok gry, koalicja trwa
 	var sp = Sim.new()
 	sp.setup(db, 3)
 	check(not sp.pol.formed, "przed zaprzysiężeniem rząd nie istnieje")
-	check(Politics.coalition_seats(sp) == 235, "koalicja ma 235 mandatów")
-	Politics.form_cabinet(sp, db.politics.cabinet_2019)
-	check(Politics.has_majority(sp), "koalicja ma większość")
+	check(Politics.coalition_seats(sp) == 190, "partia gracza ma 190 mandatów")
+	check(not Politics.has_majority(sp), "sama partia gracza nie ma większości")
+	Politics.toggle_partner(sp, "pis", true)
+	check(Politics.has_majority(sp), "z PiS jest większość")
+	var picks: Dictionary = Politics.auto_picks(sp)
+	check(picks.obrona != "" and Politics.politician(sp, picks.obrona).party == "pis", "automatyczny skład daje PiS obronę")
+	Politics.form_cabinet(sp, picks)
 	for i in range(365):
 		sp.advance_day()
-	print("Rok rządu: poparcie %.1f%%, Porozumienie %.0f, SP %.0f, koalicja %d mandatów" % [
-		sp.pol.support, sp.pol.partners.por.sat, sp.pol.partners.sp.sat, Politics.coalition_seats(sp)])
-	check(sp.pol.support > 30.0 and sp.pol.support < 55.0, "poparcie w rozsądnym zakresie")
-	check("por" in sp.pol.coalition and "sp" in sp.pol.coalition, "koalicja przetrwała rok bez konfliktów")
-	# Rząd bez ministra dla Porozumienia i z wyższym CIT: koalicjant odchodzi, Sejm blokuje budżet
+	print("Rok rządu: poparcie %.1f%%, PiS %.0f, koalicja %d mandatów" % [sp.pol.support, sp.pol.partners.pis.sat, Politics.coalition_seats(sp)])
+	check(sp.pol.support > 25.0 and sp.pol.support < 55.0, "poparcie w rozsądnym zakresie")
+	check("pis" in sp.pol.coalition, "koalicja przetrwała rok bez konfliktów")
+	# Koalicja z Lewicą i PSL: bez ministerstwa edukacji dla Lewicy i z cięciem zdrowia Lewica odchodzi
 	var sq = Sim.new()
 	sq.setup(db, 3)
-	var picks: Dictionary = db.politics.cabinet_2019.duplicate()
-	picks.rozwoj = "buda"
-	Politics.form_cabinet(sq, picks)
-	var tq: Dictionary = sq.tax_params.duplicate(true)
-	tq.cit.rate = 23.0
-	check(sq.apply_budget(tq, {}), "Sejm przyjmuje budżet, póki jest większość")
-	for i in range(120):
+	Politics.toggle_partner(sq, "lew", true)
+	Politics.toggle_partner(sq, "psl", true)
+	check(Politics.coalition_seats(sq) == 236, "gracz + Lewica + PSL = 236 mandatów")
+	var pq: Dictionary = Politics.auto_picks(sq)
+	pq.edukacja = "g_edu1"
+	for m in pq:
+		if m != "edukacja" and Politics.politician(sq, pq[m]).party == "lew":
+			pq[m] = "g_" + "x"
+	for m in pq:
+		if pq[m] == "g_x":
+			pq[m] = ""
+	Politics.form_cabinet(sq, pq)
+	var sq_spend := {"health": 100.0}
+	check(sq.apply_budget(sq.tax_params.duplicate(true), sq_spend), "Sejm przyjmuje budżet, póki jest większość")
+	for i in range(150):
 		sq.advance_day()
-	check(not ("por" in sq.pol.coalition), "Porozumienie wychodzi z koalicji")
+	check(not ("lew" in sq.pol.coalition), "Lewica wychodzi z koalicji")
 	check(not Politics.has_majority(sq), "rząd traci większość")
 	check(not sq.apply_budget(sq.tax_params.duplicate(true), {"defence": 50.0}), "Sejm odrzuca budżet bez większości")
 	# Kompetentny minister finansów zbiera więcej podatków niż słaby
 	var sa = Sim.new()
 	sa.setup(db, 3)
-	Politics.form_cabinet(sa, db.politics.cabinet_2019)
+	var pa: Dictionary = Politics.auto_picks(sa)
+	pa.finanse = "g_fin1"
+	Politics.form_cabinet(sa, pa)
 	var sb = Sim.new()
 	sb.setup(db, 3)
-	var pb: Dictionary = db.politics.cabinet_2019.duplicate()
-	pb.finanse = "szalamacha"
+	var pb: Dictionary = Politics.auto_picks(sb)
+	pb.finanse = "g_fin2"
 	Politics.form_cabinet(sb, pb)
 	check(Budget.total(Budget.revenues(sa)) > Budget.total(Budget.revenues(sb)), "kompetentny minister finansów zbiera więcej")
 	if fails == 0:

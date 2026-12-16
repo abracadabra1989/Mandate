@@ -3,6 +3,7 @@
 extends Node
 
 const Main := preload("res://scripts/ui/main.gd")
+const Politics := preload("res://scripts/sim/politics.gd")
 
 var main
 var shots := ""
@@ -15,13 +16,12 @@ func _ready() -> void:
 	await _frames(5)
 	await _shot("00-rzad-pusty")
 	var f = main._formation
-	f.picks = Game.db.politics.cabinet_2019.duplicate()
-	f.picks.rozwoj = "buda"
+	Politics.toggle_partner(Game.sim, "lew", true)
+	Politics.toggle_partner(Game.sim, "psl", true)
+	f.picks = Politics.auto_picks(Game.sim)
 	f._rebuild()
 	await _frames(3)
 	await _shot("01-rzad-tworzenie")
-	f.picks.rozwoj = "emilewicz"
-	f._rebuild()
 	f._on_swear()
 	await _frames(3)
 	if not Game.sim.pol.formed:
@@ -66,7 +66,7 @@ func _ready() -> void:
 	main.open_panel("cabinet")
 	await _frames(4)
 	await _shot("09-rzad")
-	main._modal_panel._pick("finanse", "czerwinska")
+	main._modal_panel._pick("finanse", "g_fin2")
 	await _frames(3)
 	main.close_panel()
 	print("UI SMOKE TEST OK")

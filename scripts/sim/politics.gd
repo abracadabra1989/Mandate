@@ -3,7 +3,6 @@
 ## Stan w sim.pol, funkcje statyczne biorą sim.
 extends RefCounted
 
-const BASE_SUPPORT := 43.6   # wynik Zjednoczonej Prawicy w 2019
 
 
 static func setup(sim) -> void:
@@ -22,7 +21,8 @@ static func setup(sim) -> void:
 		cab[m.id] = ""
 	sim.pol = {
 		"formed": false, "fictional": false, "seats": seats, "coalition": d.coalition.duplicate(),
-		"left": [], "partners": partners, "cabinet": cab, "people": people, "support": BASE_SUPPORT,
+		"player_name": party(sim, d.player_party).name,
+		"left": [], "partners": partners, "cabinet": cab, "people": people, "support": base_support(sim),
 		"shock": 0.0, "sabotage": {}, "fake_bias": 0.0, "fake_months": 0, "support_parts": {},
 	}
 
@@ -36,9 +36,18 @@ static func politician(sim, pid: String) -> Dictionary:
 	return {}
 
 
+static func base_support(sim) -> float:
+	return float(party(sim, sim.db.politics.player_party).vote)
+
+
 static func party(sim, party_id: String) -> Dictionary:
 	for p in sim.db.politics.parties:
 		if p.id == party_id:
+			if p.get("player", false) and not sim.pol.is_empty():
+				var q: Dictionary = p.duplicate()
+				q.name = sim.pol.player_name
+				q.short = sim.pol.player_name
+				return q
 			return p
 	return {"id": "", "short": "bezpartyjny", "name": "bezpartyjny", "color": "#9aa3ad"}
 
@@ -55,7 +64,7 @@ static func display_name(sim, pid: String) -> String:
 	var p := politician(sim, pid)
 	if p.is_empty():
 		return "—"
-	if not sim.pol.fictional:
+	if not sim.pol.fictional or p.get("fictional", false):
 		return p.name
 	var d: Dictionary = sim.db.politics
 	var h: int = abs(hash(pid))
@@ -118,6 +127,8 @@ static func demand_met(sim, partner_id: String, d: Dictionary) -> bool:
 			return s <= float(d.value) + 0.01
 		"spend_min":
 			return float(sim.spend_target[d.line]) >= float(sim.spend_start[d.line]) * float(d.ratio) - 0.01
+		"deficit_max":
+			return sim.deficit_pct() <= float(d.value)
 	return true
 
 
@@ -129,8 +140,114 @@ static func partner_target(sim, partner: Dictionary) -> float:
 			t += 12.0 if met else -35.0
 		else:
 			t += 6.0 if met else -20.0
-	t += 0.4 * (float(sim.pol.support) - 40.0)
+	# Koalicjant oczekuje stanowisk mniej więcej według liczby posłów.
+	var want := expected_posts(sim, partner.party)
+	var got := posts_of(sim, partner.party)
+	if got >= want:
+		t += 3.0 * minf(float(got - want), 2.0)
+	else:
+		t -= 10.0 * float(want - got)
+	t += 0.4 * (float(sim.pol.support) - base_support(sim))
 	return clampf(t, 0.0, 100.0)
+
+
+static func expected_posts(sim, party_id: String) -> int:
+	var cs := coalition_seats(sim)
+	if cs <= 0:
+		return 0
+	return int(round(float(sim.db.politics.ministries.size()) * float(sim.pol.seats.get(party_id, 0)) / float(cs)))
+
+
+static func posts_of(sim, party_id: String) -> int:
+	var n := 0
+	for m in sim.pol.cabinet:
+		var pid: String = sim.pol.cabinet[m]
+		if pid != "" and politician(sim, pid).party == party_id:
+			n += 1
+	return n
+
+
+## Zaproszenie partii do koalicji (albo wycofanie zaproszenia) przed zaprzysiężeniem.
+static func toggle_partner(sim, party_id: String, on: bool) -> void:
+	if party_id == sim.db.politics.player_party:
+		return
+	if on and not (party_id in sim.pol.coalition):
+		sim.pol.coalition.append(party_id)
+	elif not on:
+		sim.pol.coalition.erase(party_id)
+		for m in sim.pol.cabinet:
+			var pid: String = sim.pol.cabinet[m]
+			if pid != "" and politician(sim, pid).party == party_id:
+				sim.pol.cabinet[m] = ""
+
+
+static func candidates(sim, mid: String) -> Array:
+	var out: Array = []
+	for p in sim.db.politics.politicians:
+		if not (mid in p.posts):
+			continue
+		var pp: String = p.party
+		if pp != "" and not (pp in sim.pol.coalition):
+			continue
+		out.append(p)
+	return out
+
+
+## Automatyczny skład: resorty z żądań koalicjantów dla nich, potem stanowiska według mandatów,
+## reszta dla najlepszych ludzi partii gracza albo fachowców.
+static func auto_picks(sim) -> Dictionary:
+	var picks := {}
+	var used := {}
+	for m in sim.db.politics.ministries:
+		picks[m.id] = ""
+	var best := func(mid: String, party_id: String) -> String:
+		var b := ""
+		var bc := -1.0
+		for p in candidates(sim, mid):
+			if used.has(p.id):
+				continue
+			if party_id != "*" and p.party != party_id:
+				continue
+			if float(p.competence) > bc:
+				bc = float(p.competence)
+				b = p.id
+		return b
+	for pr in sim.db.politics.partners:
+		if not (pr.party in sim.pol.coalition):
+			continue
+		for d in pr.demands:
+			if d.type == "ministry" and picks[d.ministry] == "":
+				var c: String = best.call(d.ministry, pr.party)
+				if c != "":
+					picks[d.ministry] = c
+					used[c] = true
+	var saved: Dictionary = sim.pol.cabinet
+	sim.pol.cabinet = picks
+	for pr in sim.db.politics.partners:
+		if not (pr.party in sim.pol.coalition):
+			continue
+		while posts_of(sim, pr.party) < expected_posts(sim, pr.party):
+			var placed := false
+			for m in picks:
+				if picks[m] != "":
+					continue
+				var c: String = best.call(m, pr.party)
+				if c != "":
+					picks[m] = c
+					used[c] = true
+					placed = true
+					break
+			if not placed:
+				break
+	sim.pol.cabinet = saved
+	for m in picks:
+		if picks[m] == "":
+			var c: String = best.call(m, sim.db.politics.player_party)
+			if c == "":
+				c = best.call(m, "*")
+			picks[m] = c
+			used[c] = true
+	return picks
 
 
 static func partner_def(sim, party_id: String) -> Dictionary:
@@ -167,7 +284,10 @@ static func form_cabinet(sim, picks: Dictionary, fictional: bool = false) -> voi
 	for p in sim.db.politics.partners:
 		sim.pol.partners[p.party].sat = partner_target(sim, p)
 	var fin := display_name(sim, minister(sim, "finanse"))
-	sim.add_news("Rząd zaprzysiężony. Ministrem finansów został(a) %s. Koalicja ma %d mandatów w Sejmie." % [fin, coalition_seats(sim)], "politics")
+	var names: Array = []
+	for pid in sim.pol.coalition:
+		names.append(party(sim, pid).short)
+	sim.add_news("Rząd zaprzysiężony. Koalicja: %s, razem %d mandatów. Ministrem finansów został(a) %s." % [", ".join(names), coalition_seats(sim), fin], "politics")
 
 
 ## Zmiana ministra. Zwraca opis skutków (do wiadomości).
@@ -224,7 +344,8 @@ static func step_week(sim) -> void:
 	var ministers := 0.15 * pop_sum / 9.0 - 0.5 * vac
 	var coal: float = -2.0 * sim.pol.left.size() - (1.5 if not has_majority(sim) else 0.0)
 	var health := 0.6 * eff(sim, "zdrowie")
-	var target: float = BASE_SUPPORT + econ + ministers + coal + health + float(sim.pol.shock)
+	var farm := 0.3 * eff(sim, "rolnictwo")
+	var target: float = base_support(sim) + farm + econ + ministers + coal + health + float(sim.pol.shock)
 	sim.pol.support += (target - sim.pol.support) * 0.08
 	sim.pol.support = clampf(sim.pol.support, 5.0, 75.0)
 	sim.pol.shock *= 0.96
