@@ -1,0 +1,1316 @@
+{
+ "note": "Przybliżony stan Polski na 1 stycznia 2020 (dane za 2019). Mld zł rocznie, tys. osób, mln mieszkańców.",
+ "macro": {
+  "gdp": 2288.0,
+  "gdp_growth": 4.5,
+  "population": 38.383,
+  "cpi": 3.4,
+  "cpi_target": 2.5,
+  "nbp_rate": 1.5,
+  "eur_pln": 4.2585,
+  "usd_pln": 3.7977,
+  "bond_10y": 2.15,
+  "debt": 1045.0,
+  "debt_avg_cost": 3.0,
+  "unemployment": 5.2,
+  "avg_wage": 4918.0,
+  "min_wage": 2600.0,
+  "labour_force_ratio": 0.434,
+  "demand": {
+   "C": 57.5,
+   "I": 15.0,
+   "G": 25.0,
+   "X": 55.5,
+   "M": 53.0
+  },
+  "rating": "A-",
+  "foreign_growth": 1.3,
+  "oil_usd": 66.0,
+  "gas_eur_mwh": 12.0
+ },
+ "sectors": [
+  {
+   "id": "rol",
+   "name": "Rolnictwo",
+   "demand": {
+    "C": 0.55,
+    "I": 0.0,
+    "G": 0.05,
+    "X": 0.4
+   }
+  },
+  {
+   "id": "gor",
+   "name": "Górnictwo",
+   "demand": {
+    "C": 0.05,
+    "I": 0.15,
+    "G": 0.0,
+    "X": 0.3,
+    "E": 0.5
+   }
+  },
+  {
+   "id": "ene",
+   "name": "Energetyka",
+   "demand": {
+    "C": 0.45,
+    "I": 0.0,
+    "G": 0.05,
+    "X": 0.02,
+    "E": 0.48
+   }
+  },
+  {
+   "id": "cie",
+   "name": "Przemysł ciężki",
+   "demand": {
+    "C": 0.05,
+    "I": 0.4,
+    "G": 0.05,
+    "X": 0.5
+   }
+  },
+  {
+   "id": "lek",
+   "name": "Przemysł lekki",
+   "demand": {
+    "C": 0.5,
+    "I": 0.05,
+    "G": 0.0,
+    "X": 0.45
+   }
+  },
+  {
+   "id": "mot",
+   "name": "Motoryzacja",
+   "demand": {
+    "C": 0.15,
+    "I": 0.15,
+    "G": 0.0,
+    "X": 0.7
+   }
+  },
+  {
+   "id": "zbr",
+   "name": "Zbrojeniówka",
+   "demand": {
+    "C": 0.0,
+    "I": 0.0,
+    "G": 0.85,
+    "X": 0.15
+   }
+  },
+  {
+   "id": "bud",
+   "name": "Budownictwo",
+   "demand": {
+    "C": 0.15,
+    "I": 0.7,
+    "G": 0.15,
+    "X": 0.0
+   }
+  },
+  {
+   "id": "han",
+   "name": "Handel",
+   "demand": {
+    "C": 0.75,
+    "I": 0.1,
+    "G": 0.0,
+    "X": 0.15
+   }
+  },
+  {
+   "id": "tra",
+   "name": "Transport i logistyka",
+   "demand": {
+    "C": 0.35,
+    "I": 0.05,
+    "G": 0.05,
+    "X": 0.55
+   }
+  },
+  {
+   "id": "fin",
+   "name": "Finanse",
+   "demand": {
+    "C": 0.55,
+    "I": 0.35,
+    "G": 0.0,
+    "X": 0.1
+   }
+  },
+  {
+   "id": "usl",
+   "name": "IT i usługi",
+   "demand": {
+    "C": 0.5,
+    "I": 0.15,
+    "G": 0.05,
+    "X": 0.3
+   }
+  },
+  {
+   "id": "tur",
+   "name": "Turystyka",
+   "demand": {
+    "C": 0.75,
+    "I": 0.0,
+    "G": 0.0,
+    "X": 0.25
+   }
+  },
+  {
+   "id": "pub",
+   "name": "Usługi publiczne",
+   "demand": {
+    "C": 0.08,
+    "I": 0.0,
+    "G": 0.92,
+    "X": 0.0
+   }
+  }
+ ],
+ "provinces": [
+  {
+   "id": "dol",
+   "name": "dolnośląskie",
+   "population": 2.8999,
+   "labour_force": 1258.6,
+   "unemployment": 4.6,
+   "avg_wage": 5060,
+   "assets": [
+    "miedź (KGHM)",
+    "motoryzacja",
+    "usługi dla biznesu"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 3.382,
+     "jobs": 74.12
+    },
+    "gor": {
+     "gva": 6.628,
+     "jobs": 28.85
+    },
+    "ene": {
+     "gva": 5.216,
+     "jobs": 12.38
+    },
+    "cie": {
+     "gva": 15.594,
+     "jobs": 77.58
+    },
+    "lek": {
+     "gva": 15.79,
+     "jobs": 104.63
+    },
+    "mot": {
+     "gva": 8.722,
+     "jobs": 42.34
+    },
+    "zbr": {
+     "gva": 0.649,
+     "jobs": 3.08
+    },
+    "bud": {
+     "gva": 14.262,
+     "jobs": 91.5
+    },
+    "han": {
+     "gva": 31.844,
+     "jobs": 177.29
+    },
+    "tra": {
+     "gva": 11.581,
+     "jobs": 71.1
+    },
+    "fin": {
+     "gva": 6.538,
+     "jobs": 19.25
+    },
+    "usl": {
+     "gva": 36.02,
+     "jobs": 167.33
+    },
+    "tur": {
+     "gva": 4.599,
+     "jobs": 40.04
+    },
+    "pub": {
+     "gva": 33.267,
+     "jobs": 291.17
+    }
+   }
+  },
+  {
+   "id": "kuj",
+   "name": "kujawsko-pomorskie",
+   "population": 2.0729,
+   "labour_force": 899.7,
+   "unemployment": 7.4,
+   "avg_wage": 4400,
+   "assets": [
+    "chemia",
+    "przetwórstwo żywności",
+    "rolnictwo"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 3.902,
+     "jobs": 108.45
+    },
+    "gor": {
+     "gva": 1.19,
+     "jobs": 6.57
+    },
+    "ene": {
+     "gva": 2.809,
+     "jobs": 8.46
+    },
+    "cie": {
+     "gva": 9.043,
+     "jobs": 57.04
+    },
+    "lek": {
+     "gva": 11.054,
+     "jobs": 92.87
+    },
+    "mot": {
+     "gva": 2.936,
+     "jobs": 18.07
+    },
+    "zbr": {
+     "gva": 0.35,
+     "jobs": 2.11
+    },
+    "bud": {
+     "gva": 7.68,
+     "jobs": 62.48
+    },
+    "han": {
+     "gva": 17.148,
+     "jobs": 121.05
+    },
+    "tra": {
+     "gva": 6.236,
+     "jobs": 48.55
+    },
+    "fin": {
+     "gva": 3.521,
+     "jobs": 13.15
+    },
+    "usl": {
+     "gva": 12.343,
+     "jobs": 72.71
+    },
+    "tur": {
+     "gva": 2.064,
+     "jobs": 22.78
+    },
+    "pub": {
+     "gva": 17.914,
+     "jobs": 198.81
+    }
+   }
+  },
+  {
+   "id": "lbl",
+   "name": "lubelskie",
+   "population": 2.1079,
+   "labour_force": 914.8,
+   "unemployment": 7.4,
+   "avg_wage": 4560,
+   "assets": [
+    "rolnictwo",
+    "węgiel (Bogdanka)",
+    "lotnictwo (Świdnik)"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 5.282,
+     "jobs": 159.06
+    },
+    "gor": {
+     "gva": 1.47,
+     "jobs": 8.79
+    },
+    "ene": {
+     "gva": 2.479,
+     "jobs": 8.09
+    },
+    "cie": {
+     "gva": 5.702,
+     "jobs": 38.98
+    },
+    "lek": {
+     "gva": 7.506,
+     "jobs": 68.33
+    },
+    "mot": {
+     "gva": 2.591,
+     "jobs": 17.28
+    },
+    "zbr": {
+     "gva": 0.309,
+     "jobs": 2.01
+    },
+    "bud": {
+     "gva": 6.779,
+     "jobs": 59.76
+    },
+    "han": {
+     "gva": 15.137,
+     "jobs": 115.79
+    },
+    "tra": {
+     "gva": 5.505,
+     "jobs": 46.44
+    },
+    "fin": {
+     "gva": 3.108,
+     "jobs": 12.57
+    },
+    "usl": {
+     "gva": 10.896,
+     "jobs": 69.55
+    },
+    "tur": {
+     "gva": 1.822,
+     "jobs": 21.79
+    },
+    "pub": {
+     "gva": 18.185,
+     "jobs": 218.69
+    }
+   }
+  },
+  {
+   "id": "lbu",
+   "name": "lubuskie",
+   "population": 1.011,
+   "labour_force": 438.8,
+   "unemployment": 4.9,
+   "avg_wage": 4430,
+   "assets": [
+    "przemysł drzewny",
+    "motoryzacja",
+    "logistyka"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 1.237,
+     "jobs": 35.04
+    },
+    "gor": {
+     "gva": 0.566,
+     "jobs": 3.18
+    },
+    "ene": {
+     "gva": 1.335,
+     "jobs": 4.1
+    },
+    "cie": {
+     "gva": 3.071,
+     "jobs": 19.75
+    },
+    "lek": {
+     "gva": 7.275,
+     "jobs": 62.33
+    },
+    "mot": {
+     "gva": 1.675,
+     "jobs": 10.51
+    },
+    "zbr": {
+     "gva": 0.166,
+     "jobs": 1.02
+    },
+    "bud": {
+     "gva": 3.651,
+     "jobs": 30.28
+    },
+    "han": {
+     "gva": 8.151,
+     "jobs": 58.68
+    },
+    "tra": {
+     "gva": 3.557,
+     "jobs": 28.24
+    },
+    "fin": {
+     "gva": 1.674,
+     "jobs": 6.37
+    },
+    "usl": {
+     "gva": 8.382,
+     "jobs": 50.35
+    },
+    "tur": {
+     "gva": 0.981,
+     "jobs": 11.04
+    },
+    "pub": {
+     "gva": 8.516,
+     "jobs": 96.37
+    }
+   }
+  },
+  {
+   "id": "ldz",
+   "name": "łódzkie",
+   "population": 2.4549,
+   "labour_force": 1065.4,
+   "unemployment": 5.1,
+   "avg_wage": 4590,
+   "assets": [
+    "energetyka (Bełchatów)",
+    "przemysł lekki",
+    "logistyka"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 3.968,
+     "jobs": 101.52
+    },
+    "gor": {
+     "gva": 2.117,
+     "jobs": 10.76
+    },
+    "ene": {
+     "gva": 9.28,
+     "jobs": 25.72
+    },
+    "cie": {
+     "gva": 8.209,
+     "jobs": 47.68
+    },
+    "lek": {
+     "gva": 15.129,
+     "jobs": 117.03
+    },
+    "mot": {
+     "gva": 3.731,
+     "jobs": 21.14
+    },
+    "zbr": {
+     "gva": 0.444,
+     "jobs": 2.46
+    },
+    "bud": {
+     "gva": 9.76,
+     "jobs": 73.11
+    },
+    "han": {
+     "gva": 21.793,
+     "jobs": 141.64
+    },
+    "tra": {
+     "gva": 10.303,
+     "jobs": 73.85
+    },
+    "fin": {
+     "gva": 4.474,
+     "jobs": 15.38
+    },
+    "usl": {
+     "gva": 22.41,
+     "jobs": 121.53
+    },
+    "tur": {
+     "gva": 2.623,
+     "jobs": 26.66
+    },
+    "pub": {
+     "gva": 22.766,
+     "jobs": 232.63
+    }
+   }
+  },
+  {
+   "id": "mal",
+   "name": "małopolskie",
+   "population": 3.4099,
+   "labour_force": 1479.9,
+   "unemployment": 4.0,
+   "avg_wage": 4890,
+   "assets": [
+    "IT i usługi",
+    "turystyka",
+    "hutnictwo"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 2.85,
+     "jobs": 75.42
+    },
+    "gor": {
+     "gva": 2.172,
+     "jobs": 11.42
+    },
+    "ene": {
+     "gva": 5.128,
+     "jobs": 14.7
+    },
+    "cie": {
+     "gva": 12.974,
+     "jobs": 77.92
+    },
+    "lek": {
+     "gva": 15.526,
+     "jobs": 124.2
+    },
+    "mot": {
+     "gva": 5.36,
+     "jobs": 31.41
+    },
+    "zbr": {
+     "gva": 0.638,
+     "jobs": 3.66
+    },
+    "bud": {
+     "gva": 14.023,
+     "jobs": 108.62
+    },
+    "han": {
+     "gva": 31.311,
+     "jobs": 210.46
+    },
+    "tra": {
+     "gva": 11.387,
+     "jobs": 84.4
+    },
+    "fin": {
+     "gva": 6.428,
+     "jobs": 22.86
+    },
+    "usl": {
+     "gva": 41.857,
+     "jobs": 234.75
+    },
+    "tur": {
+     "gva": 7.159,
+     "jobs": 75.25
+    },
+    "pub": {
+     "gva": 32.71,
+     "jobs": 345.64
+    }
+   }
+  },
+  {
+   "id": "maz",
+   "name": "mazowieckie",
+   "population": 5.4229,
+   "labour_force": 2353.5,
+   "unemployment": 4.3,
+   "avg_wage": 6130,
+   "assets": [
+    "finanse",
+    "IT i usługi",
+    "handel",
+    "rafineria (Płock)"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 10.598,
+     "jobs": 168.09
+    },
+    "gor": {
+     "gva": 0.606,
+     "jobs": 1.91
+    },
+    "ene": {
+     "gva": 14.302,
+     "jobs": 24.57
+    },
+    "cie": {
+     "gva": 23.025,
+     "jobs": 82.89
+    },
+    "lek": {
+     "gva": 30.309,
+     "jobs": 145.33
+    },
+    "mot": {
+     "gva": 5.979,
+     "jobs": 21.0
+    },
+    "zbr": {
+     "gva": 1.78,
+     "jobs": 6.12
+    },
+    "bud": {
+     "gva": 39.107,
+     "jobs": 181.57
+    },
+    "han": {
+     "gva": 100.418,
+     "jobs": 404.56
+    },
+    "tra": {
+     "gva": 31.756,
+     "jobs": 141.09
+    },
+    "fin": {
+     "gva": 37.647,
+     "jobs": 80.23
+    },
+    "usl": {
+     "gva": 130.199,
+     "jobs": 437.68
+    },
+    "tur": {
+     "gva": 10.508,
+     "jobs": 66.2
+    },
+    "pub": {
+     "gva": 77.538,
+     "jobs": 491.09
+    }
+   }
+  },
+  {
+   "id": "opo",
+   "name": "opolskie",
+   "population": 0.983,
+   "labour_force": 426.6,
+   "unemployment": 5.8,
+   "avg_wage": 4480,
+   "assets": [
+    "chemia i cement",
+    "energetyka",
+    "rolnictwo"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 1.727,
+     "jobs": 50.44
+    },
+    "gor": {
+     "gva": 0.564,
+     "jobs": 3.27
+    },
+    "ene": {
+     "gva": 1.998,
+     "jobs": 6.32
+    },
+    "cie": {
+     "gva": 4.901,
+     "jobs": 32.49
+    },
+    "lek": {
+     "gva": 4.032,
+     "jobs": 35.6
+    },
+    "mot": {
+     "gva": 1.392,
+     "jobs": 9.0
+    },
+    "zbr": {
+     "gva": 0.166,
+     "jobs": 1.05
+    },
+    "bud": {
+     "gva": 3.642,
+     "jobs": 31.14
+    },
+    "han": {
+     "gva": 8.131,
+     "jobs": 60.33
+    },
+    "tra": {
+     "gva": 2.957,
+     "jobs": 24.19
+    },
+    "fin": {
+     "gva": 1.669,
+     "jobs": 6.55
+    },
+    "usl": {
+     "gva": 5.017,
+     "jobs": 31.06
+    },
+    "tur": {
+     "gva": 0.979,
+     "jobs": 11.35
+    },
+    "pub": {
+     "gva": 8.495,
+     "jobs": 99.07
+    }
+   }
+  },
+  {
+   "id": "pkr",
+   "name": "podkarpackie",
+   "population": 2.1269,
+   "labour_force": 923.1,
+   "unemployment": 7.8,
+   "avg_wage": 4290,
+   "assets": [
+    "lotnictwo (Dolina Lotnicza)",
+    "zbrojeniówka",
+    "przemysł"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 2.407,
+     "jobs": 77.99
+    },
+    "gor": {
+     "gva": 1.101,
+     "jobs": 7.08
+    },
+    "ene": {
+     "gva": 2.599,
+     "jobs": 9.12
+    },
+    "cie": {
+     "gva": 8.368,
+     "jobs": 61.54
+    },
+    "lek": {
+     "gva": 8.655,
+     "jobs": 84.77
+    },
+    "mot": {
+     "gva": 2.716,
+     "jobs": 19.49
+    },
+    "zbr": {
+     "gva": 1.294,
+     "jobs": 9.08
+    },
+    "bud": {
+     "gva": 7.107,
+     "jobs": 67.4
+    },
+    "han": {
+     "gva": 15.868,
+     "jobs": 130.59
+    },
+    "tra": {
+     "gva": 5.771,
+     "jobs": 52.37
+    },
+    "fin": {
+     "gva": 3.258,
+     "jobs": 14.18
+    },
+    "usl": {
+     "gva": 11.422,
+     "jobs": 78.43
+    },
+    "tur": {
+     "gva": 1.91,
+     "jobs": 24.57
+    },
+    "pub": {
+     "gva": 16.577,
+     "jobs": 214.47
+    }
+   }
+  },
+  {
+   "id": "pdl",
+   "name": "podlaskie",
+   "population": 1.179,
+   "labour_force": 511.7,
+   "unemployment": 6.6,
+   "avg_wage": 4320,
+   "assets": [
+    "mleczarstwo",
+    "rolnictwo",
+    "meble"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 3.1,
+     "jobs": 94.66
+    },
+    "gor": {
+     "gva": 0.591,
+     "jobs": 3.58
+    },
+    "ene": {
+     "gva": 1.394,
+     "jobs": 4.61
+    },
+    "cie": {
+     "gva": 3.207,
+     "jobs": 22.23
+    },
+    "lek": {
+     "gva": 5.487,
+     "jobs": 50.66
+    },
+    "mot": {
+     "gva": 1.457,
+     "jobs": 9.86
+    },
+    "zbr": {
+     "gva": 0.174,
+     "jobs": 1.15
+    },
+    "bud": {
+     "gva": 3.812,
+     "jobs": 34.08
+    },
+    "han": {
+     "gva": 8.513,
+     "jobs": 66.04
+    },
+    "tra": {
+     "gva": 3.096,
+     "jobs": 26.49
+    },
+    "fin": {
+     "gva": 1.748,
+     "jobs": 7.17
+    },
+    "usl": {
+     "gva": 5.252,
+     "jobs": 34.0
+    },
+    "tur": {
+     "gva": 1.229,
+     "jobs": 14.91
+    },
+    "pub": {
+     "gva": 8.893,
+     "jobs": 108.46
+    }
+   }
+  },
+  {
+   "id": "pom",
+   "name": "pomorskie",
+   "population": 2.3459,
+   "labour_force": 1018.1,
+   "unemployment": 4.4,
+   "avg_wage": 5100,
+   "assets": [
+    "porty",
+    "stocznie i rafineria",
+    "IT",
+    "turystyka"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 3.323,
+     "jobs": 82.42
+    },
+    "gor": {
+     "gva": 1.52,
+     "jobs": 7.49
+    },
+    "ene": {
+     "gva": 3.229,
+     "jobs": 8.68
+    },
+    "cie": {
+     "gva": 9.901,
+     "jobs": 55.74
+    },
+    "lek": {
+     "gva": 10.861,
+     "jobs": 81.44
+    },
+    "mot": {
+     "gva": 3.75,
+     "jobs": 20.6
+    },
+    "zbr": {
+     "gva": 0.447,
+     "jobs": 2.4
+    },
+    "bud": {
+     "gva": 9.81,
+     "jobs": 71.23
+    },
+    "han": {
+     "gva": 21.903,
+     "jobs": 138.01
+    },
+    "tra": {
+     "gva": 12.745,
+     "jobs": 88.56
+    },
+    "fin": {
+     "gva": 4.497,
+     "jobs": 14.99
+    },
+    "usl": {
+     "gva": 25.902,
+     "jobs": 136.18
+    },
+    "tur": {
+     "gva": 3.954,
+     "jobs": 38.96
+    },
+    "pub": {
+     "gva": 22.882,
+     "jobs": 226.65
+    }
+   }
+  },
+  {
+   "id": "sla",
+   "name": "śląskie",
+   "population": 4.5179,
+   "labour_force": 1960.8,
+   "unemployment": 3.6,
+   "avg_wage": 5170,
+   "assets": [
+    "węgiel",
+    "hutnictwo",
+    "motoryzacja",
+    "energetyka"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 2.4,
+     "jobs": 59.4
+    },
+    "gor": {
+     "gva": 13.171,
+     "jobs": 64.74
+    },
+    "ene": {
+     "gva": 11.845,
+     "jobs": 31.76
+    },
+    "cie": {
+     "gva": 27.243,
+     "jobs": 153.05
+    },
+    "lek": {
+     "gva": 22.413,
+     "jobs": 167.71
+    },
+    "mot": {
+     "gva": 12.381,
+     "jobs": 67.87
+    },
+    "zbr": {
+     "gva": 1.106,
+     "jobs": 5.93
+    },
+    "bud": {
+     "gva": 20.244,
+     "jobs": 146.67
+    },
+    "han": {
+     "gva": 45.201,
+     "jobs": 284.18
+    },
+    "tra": {
+     "gva": 16.438,
+     "jobs": 113.97
+    },
+    "fin": {
+     "gva": 9.28,
+     "jobs": 30.86
+    },
+    "usl": {
+     "gva": 46.481,
+     "jobs": 243.83
+    },
+    "tur": {
+     "gva": 5.44,
+     "jobs": 53.48
+    },
+    "pub": {
+     "gva": 47.22,
+     "jobs": 466.72
+    }
+   }
+  },
+  {
+   "id": "swi",
+   "name": "świętokrzyskie",
+   "population": 1.234,
+   "labour_force": 535.5,
+   "unemployment": 7.6,
+   "avg_wage": 4350,
+   "assets": [
+    "cement i wapno",
+    "amunicja",
+    "rolnictwo"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 2.066,
+     "jobs": 66.46
+    },
+    "gor": {
+     "gva": 0.63,
+     "jobs": 4.02
+    },
+    "ene": {
+     "gva": 1.487,
+     "jobs": 5.18
+    },
+    "cie": {
+     "gva": 5.131,
+     "jobs": 37.46
+    },
+    "lek": {
+     "gva": 4.502,
+     "jobs": 43.78
+    },
+    "mot": {
+     "gva": 1.554,
+     "jobs": 11.07
+    },
+    "zbr": {
+     "gva": 0.37,
+     "jobs": 2.58
+    },
+    "bud": {
+     "gva": 4.067,
+     "jobs": 38.29
+    },
+    "han": {
+     "gva": 9.08,
+     "jobs": 74.19
+    },
+    "tra": {
+     "gva": 3.302,
+     "jobs": 29.75
+    },
+    "fin": {
+     "gva": 1.864,
+     "jobs": 8.06
+    },
+    "usl": {
+     "gva": 5.602,
+     "jobs": 38.19
+    },
+    "tur": {
+     "gva": 1.093,
+     "jobs": 13.96
+    },
+    "pub": {
+     "gva": 9.486,
+     "jobs": 121.84
+    }
+   }
+  },
+  {
+   "id": "war",
+   "name": "warmińsko-mazurskie",
+   "population": 1.423,
+   "labour_force": 617.6,
+   "unemployment": 8.7,
+   "avg_wage": 4180,
+   "assets": [
+    "meble i drewno",
+    "turystyka (Mazury)",
+    "rolnictwo"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 2.85,
+     "jobs": 85.52
+    },
+    "gor": {
+     "gva": 0.724,
+     "jobs": 4.32
+    },
+    "ene": {
+     "gva": 1.71,
+     "jobs": 5.56
+    },
+    "cie": {
+     "gva": 3.932,
+     "jobs": 26.78
+    },
+    "lek": {
+     "gva": 7.246,
+     "jobs": 65.72
+    },
+    "mot": {
+     "gva": 1.787,
+     "jobs": 11.87
+    },
+    "zbr": {
+     "gva": 0.213,
+     "jobs": 1.38
+    },
+    "bud": {
+     "gva": 4.675,
+     "jobs": 41.06
+    },
+    "han": {
+     "gva": 10.438,
+     "jobs": 79.55
+    },
+    "tra": {
+     "gva": 3.796,
+     "jobs": 31.9
+    },
+    "fin": {
+     "gva": 2.143,
+     "jobs": 8.64
+    },
+    "usl": {
+     "gva": 6.44,
+     "jobs": 40.95
+    },
+    "tur": {
+     "gva": 2.512,
+     "jobs": 29.94
+    },
+    "pub": {
+     "gva": 10.904,
+     "jobs": 130.65
+    }
+   }
+  },
+  {
+   "id": "wlk",
+   "name": "wielkopolskie",
+   "population": 3.4969,
+   "labour_force": 1517.7,
+   "unemployment": 2.8,
+   "avg_wage": 4720,
+   "assets": [
+    "przetwórstwo żywności",
+    "motoryzacja",
+    "rolnictwo"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 8.471,
+     "jobs": 183.95
+    },
+    "gor": {
+     "gva": 2.583,
+     "jobs": 11.14
+    },
+    "ene": {
+     "gva": 6.097,
+     "jobs": 14.34
+    },
+    "cie": {
+     "gva": 14.022,
+     "jobs": 69.11
+    },
+    "lek": {
+     "gva": 23.996,
+     "jobs": 157.53
+    },
+    "mot": {
+     "gva": 10.196,
+     "jobs": 49.04
+    },
+    "zbr": {
+     "gva": 0.759,
+     "jobs": 3.57
+    },
+    "bud": {
+     "gva": 16.671,
+     "jobs": 105.98
+    },
+    "han": {
+     "gva": 39.086,
+     "jobs": 215.6
+    },
+    "tra": {
+     "gva": 14.891,
+     "jobs": 90.58
+    },
+    "fin": {
+     "gva": 7.642,
+     "jobs": 22.3
+    },
+    "usl": {
+     "gva": 38.278,
+     "jobs": 176.18
+    },
+    "tur": {
+     "gva": 4.48,
+     "jobs": 38.64
+    },
+    "pub": {
+     "gva": 38.888,
+     "jobs": 337.22
+    }
+   }
+  },
+  {
+   "id": "zach",
+   "name": "zachodniopomorskie",
+   "population": 1.697,
+   "labour_force": 736.5,
+   "unemployment": 6.6,
+   "avg_wage": 4570,
+   "assets": [
+    "porty (Szczecin, Świnoujście)",
+    "turystyka",
+    "chemia (Police)"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 1.924,
+     "jobs": 53.5
+    },
+    "gor": {
+     "gva": 0.978,
+     "jobs": 5.4
+    },
+    "ene": {
+     "gva": 2.308,
+     "jobs": 6.95
+    },
+    "cie": {
+     "gva": 5.839,
+     "jobs": 36.86
+    },
+    "lek": {
+     "gva": 6.987,
+     "jobs": 58.74
+    },
+    "mot": {
+     "gva": 2.412,
+     "jobs": 14.86
+    },
+    "zbr": {
+     "gva": 0.287,
+     "jobs": 1.73
+    },
+    "bud": {
+     "gva": 6.311,
+     "jobs": 51.38
+    },
+    "han": {
+     "gva": 14.091,
+     "jobs": 99.54
+    },
+    "tra": {
+     "gva": 7.687,
+     "jobs": 59.88
+    },
+    "fin": {
+     "gva": 2.893,
+     "jobs": 10.81
+    },
+    "usl": {
+     "gva": 14.49,
+     "jobs": 85.41
+    },
+    "tur": {
+     "gva": 3.561,
+     "jobs": 39.34
+    },
+    "pub": {
+     "gva": 14.72,
+     "jobs": 163.48
+    }
+   }
+  }
+ ]
+}
