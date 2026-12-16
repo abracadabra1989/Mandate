@@ -5,6 +5,7 @@ const GameScript := preload("res://scripts/core/game.gd")
 const Sim := preload("res://scripts/sim/sim.gd")
 const Budget := preload("res://scripts/sim/budget.gd")
 const Politics := preload("res://scripts/sim/politics.gd")
+const Parliament := preload("res://scripts/sim/parliament.gd")
 
 var fails := 0
 
@@ -118,12 +119,16 @@ func _init() -> void:
 			pq[m] = ""
 	Politics.form_cabinet(sq, pq)
 	var sq_spend := {"health": 100.0}
-	check(sq.apply_budget(sq.tax_params.duplicate(true), sq_spend), "Sejm przyjmuje budżet, póki jest większość")
+	check(sq.apply_budget(sq.tax_params.duplicate(true), sq_spend), "rząd składa projekt cięcia zdrowia")
 	for i in range(150):
 		sq.advance_day()
 	check(not ("lew" in sq.pol.coalition), "Lewica wychodzi z koalicji")
 	check(not Politics.has_majority(sq), "rząd traci większość")
-	check(not sq.apply_budget(sq.tax_params.duplicate(true), {"defence": 50.0}), "Sejm odrzuca budżet bez większości")
+	check(absf(float(sq.spend_target.health) - 100.0) > 1.0, "cięcie zdrowia nie przeszło (Lewica głosowała przeciw)")
+	check(sq.apply_budget(sq.tax_params.duplicate(true), {"defence": 50.0}), "rząd mniejszościowy może złożyć projekt")
+	for i in range(70):
+		sq.advance_day()
+	check(float(sq.spend_target.defence) < 49.9 or float(sq.spend_target.defence) > 50.1, "Sejm odrzuca budżet rządu bez większości")
 	# Kompetentny minister finansów zbiera więcej podatków niż słaby
 	var sa = Sim.new()
 	sa.setup(db, 3)
@@ -136,8 +141,125 @@ func _init() -> void:
 	pb.finanse = "g_fin2"
 	Politics.form_cabinet(sb, pb)
 	check(Budget.total(Budget.revenues(sa)) > Budget.total(Budget.revenues(sb)), "kompetentny minister finansów zbiera więcej")
+	_parliament_tests(db)
 	if fails == 0:
 		print("WSZYSTKIE TESTY OK")
 	else:
 		print("TESTY NIEUDANE: %d" % fails)
 	quit(1 if fails > 0 else 0)
+
+
+func _gov(db: Dictionary, mode: String, partners: Array, seed_value: int = 5):
+	var s = Sim.new()
+	s.setup(db, seed_value)
+	Politics.set_mode(s, mode)
+	for p in partners:
+		Politics.toggle_partner(s, p, true)
+	Politics.form_cabinet(s, Politics.auto_picks(s))
+	return s
+
+
+func _days(s, n: int) -> void:
+	for i in range(n):
+		s.advance_day()
+
+
+func _parliament_tests(db: Dictionary) -> void:
+	print("Parlament i ustawy")
+	# Podatek przez Sejm: nie działa od razu, wchodzi po konsultacjach, Sejmie, Senacie i vacatio legis.
+	var a = _gov(db, "solo", [])
+	var t: Dictionary = a.tax_params.duplicate(true)
+	t.vat.standard = 24.0
+	check(a.apply_budget(t, {}), "projekt podwyżki VAT złożony")
+	check(float(a.tax_params.vat.standard) == 23.0, "VAT nie zmienia się w dniu złożenia projektu")
+	var b: Dictionary = a.parl.bills[0]
+	var pr := Parliament.tally(a, b)
+	print("  przewidywanie VAT 24%%: za %.1f, przeciw %.1f, buntownicy %.1f" % [pr.yes, pr.no, pr.rebels])
+	check(pr.passed, "samodzielna większość przewiduje przyjęcie")
+	_days(a, 30)
+	check(float(a.tax_params.vat.standard) == 23.0 and a.parl.bills.size() == 1, "po 30 dniach ustawa wciąż w drodze")
+	_days(a, 40)
+	check(float(a.tax_params.vat.standard) == 24.0, "po Sejmie, Senacie i vacatio legis VAT wynosi 24%")
+	check(a.parl.done.any(func(x): return x.kind == "budget" and x.result == "obowiązuje"), "ustawa w archiwum jako obowiązująca")
+	# Tryb pilny skraca ścieżkę.
+	var u = _gov(db, "solo", [])
+	var tu: Dictionary = u.tax_params.duplicate(true)
+	tu.cit.rate = 18.0
+	u.apply_budget(tu, {})
+	Parliament.skip_consult(u, u.parl.bills[0])
+	Parliament.set_urgent(u, u.parl.bills[0])
+	_days(u, 25)
+	check(float(u.tax_params.cit.rate) == 18.0, "tryb pilny bez konsultacji: ustawa obowiązuje po 25 dniach")
+	# Dyscyplina: przy zakazie aborcji liberałowie się buntują, bez dyscypliny jeszcze bardziej.
+	var w = _gov(db, "solo", [])
+	var bb := Parliament.submit_social(w, "aborcja", 0)
+	var r_whip := Parliament.tally(w, bb)
+	Parliament.set_whip(w, bb, false)
+	var r_free := Parliament.tally(w, bb)
+	print("  zakaz aborcji (samodzielnie): za %.1f, buntownicy %.1f z dyscypliną, %.1f bez" % [r_whip.yes, r_whip.rebels, r_free.rebels])
+	check(r_whip.rebels > 0.5, "przy zakazie aborcji są buntownicy w klubie")
+	check(r_free.rebels > r_whip.rebels, "bez dyscypliny buntowników jest więcej")
+	# Koalicja z Lewicą i PSL: broń dla każdego przepada, związki partnerskie przechodzą z głosami KO i Lewicy,
+	# zaostrzenie aborcji przechodzi głosami PiS, a Lewica głosuje przeciw i traci zadowolenie.
+	var c = _gov(db, "coalition", ["lew", "psl"])
+	var gun := Parliament.submit_social(c, "bron", 2)
+	var rg := Parliament.tally(c, gun)
+	print("  broń dla każdego (koalicja z Lewicą i PSL): za %.1f, przeciw %.1f" % [rg.yes, rg.no])
+	check(not rg.passed, "broń dla każdego nie ma większości")
+	var ban := Parliament.submit_social(c, "aborcja", 1)
+	var rb := Parliament.tally(c, ban)
+	print("  zaostrzenie aborcji: za %.1f, przeciw %.1f, Lewica za %.1f przeciw %.1f" % [rb.yes, rb.no, rb.rows.lew.yes, rb.rows.lew.no])
+	check(rb.passed and rb.rows.lew.no > rb.rows.lew.yes, "zaostrzenie aborcji przechodzi głosami PiS, Lewica przeciw")
+	var cu := Parliament.submit_social(c, "zwiazki", 2)
+	var rc := Parliament.tally(c, cu)
+	print("  związki partnerskie: za %.1f, przeciw %.1f" % [rc.yes, rc.no])
+	check(rc.passed, "związki partnerskie mają większość")
+	var sup0: float = c.pol.support
+	_days(c, 70)
+	check(int(c.parl.laws.bron) == 0, "prawo do broni bez zmian po odrzuceniu")
+	check(int(c.parl.laws.aborcja) == 1, "zaostrzone prawo aborcyjne obowiązuje")
+	check(c.news.any(func(x): return String(x.text).begins_with("Strajk kobiet")), "zaostrzenie aborcji wywołuje protesty")
+	check(int(c.parl.laws.zwiazki) == 2, "związki partnerskie obowiązują")
+	print("  poparcie przed %.1f, po %.1f, PSL zadowolenie %.0f" % [sup0, c.pol.support, c.pol.partners.psl.sat])
+	# Negocjacje: pakiet dla PSL podnosi poparcie ustawy i kosztuje budżet po jej wejściu w życie.
+	var n = _gov(db, "coalition", ["pis"])
+	var tn: Dictionary = n.tax_params.duplicate(true)
+	tn.pit.rate1 = 15.0
+	n.apply_budget(tn, {})
+	var nb: Dictionary = n.parl.bills[0]
+	var before := Parliament.tally(n, nb)
+	Parliament.negotiate(n, nb, "psl")
+	var after := Parliament.tally(n, nb)
+	check(after.yes > before.yes, "pakiet dla PSL zwiększa liczbę głosów za (%.1f → %.1f)" % [before.yes, after.yes])
+	var agri0: float = n.spend_target.agriculture
+	_days(n, 70)
+	check(float(n.spend_target.agriculture) > agri0 + 1.0, "po wejściu ustawy rolnictwo dostaje obiecane pieniądze")
+	# Marihuana: legalny rynek daje wpływy z akcyzy.
+	var m = _gov(db, "solo", [])
+	var rev0 := Budget.total(m.revenue)
+	Parliament.submit_social(m, "marihuana", 1)
+	_days(m, 70)
+	var mb := Parliament.submit_social(m, "marihuana", 2)
+	var mr := Parliament.tally(m, mb)
+	print("  legalna marihuana: za %.1f" % mr.yes)
+	Parliament.set_whip(m, mb, true)
+	m.parl.laws.marihuana = 2
+	m.law_fx = Parliament.law_effects(m)
+	check(Budget.total(Budget.revenues(m)) > rev0 + 1.5, "legalna marihuana daje wpływy do budżetu")
+	# Opozycja składa własne projekty.
+	var o = _gov(db, "solo", [], 11)
+	var seen := 0
+	for i in range(730):
+		var k: int = o.parl.bills.size() + o.parl.done.size()
+		o.advance_day()
+		if o.parl.bills.size() + o.parl.done.size() > k:
+			seen += 1
+	var opp := 0
+	for d in o.parl.done:
+		if d.origin != "gov":
+			opp += 1
+	for d in o.parl.done:
+		print("    %s %s (%s)" % [d.origin, d.title, d.result])
+	print("  opozycja w 2 lata: %d projektów, dyscyplina %.0f, frakcje %s" % [opp, o.parl.discipline, str(o.parl.factions)])
+	check(opp >= 1, "opozycja składa projekty ustaw")
+	check(int(o.parl.laws.aborcja) == 2, "przy samodzielnej większości opozycja nie zmienia prawa aborcyjnego")

@@ -7,6 +7,7 @@ extends RefCounted
 const Budget := preload("res://scripts/sim/budget.gd")
 const Cal := preload("res://scripts/sim/calendar.gd")
 const Politics := preload("res://scripts/sim/politics.gd")
+const Parliament := preload("res://scripts/sim/parliament.gd")
 
 const WEEK := 7.0 / 365.0
 const PROD_TREND := 2.5       # % rocznie, wzrost wydajności pracy
@@ -25,6 +26,8 @@ var sector_ids: Array = []
 var provinces: Array = []
 var prov_index := {}
 var pol := {}            # rząd, koalicja, poparcie (politics.gd)
+var parl := {}           # ustawy, głosowania, frakcje, obowiązujące prawo (parliament.gd)
+var law_fx := {}         # skutki gospodarcze obowiązujących ustaw światopoglądowych
 var e := {}              # bieżący stan makro
 var e0 := {}             # stan startowy
 var tax_params := {}
@@ -93,6 +96,7 @@ func setup(p_db: Dictionary, seed_value: int = 2020) -> void:
 		provinces.append(pr)
 	e.unemp = national_unemployment()
 	Politics.setup(self)
+	Parliament.setup(self)
 	# Budżet
 	for t in db.budget.taxes:
 		if t.has("params"):
@@ -148,10 +152,12 @@ func _calibrate_prices() -> void:
 
 # ---------------------------------------------------------------- czas
 
-## Przesuwa grę o jeden dzień. Zwraca listę zdarzeń: "week", "month", "year".
+## Przesuwa grę o jeden dzień. Zwraca listę zdarzeń: "week", "month", "year", "parliament".
 func advance_day() -> Array:
 	var ev: Array = []
 	days += 1
+	if Parliament.step_day(self):
+		ev.append("parliament")
 	date.d += 1
 	if date.d > Cal.days_in_month(date.y, date.m):
 		date.d = 1
@@ -179,7 +185,8 @@ func step_week() -> void:
 	# Konsumpcja idzie za dochodem do dyspozycji i stopami.
 	var yd := _disposable_real()
 	var rr: float = e.rate - e.infl_e
-	var c_target: float = e0.C * pow(maxf(yd / e0.Yd, 0.1), 1.0) * (1.0 - 0.012 * (rr - e0.rr))
+	var c_target: float = e0.C * pow(maxf(yd / e0.Yd, 0.1), 1.0) * (1.0 - 0.012 * (rr - e0.rr)) \
+		* (1.0 + float(law_fx.get("cons_pct", 0.0)) / 100.0)
 	e.C += (c_target - e.C) * minf(1.0, dt * 4.0)
 	# Inwestycje: rosną z potencjałem, lubią dobrą koniunkturę i niskie stopy, nie lubią wysokiego CIT.
 	var cit_eff := Budget.cit_effective(tax_params.cit)
@@ -187,7 +194,7 @@ func step_week() -> void:
 	var i_target: float = e0.I * (e.pot / e0.pot) * (1.0 + 1.5 * (e.gap - e0.gap)) \
 		* (1.0 - 0.03 * (rr - e0.rr)) * (1.0 - 2.0 * (cit_eff - e0.cit_eff)) \
 		+ 0.6 * (subsidy - spend_start.business)
-	i_target *= 1.0 + 0.02 * Politics.eff(self, "rozwoj")
+	i_target *= 1.0 + 0.02 * Politics.eff(self, "rozwoj") + float(law_fx.get("invest_pct", 0.0)) / 100.0
 	e.I += (i_target - e.I) * minf(1.0, dt * 2.0)
 	# Zakupy państwa (realnie, bez importu).
 	e.G = e0.G * _purchases_net() / e.price / e0.purch
@@ -222,6 +229,7 @@ func step_week() -> void:
 	e.unemp = national_unemployment()
 	e.price *= 1.0 + e.infl / 100.0 * dt
 	Politics.step_week(self)
+	Parliament.step_week(self)
 
 
 func _update_long_term(dt: float) -> void:
@@ -328,6 +336,7 @@ func step_month() -> void:
 	year_sum.months += 1
 	e.debt += (exp_y - rev_y) / 12.0
 	Politics.step_month(self)
+	Parliament.step_month(self)
 	_snapshot()
 	_monthly_news()
 
@@ -463,13 +472,18 @@ func _rating_review() -> void:
 
 # ---------------------------------------------------------------- decyzje gracza
 
-## Wprowadza nowe ustawienia podatków i wydatków. Zmiany VAT/akcyzy podnoszą ceny przez 6 miesięcy.
-## Po zaprzysiężeniu rządu zmiany wymagają większości w Sejmie. Zwraca false, gdy Sejm je odrzucił.
+## Gracz zmienia podatki i wydatki. Po zaprzysiężeniu rządu to projekt ustawy, który musi przejść
+## przez konsultacje, Sejm (51% miejsc), Senat i vacatio legis (parliament.gd). Przed zaprzysiężeniem
+## (i w testach) zmiany wchodzą od razu. Zwraca false, gdy nic się nie zmieniło.
 func apply_budget(new_taxes: Dictionary, new_spend: Dictionary) -> bool:
-	if pol.formed and not Politics.has_majority(self):
-		add_news("Sejm odrzucił zmiany w budżecie: rząd nie ma większości (%s miejsc, potrzeba %s)." % [
-			Politics.pct(Politics.coalition_share(self)), Politics.pct(Politics.majority_pct(self))], "alarm")
-		return false
+	if pol.formed:
+		return not Parliament.submit_budget(self, new_taxes, new_spend).is_empty()
+	enact_budget(new_taxes, new_spend)
+	return true
+
+
+## Wprowadza nowe stawki i kwoty od razu. Zmiany VAT/akcyzy podnoszą ceny przez 6 miesięcy.
+func enact_budget(new_taxes: Dictionary, new_spend: Dictionary, title: String = "") -> void:
 	var impact := Budget.price_impact(tax_params, new_taxes)
 	if absf(impact) > 0.001:
 		price_shocks.append({"per_month": impact / 6.0, "left": 6})
@@ -481,9 +495,9 @@ func apply_budget(new_taxes: Dictionary, new_spend: Dictionary) -> bool:
 	revenue = Budget.revenues(self)
 	var dr := Budget.total(revenue) - before
 	Politics.budget_shock(self, _household_flows(revenue, spend_target) - hh_before, _disposable_real() * e.price)
-	add_news("Sejm przyjął zmiany w budżecie. Wpływy roczne %s %s, wydatki docelowe %s." % [
+	add_news("Wchodzi w życie %s. Wpływy roczne %s %s, wydatki docelowe %s." % [
+		"ustawa „%s”" % title if title != "" else "zmiana budżetu",
 		"rosną o" if dr >= 0.0 else "spadają o", fmt_bln(absf(dr)), fmt_bln(Budget.total(spend_target))], "budget")
-	return true
 
 
 ## Ile ludzie dostają od państwa minus ile płacą (świadczenia minus podatki od nich), mld zł rocznie.

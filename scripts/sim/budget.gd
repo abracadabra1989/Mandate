@@ -127,6 +127,8 @@ static func revenues(sim, params_override: Dictionary = {}) -> Dictionary:
 		var params: Dictionary = params_override.get(id, sim.tax_params[id])
 		var comp := 1.0 + 0.015 * float(sim.Politics.eff(sim, "finanse")) if id in ["pit", "cit", "vat", "excise"] else 1.0
 		out[id] = maxf(0.0, raw_revenue(id, params, b, sim.tax_start) * float(sim.tax_calib[id]) * comp)
+	# Dochody z ustaw (np. akcyza na legalną marihuanę) rosną razem z gospodarką.
+	out["other"] = float(out.get("other", 0.0)) + float(sim.law_fx.get("revenue", 0.0)) * b.gdp_nom / float(sim.e0.gdp_nom)
 	return out
 
 

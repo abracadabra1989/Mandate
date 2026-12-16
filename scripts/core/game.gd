@@ -38,6 +38,7 @@ static func load_db() -> Dictionary:
 		"poland": load_json("res://data/poland_2020.json"),
 		"budget": load_json("res://data/budget_2020.json"),
 		"politics": load_json("res://data/politics_2020.json"),
+		"laws": load_json("res://data/laws_2020.json"),
 	}
 
 
@@ -97,11 +98,16 @@ func advance_day() -> void:
 	if "month" in ev:
 		month_passed.emit()
 		government_changed.emit()
+	if "parliament" in ev or "month" in ev:
+		parliament_changed.emit()
+	if "parliament" in ev:
+		budget_changed.emit()
 	if sim.news.size() != n_news:
 		news_added.emit()
 
 
 signal government_changed
+signal parliament_changed
 
 
 func apply_budget(taxes: Dictionary, spend: Dictionary) -> bool:
@@ -109,9 +115,22 @@ func apply_budget(taxes: Dictionary, spend: Dictionary) -> bool:
 	var ok: bool = sim.apply_budget(taxes, spend)
 	budget_changed.emit()
 	government_changed.emit()
+	parliament_changed.emit()
 	if sim.news.size() != n_news:
 		news_added.emit()
 	return ok
+
+
+## Każda akcja gracza w parlamencie (projekt, tryb pilny, negocjacje...) przez tę funkcję,
+## żeby interfejs dostał sygnały. f dostaje sim.
+func parliament_action(f: Callable) -> Variant:
+	var n_news: int = sim.news.size()
+	var r = f.call(sim)
+	parliament_changed.emit()
+	government_changed.emit()
+	if sim.news.size() != n_news:
+		news_added.emit()
+	return r
 
 
 func form_cabinet(picks: Dictionary, fictional: bool) -> void:

@@ -5,6 +5,7 @@ extends PanelContainer
 const Style := preload("res://scripts/ui/style.gd")
 const Budget := preload("res://scripts/sim/budget.gd")
 const Politics := preload("res://scripts/sim/politics.gd")
+const Parliament := preload("res://scripts/sim/parliament.gd")
 
 signal closed
 
@@ -69,7 +70,8 @@ func _ready() -> void:
 	reset.pressed.connect(reset_draft)
 	btns.add_child(reset)
 	_apply_btn = Button.new()
-	_apply_btn.text = "Wprowadź zmiany"
+	_apply_btn.text = "Wyślij projekt do Sejmu"
+	_apply_btn.tooltip_text = "Zmiana podatków i wydatków to ustawa: konsultacje (14 dni), Sejm, Senat i 14 dni vacatio legis.\nPrzebieg i negocjacje w panelu Parlament."
 	_apply_btn.add_theme_font_override("font", Style.font_bold())
 	_apply_btn.pressed.connect(_apply)
 	btns.add_child(_apply_btn)
@@ -303,8 +305,12 @@ func refresh() -> void:
 	var who := Politics.display_name(sim, Politics.minister(sim, "finanse")) if Politics.minister(sim, "finanse") != "" else "Urzędnicy ministerstwa"
 	var qcol: Color = [Style.GOOD, Style.WARN, Style.BAD][int(q.level)]
 	var src := "\n[color=%s]Dane: %s · dokładność prognoz: %s[/color]" % [_hex(qcol), who, q.label]
-	if sim.pol.formed and not Politics.has_majority(sim):
-		src += "\n[color=%s]Rząd nie ma większości w Sejmie: zmiany zostaną odrzucone.[/color]" % _hex(Style.BAD)
+	var pending := 0
+	for b in sim.parl.bills:
+		if b.kind == "budget":
+			pending += 1
+	if pending > 0:
+		src += "\n[color=%s]W Sejmie: %d %s budżetowe w drodze (panel Parlament).[/color]" % [_hex(Style.BLUE), pending, "projekt" if pending == 1 else "projekty"]
 	if not changed:
 		_forecast.text = "[b]Minister finansów:[/b] budżet wykonuje się zgodnie z planem. Zmień stawki lub kwoty, a pokażę skutki przed ich wprowadzeniem." + src
 		return
@@ -327,7 +333,20 @@ func refresh() -> void:
 		txt += "\nCeny: jednorazowo [color=%s]%s pkt proc.[/color] inflacji w ciągu pół roku (VAT i akcyza)." % [_hex(Style.BAD if price > 0.0 else Style.GOOD), Style.signed(price, 2)]
 	if 100.0 * -new_bal / gdp > 3.0:
 		txt += "\n[color=%s]Uwaga: deficyt powyżej 3%% PKB łamie reguły UE i podniesie koszt długu.[/color]" % _hex(Style.WARN)
-	txt += "\n[color=%s]Skutki dla gospodarki (popyt, zatrudnienie, inwestycje) pojawią się w ciągu kolejnych miesięcy.[/color]" % _hex(Style.TEXT_DIM)
+	if sim.pol.formed:
+		var spend := {}
+		for k in draft_spend:
+			if absf(float(draft_spend[k]) - float(_base_spend[k])) > 0.01:
+				spend[k] = draft_spend[k]
+		var bill := Parliament.draft_budget(sim, draft_taxes, spend)
+		if not bill.is_empty():
+			var r := Parliament.tally(sim, bill)
+			txt += "\n[b]Sejm[/b] (przewidywanie): za [color=%s]%s[/color], przeciw %s, potrzeba %s. %s" % [
+				_hex(Style.GOOD if r.passed else Style.BAD), Politics.pct(r.yes), Politics.pct(r.no), Politics.pct(r.need),
+				"Projekt ma większość." if r.passed else "[color=%s]Bez większości: trzeba negocjować głosy albo zmienić projekt.[/color]" % _hex(Style.BAD)]
+			if r.rebels > 0.05:
+				txt += " Buntownicy w klubie: %s." % Politics.pct(r.rebels)
+	txt += "\n[color=%s]Zmiany wejdą w życie po przejściu ustawy (ok. 6 tygodni), a skutki dla gospodarki pojawią się w kolejnych miesiącach.[/color]" % _hex(Style.TEXT_DIM)
 	_forecast.text = txt + src
 
 
