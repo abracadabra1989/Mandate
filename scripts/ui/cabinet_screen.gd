@@ -8,6 +8,7 @@ const Politics := preload("res://scripts/sim/politics.gd")
 
 signal closed
 signal sworn_in
+signal country_chosen(id: String)
 
 var live := false
 var picks := {}
@@ -108,8 +109,9 @@ func _on_swear() -> void:
 
 func _intro(sim) -> String:
 	if sim.pol.mode == "solo":
-		return "Twoja partia wygrała wybory 13 października 2019 i ma samodzielną większość. Obsadź 10 resortów i zaprzysięż rząd."
-	return "Twoja partia wygrała wybory 13 października 2019, ale do większości (51%% miejsc) brakuje jej %s. Zaproś koalicjantów i obsadź 10 resortów." % Politics.pct(Politics.majority_pct(sim) - Politics.share(sim, sim.db.politics.player_party))
+		return ("Twoja partia wygrała wybory " + String(sim.country.constitution.last_election) + " i ma samodzielną większość. Obsadź 10 resortów i zaprzysięż rząd.")
+	return "Twoja partia wygrała wybory %s, ale do większości (%s miejsc) brakuje jej %s. Zaproś koalicjantów i obsadź 10 resortów." % [
+		sim.country.constitution.last_election, Politics.pct(Politics.majority_pct(sim)), Politics.pct(Politics.majority_pct(sim) - Politics.share(sim, sim.db.politics.player_party))]
 
 
 func _set_mode(mode: String) -> void:
@@ -186,6 +188,20 @@ func _build_left(sim) -> void:
 			_left.add_child(_kv("    " + String(k), Style.signed(float(parts[k]), 1, " pkt"), Style.GOOD if float(parts[k]) >= 0.0 else Style.BAD))
 		_left.add_child(HSeparator.new())
 	if not live:
+		_left.add_child(Style.label("KRAJ", 12, Style.TEXT_DIM, true))
+		var ch := HBoxContainer.new()
+		ch.add_theme_constant_override("separation", 6)
+		_left.add_child(ch)
+		for c in Game.countries():
+			var cb := Button.new()
+			cb.text = String(c.name)
+			cb.toggle_mode = true
+			cb.button_pressed = c.id == Game.country_id
+			cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			cb.tooltip_text = "Nowa gra w tym kraju: jego gospodarka, budżet, partie, politycy i prawo z 2020 roku."
+			var cid: String = c.id
+			cb.pressed.connect(func(): country_chosen.emit(cid))
+			ch.add_child(cb)
 		_left.add_child(Style.label("JAK RZĄDZISZ PO WYBORACH", 12, Style.TEXT_DIM, true))
 		var mh := HBoxContainer.new()
 		mh.add_theme_constant_override("separation", 6)
@@ -215,7 +231,7 @@ func _build_left(sim) -> void:
 		le.text_submitted.connect(func(t): _rename(t))
 		le.focus_exited.connect(func(): _rename(le.text))
 		nh.add_child(le)
-	_left.add_child(Style.label("SEJM: UDZIAŁ MIEJSC W PROCENTACH", 12, Style.TEXT_DIM, true))
+	_left.add_child(Style.label(String(sim.country.constitution.lower.name).to_upper() + ": UDZIAŁ MIEJSC W PROCENTACH", 12, Style.TEXT_DIM, true))
 	_hemi = _Hemicycle.new()
 	_hemi.custom_minimum_size = Vector2(420, 200)
 	_hemi.setup(sim)
@@ -392,7 +408,6 @@ class _Traits extends Control:
 
 ## Półkole parlamentu: 200 kropek po 0,5% miejsc, kolory partii od lewej do prawej.
 class _Hemicycle extends Control:
-	const ORDER := ["lew", "ko", "psl", "mn", "gracz", "niez", "por", "pis", "sp", "konf"]
 	var seats: Array = []  # [kolor, w_koalicji]
 
 	func setup(sim) -> void:
@@ -400,7 +415,7 @@ class _Hemicycle extends Control:
 		var colors := {"niez": Color(0.6, 0.6, 0.6)}
 		for p in sim.db.politics.parties:
 			colors[p.id] = Color(p.color)
-		for pid in ORDER:
+		for pid in sim.db.politics.seat_order:
 			for i in range(int(round(float(sim.pol.shares.get(pid, 0.0)) * 2.0))):
 				seats.append([colors.get(pid, Color.GRAY), pid in sim.pol.coalition])
 		queue_redraw()

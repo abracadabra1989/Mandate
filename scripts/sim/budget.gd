@@ -1,5 +1,5 @@
 ## Podatki i wydatki państwa: liczenie wpływów z ustawień gracza i podstaw z gospodarki.
-## Wszystkie kwoty w mld zł rocznie. Funkcje statyczne, stan trzyma Sim.
+## Wszystkie kwoty w mld waluty kraju rocznie. Funkcje statyczne, stan trzyma Sim.
 extends RefCounted
 
 # Środki 20 przedziałów rozkładu normalnego (do rozkładu płac).
@@ -7,11 +7,11 @@ const Z := [-1.95996, -1.43953, -1.15035, -0.93459, -0.75542, -0.59776, -0.45376
 	-0.18912, -0.06271, 0.06271, 0.18912, 0.31864, 0.45376, 0.59776, 0.75542, 0.93459,
 	1.15035, 1.43953, 1.95996]
 const WAGE_SIGMA := 0.62
-const CHILDREN := 6.9  # mln dzieci
+static var CHILDREN := 6.9  # mln dzieci (z danych kraju)
 const CHILD_CLAIM := 0.8
 
-# Udziały konsumpcji objętej stawkami VAT: podstawowa, obniżona, najniższa (reszta zwolniona).
-const VAT_SHARES := {"standard": 0.52, "reduced": 0.28, "super": 0.12}
+# Udziały konsumpcji objętej stawkami VAT (z danych kraju; reszta zwolniona).
+static var VAT_SHARES := {"standard": 0.52, "reduced": 0.28, "super": 0.12}
 # Akcyza: udział we wpływach, wrażliwość popytu/przemytu, waga w koszyku cen (CPI).
 const EXCISE := {
 	"fuel": {"share": 0.44, "elastic": 0.25, "cpi": 0.020},
@@ -19,6 +19,14 @@ const EXCISE := {
 	"tobacco": {"share": 0.28, "elastic": 0.6, "cpi": 0.015},
 	"energy": {"share": 0.13, "elastic": 0.1, "cpi": 0.005},
 }
+
+
+## Ustawienia zależne od kraju: udziały stawek VAT, liczba dzieci.
+static func configure(sim) -> void:
+	for t in sim.db.budget.taxes:
+		if t.id == "vat" and t.has("shares"):
+			VAT_SHARES = t.shares
+	CHILDREN = float(sim.db.economy.macro.get("children", 6.9))
 
 
 static func param(sim, tax_id: String, p_id: String) -> float:
@@ -48,7 +56,7 @@ static func pit_effective(params: Dictionary, avg_wage: float) -> float:
 static func vat_effective(params: Dictionary) -> float:
 	var e := 0.0
 	for k in VAT_SHARES:
-		e += float(VAT_SHARES[k]) * float(params[k]) / 100.0
+		e += float(VAT_SHARES[k]) * float(params.get(k, 0.0)) / 100.0
 	return e
 
 
@@ -57,7 +65,11 @@ static func cit_effective(params: Dictionary) -> float:
 
 
 static func social_rate(params: Dictionary) -> float:
-	return (float(params.pension) + float(params.disability) + float(params.sickness)) / 100.0
+	# Suma wszystkich składek kraju (np. emerytalna, rentowa, chorobowa albo od bezrobocia, pielęgnacyjna).
+	var r := 0.0
+	for k in params:
+		r += float(params[k])
+	return r / 100.0
 
 
 ## Podstawy opodatkowania z bieżącego stanu gospodarki (mld zł rocznie, ceny bieżące).
@@ -83,7 +95,7 @@ static func raw_revenue(tax_id: String, params: Dictionary, b: Dictionary, start
 			var eff := pit_effective(params, b.avg_wage)
 			var eff0 := pit_effective(start.pit, b.avg_wage)
 			var dodge := 1.0 - 0.8 * maxf(eff - eff0, 0.0)
-			var child := CHILDREN * CHILD_CLAIM * float(params.child) / 1000.0  # mld zł
+			var child := CHILDREN * CHILD_CLAIM * float(params.get("child", 0.0)) / 1000.0  # mld
 			return eff * (b.wages + b.pensions) * dodge - child
 		"cit":
 			var eff := cit_effective(params)

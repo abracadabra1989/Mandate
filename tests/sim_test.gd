@@ -142,6 +142,7 @@ func _init() -> void:
 	Politics.form_cabinet(sb, pb)
 	check(Budget.total(Budget.revenues(sa)) > Budget.total(Budget.revenues(sb)), "kompetentny minister finansów zbiera więcej")
 	_parliament_tests(db)
+	_germany_tests()
 	if fails == 0:
 		print("WSZYSTKIE TESTY OK")
 	else:
@@ -263,3 +264,50 @@ func _parliament_tests(db: Dictionary) -> void:
 	print("  opozycja w 2 lata: %d projektów, dyscyplina %.0f, frakcje %s" % [opp, o.parl.discipline, str(o.parl.factions)])
 	check(opp >= 1, "opozycja składa projekty ustaw")
 	check(int(o.parl.laws.aborcja) == 2, "przy samodzielnej większości opozycja nie zmienia prawa aborcyjnego")
+
+
+func _germany_tests() -> void:
+	print("Niemcy (strefa euro)")
+	var db := GameScript.load_db("DEU")
+	var g = Sim.new()
+	g.setup(db, 7)
+	print("Start: dochody %.1f, wydatki %.1f, saldo %.2f%% PKB, dług %.1f%% PKB, bezrobocie %.2f%%, 10L %.2f%%" % [
+		Budget.total(g.revenue), g.total_spending(), -g.deficit_pct(), g.debt_to_gdp(), g.e.unemp, g.e.y10])
+	check(g.euro, "Niemcy są w strefie euro")
+	check(g.province("de_by").size() > 0 and g.provinces.size() == 16, "16 krajów związkowych")
+	check(absf(Budget.total(g.revenue) - 1612.0) < 2.0, "wpływy startowe zgodne z danymi 2019")
+	check(g.deficit_pct() < -1.0 and g.deficit_pct() > -2.0, "nadwyżka ok. 1,5% PKB")
+	check(absf(g.debt_to_gdp() - 59.6) < 1.0, "dług ok. 59,6% PKB")
+	check(absf(g.e.unemp - 4.9) < 0.3, "bezrobocie ok. 4,9%")
+	check(g.cur() == "€", "waluta: euro")
+	for i in range(365 * 4 + 1):
+		g.advance_day()
+		if g.date.d == 1 and g.date.m == 1:
+			print("%d: PKB %.0f mld €, wzrost %.1f%%, inflacja %.1f%%, bezrobocie %.1f%%, stopa %.2f%%, EUR/USD %.3f, 10L %.2f%%, saldo %.1f%%, dług %.1f%%" % [
+				g.date.y, g.e.gdp_nom, g.e.growth, g.e.infl_yoy, g.e.unemp, g.e.rate, 1.0 / g.e.eurusd,
+				g.e.y10, -g.deficit_pct(), g.debt_to_gdp()])
+	check(g.e.rate == 0.0, "stopy ustala EBC: bez zmian mimo sytuacji w Niemczech")
+	check(g.e.eur == 1.0, "brak własnego kursu")
+	check(g.e.growth > -1.0 and g.e.growth < 4.0, "wzrost PKB w rozsądnym zakresie")
+	check(g.e.infl_yoy > 0.0 and g.e.infl_yoy < 4.5, "inflacja w rozsądnym zakresie")
+	check(g.e.unemp > 2.0 and g.e.unemp < 9.0, "bezrobocie w rozsądnym zakresie")
+	# Koalicja z CDU/CSU, ustawa przez Bundestag i Bundesrat.
+	var k = Sim.new()
+	k.setup(db, 7)
+	Politics.toggle_partner(k, "union", true)
+	check(Politics.has_majority(k), "partia gracza z CDU/CSU ma większość")
+	var picks: Dictionary = Politics.auto_picks(k)
+	check(Politics.politician(k, picks.msw).party == "union", "CDU/CSU dostaje MSW (żądanie koalicyjne)")
+	Politics.form_cabinet(k, picks)
+	var mb := Parliament.submit_social(k, "marihuana", 2)
+	var r := Parliament.tally(k, mb)
+	print("  legalna marihuana w Bundestagu: za %.1f, przeciw %.1f, CDU/CSU za %.1f z %.1f" % [r.yes, r.no, r.rows.union.yes, r.rows.union.share])
+	check(r.rows.union.no > r.rows.union.yes, "CDU/CSU głosuje przeciw legalizacji marihuany")
+	var t: Dictionary = k.tax_params.duplicate(true)
+	t.vat.standard = 16.0
+	k.apply_budget(t, {})
+	for i in range(100):
+		k.advance_day()
+	check(k.news.any(func(x): return String(x.text).begins_with("Bundestag")), "głosowania odbywają się w Bundestagu")
+	check(k.news.any(func(x): return String(x.text).begins_with("Bundesrat")), "Bundesrat głosuje po Bundestagu")
+	check(float(k.tax_params.vat.standard) == 16.0, "obniżka VAT do 16% weszła w życie")

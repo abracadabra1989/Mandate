@@ -1,0 +1,68 @@
+{
+ "id": "POL",
+ "name": "Polska",
+ "name_full": "Rzeczpospolita Polska",
+ "name_gen": "Polski",
+ "people": "Polaków",
+ "flag": [
+  "#f5f5f5",
+  "#dc143c"
+ ],
+ "region": {
+  "one": "województwo",
+  "many": "województwa",
+  "panel": "województwa"
+ },
+ "currency": {
+  "code": "PLN",
+  "symbol": "zł",
+  "euro": false,
+  "name_gen": "złotego",
+  "bank": "NBP",
+  "bank_full": "Narodowy Bank Polski",
+  "council": "RPP",
+  "council_full": "Rada Polityki Pieniężnej",
+  "target": 2.5,
+  "fx_label": "EUR/PLN"
+ },
+ "stats_office": "GUS",
+ "finance_ministry": "Ministerstwo Finansów",
+ "budget_note": "Sektor finansów publicznych: rząd, samorządy, ZUS i NFZ. Kwoty roczne w mld zł. Liczby podaje Ministerstwo Finansów.",
+ "debt_limit": {
+  "pct": 60,
+  "text": "Limit w Konstytucji: 60% PKB"
+ },
+ "pension_indexation_month": 3,
+ "constitution": {
+  "majority_pct": 51.0,
+  "term_years": 4,
+  "lower": {
+   "name": "Sejm",
+   "in": "w Sejmie",
+   "to": "do Sejmu",
+   "gen": "Sejmu"
+  },
+  "upper": {
+   "name": "Senat",
+   "can_reject": true,
+   "note": "Senat może odrzucić ustawę, a Sejm może odrzucić jego weto."
+  },
+  "stages": {
+   "consult": 14,
+   "lower": 14,
+   "lower_urgent": 5,
+   "upper": 14,
+   "upper_urgent": 3,
+   "override": 7,
+   "vacatio": 14
+  },
+  "last_election": "13 października 2019",
+  "next_election": {
+   "y": 2023,
+   "m": 10,
+   "d": 15,
+   "text": "jesień 2023"
+  }
+ },
+ "start_news": "Rząd rozpoczyna pracę. Gospodarka rośnie w tempie 4,5%, bezrobocie jest najniższe w historii."
+}

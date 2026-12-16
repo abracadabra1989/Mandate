@@ -10,8 +10,8 @@ Użycie:
 Wymaga: pip install "shapely>=2.1"
 
 Odwzorowanie: Millera (jak na wielu mapach świata), x rośnie na wschód, y na południe.
-Prowincja to jednostka mapy. Na razie tylko Polska ma prawdziwe prowincje
-(województwa); reszta świata ma jedną prowincję na kraj.
+Prowincja to jednostka mapy. Kraje grywalne (DETAIL) mają prawdziwe prowincje
+(Polska: województwa, Niemcy: kraje związkowe); reszta świata ma jedną prowincję na kraj.
 """
 import json
 import math
@@ -27,13 +27,18 @@ R = S * 180.0 / math.pi
 LAT_MIN, LAT_MAX = -57.0, 84.0
 TOL = 0.02                    # uproszczenie granic w stopniach
 MIN_PART = 0.03               # mniejsze wyspy pomijamy (stopnie kwadratowe)
-DETAIL = ['POL']              # kraje z prowincjami z admin-1
+DETAIL = ['POL', 'DEU']       # kraje grywalne: prowincje z admin-1
 
 PROVINCE_IDS = {
     'PL-DS': 'dol', 'PL-KP': 'kuj', 'PL-LU': 'lbl', 'PL-LB': 'lbu', 'PL-LD': 'ldz', 'PL-MA': 'mal',
     'PL-MZ': 'maz', 'PL-OP': 'opo', 'PL-PK': 'pkr', 'PL-PD': 'pdl', 'PL-PM': 'pom', 'PL-SL': 'sla',
     'PL-SK': 'swi', 'PL-WN': 'war', 'PL-WP': 'wlk', 'PL-ZP': 'zach',
+    'DE-BW': 'de_bw', 'DE-BY': 'de_by', 'DE-BE': 'de_be', 'DE-BB': 'de_bb', 'DE-HB': 'de_hb', 'DE-HH': 'de_hh',
+    'DE-HE': 'de_he', 'DE-MV': 'de_mv', 'DE-NI': 'de_ni', 'DE-NW': 'de_nw', 'DE-RP': 'de_rp', 'DE-SL': 'de_sl',
+    'DE-SN': 'de_sn', 'DE-ST': 'de_st', 'DE-SH': 'de_sh', 'DE-TH': 'de_th',
 }
+# Miasta pokazywane w krajach grywalnych: od tej liczby mieszkańców.
+CITY_MIN = {'POL': 100000, 'DEU': 400000}
 # Polskie nazwy stolic i miast (Natural Earth ma nazwy angielskie lub lokalne).
 CITY_PL = {
     'Warsaw': 'Warszawa', 'Krakow': 'Kraków', 'Prague': 'Praga', 'Vienna': 'Wiedeń', 'Vilnius': 'Wilno',
@@ -52,6 +57,10 @@ CITY_PL = {
     'Buenos Aires': 'Buenos Aires', 'Amsterdam': 'Amsterdam', 'Madrid': 'Madryt', 'Berlin': 'Berlin',
     'Bratislava': 'Bratysława', 'Kabul': 'Kabul', 'Islamabad': 'Islamabad', 'Algiers': 'Algier', 'Tunis': 'Tunis',
     'Tripoli': 'Trypolis', 'Rabat': 'Rabat', 'Astana': 'Astana', 'Nur-Sultan': 'Astana', 'Tashkent': 'Taszkent',
+    'Munich': 'Monachium', 'München': 'Monachium', 'Cologne': 'Kolonia', 'Köln': 'Kolonia',
+    'Frankfurt': 'Frankfurt nad Menem', 'Frankfurt am Main': 'Frankfurt nad Menem', 'Hanover': 'Hanower',
+    'Hannover': 'Hanower', 'Nuremberg': 'Norymberga', 'Nürnberg': 'Norymberga', 'Leipzig': 'Lipsk',
+    'Dresden': 'Drezno', 'Bremen': 'Brema',
     'Warszawa': 'Warszawa', 'Lodz': 'Łódź', 'Wroclaw': 'Wrocław', 'Poznan': 'Poznań', 'Gdansk': 'Gdańsk',
 }
 # Miejsca napisów województw (dł., szer.), dobrane ręcznie, żeby nie wchodziły na miasta.
@@ -60,6 +69,7 @@ LABEL_POS = {
     'mal': (20.3, 49.85), 'maz': (21.2, 52.8), 'opo': (17.85, 50.65), 'pkr': (22.2, 49.95), 'pdl': (22.9, 53.35),
     'pom': (17.9, 54.15), 'sla': (19.0, 50.55), 'swi': (20.75, 50.75), 'war': (20.8, 53.85), 'wlk': (17.3, 52.25),
     'zach': (15.3, 53.5),
+    'de_bb': (13.4, 52.0), 'de_be': (13.4, 52.52), 'de_hb': (8.8, 53.08), 'de_hh': (10.0, 53.55),
 }
 
 
@@ -161,6 +171,8 @@ def main():
             continue
         pid = PROVINCE_IDS.get(p['iso_3166_2'], p['iso_3166_2'])
         name = (p.get('name_pl') or p['name']).replace('województwo ', '')
+        if p['adm0_a3'] == 'POL':
+            name = name.lower()
         units.append((pid, p['adm0_a3'], name, shape(f['geometry']).buffer(0)))
 
     geoms = [u[3] for u in units]
@@ -204,7 +216,7 @@ def main():
     cities = []
     for f in places:
         p = f['properties']
-        if p['adm0_a3'] == 'POL' and p['pop_max'] >= 100000 or p['adm0cap'] == 1 and p['adm0_a3'] in cinfo:
+        if p['adm0_a3'] in CITY_MIN and p['pop_max'] >= CITY_MIN[p['adm0_a3']] or p['adm0cap'] == 1 and p['adm0_a3'] in cinfo:
             name = CITY_PL.get(p['name'], p['name'])
             cities.append({'name': name, 'country': p['adm0_a3'], 'capital': p['adm0cap'] == 1,
                            'pop': int(p['pop_max']), 'pos': [round(v, 1) for v in proj(p['longitude'], p['latitude'])]})

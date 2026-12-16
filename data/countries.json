@@ -1,0 +1,13 @@
+{
+ "note": "Kraje grywalne. Każdy ma katalog data/countries/<id>/ z plikami country, economy, budget, politics, laws.",
+ "countries": [
+  {
+   "id": "POL",
+   "name": "Polska"
+  },
+  {
+   "id": "DEU",
+   "name": "Niemcy"
+  }
+ ]
+}

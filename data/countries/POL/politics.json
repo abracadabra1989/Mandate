@@ -1557,5 +1557,17 @@
   "Laskowski",
   "Ostrowski"
  ],
- "seats_note": "Prawdziwy wynik 2019: Zjednoczona Prawica 235 (PiS 200, Porozumienie 18, SP 17), KO 134, Lewica 49, PSL 30, Konfederacja 11, MN 1. Udziały w parlamencie podajemy w procentach, żeby ten sam model działał dla każdego kraju."
+ "seats_note": "Prawdziwy wynik 2019: Zjednoczona Prawica 235 (PiS 200, Porozumienie 18, SP 17), KO 134, Lewica 49, PSL 30, Konfederacja 11, MN 1. Udziały w parlamencie podajemy w procentach, żeby ten sam model działał dla każdego kraju.",
+ "seat_order": [
+  "lew",
+  "ko",
+  "psl",
+  "mn",
+  "gracz",
+  "niez",
+  "por",
+  "pis",
+  "sp",
+  "konf"
+ ]
 }

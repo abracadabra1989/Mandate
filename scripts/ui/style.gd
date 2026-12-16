@@ -14,6 +14,7 @@ const WARN := Color(0.95, 0.78, 0.35)
 const BAD := Color(0.94, 0.42, 0.38)
 const BLUE := Color(0.45, 0.68, 0.92)
 
+const SimScript := preload("res://scripts/sim/sim.gd")
 const FONT_PATH := "res://assets/fonts/Inter.ttf"
 
 static var _font: Font
@@ -143,8 +144,9 @@ static func pct(v: float, decimals: int = 1) -> String:
 	return num(v, decimals) + "%"
 
 
+## Kwota w mld waluty kraju gracza (zł, €).
 static func bln(v: float, decimals: int = 1) -> String:
-	return num(v, decimals) + " mld zł"
+	return num(v, decimals) + " mld " + SimScript.money
 
 
 static func signed(v: float, decimals: int = 1, suffix: String = "") -> String:

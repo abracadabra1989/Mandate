@@ -1,0 +1,1322 @@
+{
+ "note": "Przybliżony stan Niemiec na 1 stycznia 2020 (dane za 2019). Mld euro rocznie, tys. osób, mln mieszkańców.",
+ "macro": {
+  "gdp": 3449.0,
+  "gdp_growth": 0.6,
+  "population": 83.167,
+  "cpi": 1.5,
+  "cpi_target": 2.0,
+  "policy_rate": 0.0,
+  "fx_eur": 1.0,
+  "fx_usd": 0.8902,
+  "term_premium": -0.2,
+  "bond_10y": -0.19,
+  "debt": 2057.0,
+  "debt_avg_cost": 1.3,
+  "unemployment": 4.9,
+  "avg_wage": 3994.0,
+  "min_wage": 1584.0,
+  "labour_force_ratio": 0.553,
+  "demand": {
+   "C": 52.0,
+   "I": 18.0,
+   "G": 22.5,
+   "X": 47.0,
+   "M": 39.5
+  },
+  "rating": "AAA",
+  "foreign_growth": 1.2,
+  "oil_usd": 66.0,
+  "gas_eur_mwh": 12.0,
+  "wage_growth": 3.0,
+  "children": 13.7,
+  "trend": {
+   "productivity": 0.7,
+   "u_nat": 5.8,
+   "export_gain": 1.5,
+   "labour_force": 0.2
+  }
+ },
+ "sectors": [
+  {
+   "id": "rol",
+   "name": "Rolnictwo",
+   "demand": {
+    "C": 0.55,
+    "I": 0.0,
+    "G": 0.05,
+    "X": 0.4
+   }
+  },
+  {
+   "id": "gor",
+   "name": "Górnictwo",
+   "demand": {
+    "C": 0.05,
+    "I": 0.15,
+    "G": 0.0,
+    "X": 0.3,
+    "E": 0.5
+   }
+  },
+  {
+   "id": "ene",
+   "name": "Energetyka",
+   "demand": {
+    "C": 0.45,
+    "I": 0.0,
+    "G": 0.05,
+    "X": 0.02,
+    "E": 0.48
+   }
+  },
+  {
+   "id": "cie",
+   "name": "Przemysł ciężki",
+   "demand": {
+    "C": 0.05,
+    "I": 0.4,
+    "G": 0.05,
+    "X": 0.5
+   }
+  },
+  {
+   "id": "lek",
+   "name": "Przemysł lekki",
+   "demand": {
+    "C": 0.5,
+    "I": 0.05,
+    "G": 0.0,
+    "X": 0.45
+   }
+  },
+  {
+   "id": "mot",
+   "name": "Motoryzacja",
+   "demand": {
+    "C": 0.15,
+    "I": 0.15,
+    "G": 0.0,
+    "X": 0.7
+   }
+  },
+  {
+   "id": "zbr",
+   "name": "Zbrojeniówka",
+   "demand": {
+    "C": 0.0,
+    "I": 0.0,
+    "G": 0.7,
+    "X": 0.3
+   }
+  },
+  {
+   "id": "bud",
+   "name": "Budownictwo",
+   "demand": {
+    "C": 0.15,
+    "I": 0.7,
+    "G": 0.15,
+    "X": 0.0
+   }
+  },
+  {
+   "id": "han",
+   "name": "Handel",
+   "demand": {
+    "C": 0.75,
+    "I": 0.1,
+    "G": 0.0,
+    "X": 0.15
+   }
+  },
+  {
+   "id": "tra",
+   "name": "Transport i logistyka",
+   "demand": {
+    "C": 0.35,
+    "I": 0.05,
+    "G": 0.05,
+    "X": 0.55
+   }
+  },
+  {
+   "id": "fin",
+   "name": "Finanse",
+   "demand": {
+    "C": 0.55,
+    "I": 0.35,
+    "G": 0.0,
+    "X": 0.1
+   }
+  },
+  {
+   "id": "usl",
+   "name": "IT i usługi",
+   "demand": {
+    "C": 0.5,
+    "I": 0.15,
+    "G": 0.05,
+    "X": 0.3
+   }
+  },
+  {
+   "id": "tur",
+   "name": "Turystyka",
+   "demand": {
+    "C": 0.75,
+    "I": 0.0,
+    "G": 0.0,
+    "X": 0.25
+   }
+  },
+  {
+   "id": "pub",
+   "name": "Usługi publiczne",
+   "demand": {
+    "C": 0.08,
+    "I": 0.0,
+    "G": 0.92,
+    "X": 0.0
+   }
+  }
+ ],
+ "provinces": [
+  {
+   "id": "de_bw",
+   "name": "Badenia-Wirtembergia",
+   "population": 11.1001,
+   "labour_force": 6138.4,
+   "unemployment": 3.2,
+   "avg_wage": 4150,
+   "assets": [
+    "motoryzacja (Daimler, Porsche, Bosch)",
+    "maszyny",
+    "IT"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 3.994,
+     "jobs": 66.39
+    },
+    "gor": {
+     "gva": 0.855,
+     "jobs": 9.84
+    },
+    "ene": {
+     "gva": 11.084,
+     "jobs": 45.92
+    },
+    "cie": {
+     "gva": 48.774,
+     "jobs": 420.95
+    },
+    "lek": {
+     "gva": 38.876,
+     "jobs": 417.55
+    },
+    "mot": {
+     "gva": 37.999,
+     "jobs": 183.66
+    },
+    "zbr": {
+     "gva": 1.582,
+     "jobs": 12.14
+    },
+    "bud": {
+     "gva": 29.194,
+     "jobs": 347.95
+    },
+    "han": {
+     "gva": 79.442,
+     "jobs": 961.67
+    },
+    "tra": {
+     "gva": 23.842,
+     "jobs": 274.36
+    },
+    "fin": {
+     "gva": 16.634,
+     "jobs": 130.97
+    },
+    "usl": {
+     "gva": 125.102,
+     "jobs": 1122.9
+    },
+    "tur": {
+     "gva": 7.368,
+     "jobs": 211.97
+    },
+    "pub": {
+     "gva": 98.145,
+     "jobs": 1735.71
+    }
+   }
+  },
+  {
+   "id": "de_by",
+   "name": "Bawaria",
+   "population": 13.1252,
+   "labour_force": 7258.2,
+   "unemployment": 2.8,
+   "avg_wage": 4100,
+   "assets": [
+    "motoryzacja (BMW, Audi)",
+    "lotnictwo i zbrojeniówka",
+    "turystyka (Alpy)"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 6.293,
+     "jobs": 101.55
+    },
+    "gor": {
+     "gva": 1.036,
+     "jobs": 11.57
+    },
+    "ene": {
+     "gva": 13.434,
+     "jobs": 54.03
+    },
+    "cie": {
+     "gva": 42.227,
+     "jobs": 353.78
+    },
+    "lek": {
+     "gva": 47.121,
+     "jobs": 491.29
+    },
+    "mot": {
+     "gva": 39.149,
+     "jobs": 183.68
+    },
+    "zbr": {
+     "gva": 2.876,
+     "jobs": 21.42
+    },
+    "bud": {
+     "gva": 35.386,
+     "jobs": 409.41
+    },
+    "han": {
+     "gva": 96.29,
+     "jobs": 1131.51
+    },
+    "tra": {
+     "gva": 28.898,
+     "jobs": 322.81
+    },
+    "fin": {
+     "gva": 20.161,
+     "jobs": 154.1
+    },
+    "usl": {
+     "gva": 166.797,
+     "jobs": 1453.34
+    },
+    "tur": {
+     "gva": 11.61,
+     "jobs": 324.23
+    },
+    "pub": {
+     "gva": 118.959,
+     "jobs": 2042.26
+    }
+   }
+  },
+  {
+   "id": "de_be",
+   "name": "Berlin",
+   "population": 3.669,
+   "labour_force": 2029.0,
+   "unemployment": 7.7,
+   "avg_wage": 4100,
+   "assets": [
+    "administracja federalna",
+    "start-upy i IT",
+    "turystyka"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 0.061,
+     "jobs": 0.99
+    },
+    "gor": {
+     "gva": 0.013,
+     "jobs": 0.15
+    },
+    "ene": {
+     "gva": 3.398,
+     "jobs": 13.66
+    },
+    "cie": {
+     "gva": 3.204,
+     "jobs": 26.84
+    },
+    "lek": {
+     "gva": 11.918,
+     "jobs": 124.22
+    },
+    "mot": {
+     "gva": 1.165,
+     "jobs": 5.46
+    },
+    "zbr": {
+     "gva": 0.404,
+     "jobs": 3.01
+    },
+    "bud": {
+     "gva": 8.95,
+     "jobs": 103.52
+    },
+    "han": {
+     "gva": 24.355,
+     "jobs": 286.1
+    },
+    "tra": {
+     "gva": 7.309,
+     "jobs": 81.62
+    },
+    "fin": {
+     "gva": 5.099,
+     "jobs": 38.96
+    },
+    "usl": {
+     "gva": 53.694,
+     "jobs": 467.69
+    },
+    "tur": {
+     "gva": 3.614,
+     "jobs": 100.9
+    },
+    "pub": {
+     "gva": 36.106,
+     "jobs": 619.65
+    }
+   }
+  },
+  {
+   "id": "de_bb",
+   "name": "Brandenburgia",
+   "population": 2.522,
+   "labour_force": 1394.7,
+   "unemployment": 5.6,
+   "avg_wage": 3200,
+   "assets": [
+    "węgiel brunatny (Łużyce)",
+    "energetyka",
+    "logistyka"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 1.238,
+     "jobs": 31.69
+    },
+    "gor": {
+     "gva": 0.398,
+     "jobs": 7.04
+    },
+    "ene": {
+     "gva": 4.295,
+     "jobs": 27.4
+    },
+    "cie": {
+     "gva": 5.4,
+     "jobs": 71.77
+    },
+    "lek": {
+     "gva": 6.026,
+     "jobs": 99.66
+    },
+    "mot": {
+     "gva": 2.945,
+     "jobs": 21.92
+    },
+    "zbr": {
+     "gva": 0.204,
+     "jobs": 2.41
+    },
+    "bud": {
+     "gva": 4.525,
+     "jobs": 83.05
+    },
+    "han": {
+     "gva": 12.314,
+     "jobs": 229.54
+    },
+    "tra": {
+     "gva": 4.804,
+     "jobs": 85.13
+    },
+    "fin": {
+     "gva": 2.578,
+     "jobs": 31.26
+    },
+    "usl": {
+     "gva": 11.635,
+     "jobs": 160.81
+    },
+    "tur": {
+     "gva": 1.142,
+     "jobs": 50.59
+    },
+    "pub": {
+     "gva": 15.213,
+     "jobs": 414.29
+    }
+   }
+  },
+  {
+   "id": "de_hb",
+   "name": "Brema",
+   "population": 0.681,
+   "labour_force": 376.6,
+   "unemployment": 9.5,
+   "avg_wage": 3900,
+   "assets": [
+    "porty",
+    "motoryzacja (Mercedes)",
+    "lotnictwo i kosmos"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 0.027,
+     "jobs": 0.38
+    },
+    "gor": {
+     "gva": 0.057,
+     "jobs": 0.56
+    },
+    "ene": {
+     "gva": 0.737,
+     "jobs": 2.61
+    },
+    "cie": {
+     "gva": 2.317,
+     "jobs": 17.08
+    },
+    "lek": {
+     "gva": 2.585,
+     "jobs": 23.72
+    },
+    "mot": {
+     "gva": 1.895,
+     "jobs": 7.83
+    },
+    "zbr": {
+     "gva": 0.175,
+     "jobs": 1.15
+    },
+    "bud": {
+     "gva": 1.941,
+     "jobs": 19.77
+    },
+    "han": {
+     "gva": 5.283,
+     "jobs": 54.64
+    },
+    "tra": {
+     "gva": 3.171,
+     "jobs": 31.18
+    },
+    "fin": {
+     "gva": 1.106,
+     "jobs": 7.44
+    },
+    "usl": {
+     "gva": 8.319,
+     "jobs": 63.8
+    },
+    "tur": {
+     "gva": 0.49,
+     "jobs": 12.04
+    },
+    "pub": {
+     "gva": 6.526,
+     "jobs": 98.62
+    }
+   }
+  },
+  {
+   "id": "de_hh",
+   "name": "Hamburg",
+   "population": 1.847,
+   "labour_force": 1021.4,
+   "unemployment": 6.1,
+   "avg_wage": 4500,
+   "assets": [
+    "port Hamburg",
+    "handel zagraniczny",
+    "media"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 0.088,
+     "jobs": 1.01
+    },
+    "gor": {
+     "gva": 0.019,
+     "jobs": 0.15
+    },
+    "ene": {
+     "gva": 2.429,
+     "jobs": 6.97
+    },
+    "cie": {
+     "gva": 6.108,
+     "jobs": 36.53
+    },
+    "lek": {
+     "gva": 8.52,
+     "jobs": 63.41
+    },
+    "mot": {
+     "gva": 4.164,
+     "jobs": 13.95
+    },
+    "zbr": {
+     "gva": 0.289,
+     "jobs": 1.54
+    },
+    "bud": {
+     "gva": 6.398,
+     "jobs": 52.85
+    },
+    "han": {
+     "gva": 17.41,
+     "jobs": 146.05
+    },
+    "tra": {
+     "gva": 10.45,
+     "jobs": 83.34
+    },
+    "fin": {
+     "gva": 6.562,
+     "jobs": 35.8
+    },
+    "usl": {
+     "gva": 35.641,
+     "jobs": 221.7
+    },
+    "tur": {
+     "gva": 1.615,
+     "jobs": 32.19
+    },
+    "pub": {
+     "gva": 21.509,
+     "jobs": 263.61
+    }
+   }
+  },
+  {
+   "id": "de_he",
+   "name": "Hesja",
+   "population": 6.2881,
+   "labour_force": 3477.3,
+   "unemployment": 4.3,
+   "avg_wage": 4300,
+   "assets": [
+    "finanse (Frankfurt)",
+    "lotnisko i logistyka",
+    "chemia i farmacja"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 2.108,
+     "jobs": 34.91
+    },
+    "gor": {
+     "gva": 0.451,
+     "jobs": 5.17
+    },
+    "ene": {
+     "gva": 5.85,
+     "jobs": 24.15
+    },
+    "cie": {
+     "gva": 20.227,
+     "jobs": 173.93
+    },
+    "lek": {
+     "gva": 20.519,
+     "jobs": 219.58
+    },
+    "mot": {
+     "gva": 10.028,
+     "jobs": 48.29
+    },
+    "zbr": {
+     "gva": 0.696,
+     "jobs": 5.32
+    },
+    "bud": {
+     "gva": 15.409,
+     "jobs": 182.98
+    },
+    "han": {
+     "gva": 41.93,
+     "jobs": 505.73
+    },
+    "tra": {
+     "gva": 17.617,
+     "jobs": 201.99
+    },
+    "fin": {
+     "gva": 24.582,
+     "jobs": 192.85
+    },
+    "usl": {
+     "gva": 79.235,
+     "jobs": 708.62
+    },
+    "tur": {
+     "gva": 3.889,
+     "jobs": 111.47
+    },
+    "pub": {
+     "gva": 51.801,
+     "jobs": 912.78
+    }
+   }
+  },
+  {
+   "id": "de_mv",
+   "name": "Meklemburgia-Pomorze Przednie",
+   "population": 1.608,
+   "labour_force": 889.2,
+   "unemployment": 7.0,
+   "avg_wage": 3050,
+   "assets": [
+    "turystyka (Bałtyk)",
+    "rolnictwo",
+    "wiatraki"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 1.2,
+     "jobs": 29.25
+    },
+    "gor": {
+     "gva": 0.086,
+     "jobs": 1.44
+    },
+    "ene": {
+     "gva": 1.443,
+     "jobs": 8.77
+    },
+    "cie": {
+     "gva": 3.489,
+     "jobs": 44.16
+    },
+    "lek": {
+     "gva": 3.893,
+     "jobs": 61.32
+    },
+    "mot": {
+     "gva": 1.903,
+     "jobs": 13.49
+    },
+    "zbr": {
+     "gva": 0.132,
+     "jobs": 1.49
+    },
+    "bud": {
+     "gva": 2.924,
+     "jobs": 51.1
+    },
+    "han": {
+     "gva": 7.956,
+     "jobs": 141.24
+    },
+    "tra": {
+     "gva": 2.388,
+     "jobs": 40.29
+    },
+    "fin": {
+     "gva": 1.666,
+     "jobs": 19.23
+    },
+    "usl": {
+     "gva": 6.264,
+     "jobs": 82.46
+    },
+    "tur": {
+     "gva": 1.845,
+     "jobs": 77.83
+    },
+    "pub": {
+     "gva": 9.829,
+     "jobs": 254.92
+    }
+   }
+  },
+  {
+   "id": "de_ni",
+   "name": "Dolna Saksonia",
+   "population": 7.9941,
+   "labour_force": 4420.7,
+   "unemployment": 4.8,
+   "avg_wage": 3800,
+   "assets": [
+    "motoryzacja (Volkswagen)",
+    "rolnictwo",
+    "energia wiatrowa"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 4.717,
+     "jobs": 94.72
+    },
+    "gor": {
+     "gva": 0.505,
+     "jobs": 7.02
+    },
+    "ene": {
+     "gva": 8.509,
+     "jobs": 42.58
+    },
+    "cie": {
+     "gva": 20.574,
+     "jobs": 214.48
+    },
+    "lek": {
+     "gva": 22.959,
+     "jobs": 297.85
+    },
+    "mot": {
+     "gva": 22.44,
+     "jobs": 131.01
+    },
+    "zbr": {
+     "gva": 0.778,
+     "jobs": 7.21
+    },
+    "bud": {
+     "gva": 17.241,
+     "jobs": 248.21
+    },
+    "han": {
+     "gva": 46.915,
+     "jobs": 685.99
+    },
+    "tra": {
+     "gva": 14.08,
+     "jobs": 195.71
+    },
+    "fin": {
+     "gva": 9.823,
+     "jobs": 93.42
+    },
+    "usl": {
+     "gva": 73.879,
+     "jobs": 801.0
+    },
+    "tur": {
+     "gva": 4.351,
+     "jobs": 151.2
+    },
+    "pub": {
+     "gva": 57.96,
+     "jobs": 1238.14
+    }
+   }
+  },
+  {
+   "id": "de_nw",
+   "name": "Nadrenia Północna-Westfalia",
+   "population": 17.9472,
+   "labour_force": 9924.8,
+   "unemployment": 6.2,
+   "avg_wage": 4000,
+   "assets": [
+    "chemia (Bayer)",
+    "stal (Zagłębie Ruhry)",
+    "węgiel brunatny"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 5.618,
+     "jobs": 104.09
+    },
+    "gor": {
+     "gva": 2.405,
+     "jobs": 30.85
+    },
+    "ene": {
+     "gva": 21.826,
+     "jobs": 100.79
+    },
+    "cie": {
+     "gva": 68.602,
+     "jobs": 660.01
+    },
+    "lek": {
+     "gva": 54.681,
+     "jobs": 654.68
+    },
+    "mot": {
+     "gva": 26.724,
+     "jobs": 143.98
+    },
+    "zbr": {
+     "gva": 1.854,
+     "jobs": 15.86
+    },
+    "bud": {
+     "gva": 41.063,
+     "jobs": 545.56
+    },
+    "han": {
+     "gva": 117.325,
+     "jobs": 1583.2
+    },
+    "tra": {
+     "gva": 33.534,
+     "jobs": 430.17
+    },
+    "fin": {
+     "gva": 25.736,
+     "jobs": 225.88
+    },
+    "usl": {
+     "gva": 175.961,
+     "jobs": 1760.61
+    },
+    "tur": {
+     "gva": 10.363,
+     "jobs": 332.35
+    },
+    "pub": {
+     "gva": 138.044,
+     "jobs": 2721.45
+    }
+   }
+  },
+  {
+   "id": "de_rp",
+   "name": "Nadrenia-Palatynat",
+   "population": 4.094,
+   "labour_force": 2264.0,
+   "unemployment": 4.3,
+   "avg_wage": 3750,
+   "assets": [
+    "chemia (BASF)",
+    "wino",
+    "turystyka"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 1.416,
+     "jobs": 30.51
+    },
+    "gor": {
+     "gva": 0.233,
+     "jobs": 3.48
+    },
+    "ene": {
+     "gva": 3.022,
+     "jobs": 16.23
+    },
+    "cie": {
+     "gva": 20.897,
+     "jobs": 233.81
+    },
+    "lek": {
+     "gva": 10.6,
+     "jobs": 147.59
+    },
+    "mot": {
+     "gva": 5.18,
+     "jobs": 32.46
+    },
+    "zbr": {
+     "gva": 0.359,
+     "jobs": 3.57
+    },
+    "bud": {
+     "gva": 7.96,
+     "jobs": 122.99
+    },
+    "han": {
+     "gva": 21.66,
+     "jobs": 339.92
+    },
+    "tra": {
+     "gva": 6.5,
+     "jobs": 96.98
+    },
+    "fin": {
+     "gva": 4.535,
+     "jobs": 46.29
+    },
+    "usl": {
+     "gva": 34.109,
+     "jobs": 396.91
+    },
+    "tur": {
+     "gva": 2.21,
+     "jobs": 82.42
+    },
+    "pub": {
+     "gva": 26.759,
+     "jobs": 613.51
+    }
+   }
+  },
+  {
+   "id": "de_sl",
+   "name": "Saara",
+   "population": 0.987,
+   "labour_force": 545.8,
+   "unemployment": 6.2,
+   "avg_wage": 3700,
+   "assets": [
+    "stal",
+    "motoryzacja",
+    "dawne kopalnie"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 0.283,
+     "jobs": 5.6
+    },
+    "gor": {
+     "gva": 0.091,
+     "jobs": 1.25
+    },
+    "ene": {
+     "gva": 0.786,
+     "jobs": 3.88
+    },
+    "cie": {
+     "gva": 4.448,
+     "jobs": 45.69
+    },
+    "lek": {
+     "gva": 2.758,
+     "jobs": 35.25
+    },
+    "mot": {
+     "gva": 2.695,
+     "jobs": 15.5
+    },
+    "zbr": {
+     "gva": 0.094,
+     "jobs": 0.85
+    },
+    "bud": {
+     "gva": 2.071,
+     "jobs": 29.37
+    },
+    "han": {
+     "gva": 5.635,
+     "jobs": 81.18
+    },
+    "tra": {
+     "gva": 1.691,
+     "jobs": 23.16
+    },
+    "fin": {
+     "gva": 1.18,
+     "jobs": 11.06
+    },
+    "usl": {
+     "gva": 8.874,
+     "jobs": 94.79
+    },
+    "tur": {
+     "gva": 0.523,
+     "jobs": 17.89
+    },
+    "pub": {
+     "gva": 6.962,
+     "jobs": 146.52
+    }
+   }
+  },
+  {
+   "id": "de_sn",
+   "name": "Saksonia",
+   "population": 4.072,
+   "labour_force": 2251.8,
+   "unemployment": 5.5,
+   "avg_wage": 3200,
+   "assets": [
+    "motoryzacja (VW, BMW, Porsche)",
+    "mikroelektronika",
+    "węgiel brunatny"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 1.036,
+     "jobs": 24.67
+    },
+    "gor": {
+     "gva": 0.333,
+     "jobs": 5.48
+    },
+    "ene": {
+     "gva": 2.874,
+     "jobs": 17.06
+    },
+    "cie": {
+     "gva": 10.841,
+     "jobs": 134.08
+    },
+    "lek": {
+     "gva": 10.082,
+     "jobs": 155.16
+    },
+    "mot": {
+     "gva": 7.391,
+     "jobs": 51.19
+    },
+    "zbr": {
+     "gva": 0.342,
+     "jobs": 3.76
+    },
+    "bud": {
+     "gva": 7.571,
+     "jobs": 129.3
+    },
+    "han": {
+     "gva": 20.601,
+     "jobs": 357.36
+    },
+    "tra": {
+     "gva": 6.183,
+     "jobs": 101.95
+    },
+    "fin": {
+     "gva": 4.314,
+     "jobs": 48.67
+    },
+    "usl": {
+     "gva": 29.198,
+     "jobs": 375.55
+    },
+    "tur": {
+     "gva": 1.911,
+     "jobs": 78.77
+    },
+    "pub": {
+     "gva": 25.451,
+     "jobs": 645.0
+    }
+   }
+  },
+  {
+   "id": "de_st",
+   "name": "Saksonia-Anhalt",
+   "population": 2.195,
+   "labour_force": 1213.8,
+   "unemployment": 7.0,
+   "avg_wage": 3150,
+   "assets": [
+    "chemia (Leuna)",
+    "rolnictwo",
+    "energetyka"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 1.012,
+     "jobs": 24.99
+    },
+    "gor": {
+     "gva": 0.162,
+     "jobs": 2.78
+    },
+    "ene": {
+     "gva": 1.965,
+     "jobs": 12.1
+    },
+    "cie": {
+     "gva": 7.06,
+     "jobs": 90.55
+    },
+    "lek": {
+     "gva": 4.924,
+     "jobs": 78.59
+    },
+    "mot": {
+     "gva": 2.407,
+     "jobs": 17.28
+    },
+    "zbr": {
+     "gva": 0.167,
+     "jobs": 1.9
+    },
+    "bud": {
+     "gva": 3.698,
+     "jobs": 65.49
+    },
+    "han": {
+     "gva": 10.062,
+     "jobs": 181.0
+    },
+    "tra": {
+     "gva": 3.02,
+     "jobs": 51.64
+    },
+    "fin": {
+     "gva": 2.107,
+     "jobs": 24.65
+    },
+    "usl": {
+     "gva": 15.846,
+     "jobs": 211.34
+    },
+    "tur": {
+     "gva": 0.933,
+     "jobs": 39.89
+    },
+    "pub": {
+     "gva": 12.431,
+     "jobs": 326.68
+    }
+   }
+  },
+  {
+   "id": "de_sh",
+   "name": "Szlezwik-Holsztyn",
+   "population": 2.904,
+   "labour_force": 1605.9,
+   "unemployment": 5.2,
+   "avg_wage": 3600,
+   "assets": [
+    "energia wiatrowa",
+    "turystyka",
+    "porty"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 1.354,
+     "jobs": 29.88
+    },
+    "gor": {
+     "gva": 0.161,
+     "jobs": 2.46
+    },
+    "ene": {
+     "gva": 3.339,
+     "jobs": 18.37
+    },
+    "cie": {
+     "gva": 6.559,
+     "jobs": 75.19
+    },
+    "lek": {
+     "gva": 7.32,
+     "jobs": 104.42
+    },
+    "mot": {
+     "gva": 3.577,
+     "jobs": 22.96
+    },
+    "zbr": {
+     "gva": 0.248,
+     "jobs": 2.53
+    },
+    "bud": {
+     "gva": 5.497,
+     "jobs": 87.02
+    },
+    "han": {
+     "gva": 14.958,
+     "jobs": 240.49
+    },
+    "tra": {
+     "gva": 6.285,
+     "jobs": 96.06
+    },
+    "fin": {
+     "gva": 3.132,
+     "jobs": 32.75
+    },
+    "usl": {
+     "gva": 23.555,
+     "jobs": 280.81
+    },
+    "tur": {
+     "gva": 2.497,
+     "jobs": 95.41
+    },
+    "pub": {
+     "gva": 18.479,
+     "jobs": 434.06
+    }
+   }
+  },
+  {
+   "id": "de_th",
+   "name": "Turyngia",
+   "population": 2.133,
+   "labour_force": 1179.6,
+   "unemployment": 5.2,
+   "avg_wage": 3100,
+   "assets": [
+    "optyka (Jena)",
+    "przemysł",
+    "motoryzacja"
+   ],
+   "sectors": {
+    "rol": {
+     "gva": 0.659,
+     "jobs": 16.11
+    },
+    "gor": {
+     "gva": 0.108,
+     "jobs": 1.84
+    },
+    "ene": {
+     "gva": 1.406,
+     "jobs": 8.57
+    },
+    "cie": {
+     "gva": 5.745,
+     "jobs": 72.96
+    },
+    "lek": {
+     "gva": 6.411,
+     "jobs": 101.32
+    },
+    "mot": {
+     "gva": 3.133,
+     "jobs": 22.28
+    },
+    "zbr": {
+     "gva": 0.167,
+     "jobs": 1.89
+    },
+    "bud": {
+     "gva": 3.703,
+     "jobs": 64.95
+    },
+    "han": {
+     "gva": 10.077,
+     "jobs": 179.5
+    },
+    "tra": {
+     "gva": 3.024,
+     "jobs": 51.21
+    },
+    "fin": {
+     "gva": 2.11,
+     "jobs": 24.45
+    },
+    "usl": {
+     "gva": 15.868,
+     "jobs": 209.6
+    },
+    "tur": {
+     "gva": 0.935,
+     "jobs": 39.57
+    },
+    "pub": {
+     "gva": 12.449,
+     "jobs": 323.98
+    }
+   }
+  }
+ ]
+}

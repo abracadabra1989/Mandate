@@ -28,7 +28,9 @@ func _ready() -> void:
 	tt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(tt)
 	tt.add_child(Style.label("Parlament i ustawy", 22, Style.ACCENT, true))
-	tt.add_child(Style.label("Każda zmiana prawa to ustawa: konsultacje, głosowanie w Sejmie, Senat i vacatio legis. Do przyjęcia potrzeba 51% wszystkich miejsc.", 13, Style.TEXT_DIM))
+	var con: Dictionary = Game.db.country.constitution
+	tt.add_child(Style.label("Każda zmiana prawa to ustawa: konsultacje, głosowanie %s%s i vacatio legis. Do przyjęcia potrzeba %s wszystkich miejsc." % [
+		con.lower["in"], (", " + String(con.upper.name)) if con.has("upper") else "", Politics.pct(float(Game.db.politics.majority_pct))], 13, Style.TEXT_DIM))
 	var close := Button.new()
 	close.text = "  Zamknij  "
 	close.pressed.connect(func(): closed.emit())
@@ -87,7 +89,7 @@ func _update_days() -> void:
 # ---------------------------------------------------------------- lewa kolumna: układ sił
 
 func _build_left(sim) -> void:
-	_left.add_child(Style.label("SEJM: UDZIAŁ MIEJSC", 12, Style.TEXT_DIM, true))
+	_left.add_child(Style.label(String(sim.country.constitution.lower.name).to_upper() + ": UDZIAŁ MIEJSC", 12, Style.TEXT_DIM, true))
 	var hemi = CabinetScreen._Hemicycle.new()
 	hemi.custom_minimum_size = Vector2(340, 170)
 	hemi.setup(sim)
@@ -180,7 +182,7 @@ func _stance_tip(sim, pid: String) -> String:
 func _build_bills(sim) -> void:
 	_mid.add_child(Style.label("USTAWY W DRODZE", 12, Style.TEXT_DIM, true))
 	if sim.parl.bills.is_empty():
-		var e := Style.label("Brak projektów w Sejmie. Złóż projekt po prawej albo zmień podatki i wydatki w panelu budżetu.", 13, Style.TEXT_DIM)
+		var e := Style.label("Brak projektów " + String(sim.country.constitution.lower["in"]) + ". Złóż projekt po prawej albo zmień podatki i wydatki w panelu budżetu.", 13, Style.TEXT_DIM)
 		e.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_mid.add_child(e)
 	for b in sim.parl.bills:
@@ -219,11 +221,11 @@ func _origin_word(sim, b: Dictionary) -> String:
 
 
 func _stage_text(b: Dictionary) -> String:
-	var st: String = Parliament.STAGE_NAMES.get(b.stage, b.stage)
+	var st: String = Parliament.stage_name(Game.sim, String(b.stage))
 	var d: int = b.days
 	if b.stage == "vacatio":
 		return "%s: wchodzi w życie za %d %s" % [st, d, "dzień" if d == 1 else "dni"]
-	if b.stage in ["sejm", "override", "senat"]:
+	if b.stage in ["lower", "override", "upper"]:
 		return "%s za %d %s" % [st, d, "dzień" if d == 1 else "dni"]
 	return "%s: jeszcze %d %s" % [st, d, "dzień" if d == 1 else "dni"]
 
@@ -246,7 +248,7 @@ func _bill_card(sim, b: Dictionary) -> Control:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	h.add_child(title)
-	var dl := Style.label(_stage_text(b), 12, Style.WARN if b.stage in ["sejm", "override"] else Style.TEXT_DIM, true)
+	var dl := Style.label(_stage_text(b), 12, Style.WARN if b.stage in ["lower", "override"] else Style.TEXT_DIM, true)
 	h.add_child(dl)
 	_day_labels[int(b.id)] = dl
 	var desc := Style.label(String(b.desc), 12, Style.TEXT_DIM)
@@ -319,14 +321,14 @@ func _bill_card(sim, b: Dictionary) -> Control:
 		var sk := Button.new()
 		sk.text = "Pomiń konsultacje"
 		sk.add_theme_font_size_override("font_size", 12)
-		sk.tooltip_text = "Szybciej do Sejmu, ale opozycja krytykuje pośpiech (mniejsze poparcie, opozycja bardziej przeciw)."
+		sk.tooltip_text = "Szybciej " + String(sim.country.constitution.lower.to) + ", ale opozycja krytykuje pośpiech (mniejsze poparcie, opozycja bardziej przeciw)."
 		sk.pressed.connect(func(): Game.parliament_action(func(s): Parliament.skip_consult(s, b)))
 		acts.add_child(sk)
-	if gov and not b.urgent and b.stage in ["consult", "sejm"]:
+	if gov and not b.urgent and b.stage in ["consult", "lower"]:
 		var ur := Button.new()
 		ur.text = "Tryb pilny"
 		ur.add_theme_font_size_override("font_size", 12)
-		ur.tooltip_text = "Sejm głosuje po 5 dniach, Senat ma 3 dni. Kosztuje trochę poparcia i głosów opozycji."
+		ur.tooltip_text = "%s głosuje po %d dniach. Kosztuje trochę poparcia i głosów opozycji." % [sim.country.constitution.lower.name, int(sim.db.laws.stages.lower_urgent)]
 		ur.pressed.connect(func(): Game.parliament_action(func(s): Parliament.set_urgent(s, b)))
 		acts.add_child(ur)
 	var mb := MenuButton.new()
@@ -342,8 +344,8 @@ func _bill_card(sim, b: Dictionary) -> Control:
 			continue
 		var line := Parliament.deal_line(sim, p.id)
 		var done: bool = p.id in b.deals
-		pm.add_item("%s: %s, %s mld zł rocznie%s" % [p.short, sim.db.laws.deal_text.get(line, line),
-			Style.num(Parliament.deal_cost(sim, p.id), 1), "  ✓" if done else ""])
+		pm.add_item("%s: %s, %s mld %s rocznie%s" % [p.short, sim.db.laws.deal_text.get(line, line),
+			Style.num(Parliament.deal_cost(sim, p.id), 1), sim.cur(), "  ✓" if done else ""])
 		pm.set_item_disabled(pm.item_count - 1, done)
 		ids.append(p.id)
 	pm.id_pressed.connect(func(i): Game.parliament_action(func(s): Parliament.negotiate(s, b, ids[i])))
@@ -366,7 +368,7 @@ func _bill_card(sim, b: Dictionary) -> Control:
 
 func _build_new(sim) -> void:
 	_right.add_child(Style.label("SPORY ŚWIATOPOGLĄDOWE I SPOŁECZNE", 12, Style.TEXT_DIM, true))
-	var note := Style.label("Mało kosztują budżet, ale mocno dzielą wyborców i partie. Pasek pokazuje, ile Polaków popiera każdą opcję. Kliknij opcję, żeby złożyć projekt.", 12, Style.TEXT_DIM)
+	var note := Style.label("Mało kosztują budżet, ale mocno dzielą wyborców i partie. Pasek pokazuje, ilu %s popiera każdą opcję. Kliknij opcję, żeby złożyć projekt." % sim.country.people, 12, Style.TEXT_DIM)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_right.add_child(note)
 	var palette := [Color(0.47, 0.36, 0.7), Color(0.35, 0.55, 0.8), Color(0.4, 0.72, 0.62), Color(0.88, 0.7, 0.35)]
@@ -387,7 +389,7 @@ func _build_new(sim) -> void:
 		h.add_child(nm)
 		var pend := Parliament.pending_on_topic(sim, t.id)
 		if not pend.is_empty():
-			h.add_child(Style.label("projekt w Sejmie", 11, Style.WARN, true))
+			h.add_child(Style.label("projekt " + String(sim.country.constitution.lower["in"]), 11, Style.WARN, true))
 		var law := Style.label("Prawo: " + String(t.options[cur]), 12, Style.ACCENT)
 		law.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(law)
@@ -457,7 +459,7 @@ func _option_tip(sim, t: Dictionary, i: int) -> String:
 	for pid in t.stances:
 		if int(t.stances[pid][0]) == i:
 			fans.append(_party_short(sim, pid) if not pid.begins_with("f_") else Parliament.faction_def(sim, pid).name)
-	lines.append("  " + (", ".join(fans) if not fans.is_empty() else "nikt w Sejmie"))
+	lines.append("  " + (", ".join(fans) if not fans.is_empty() else "nikt " + String(sim.country.constitution.lower["in"])))
 	return "\n".join(lines)
 
 
@@ -470,9 +472,9 @@ func _fx_text(fx: Dictionary) -> String:
 	if fx.has("energy_infl"):
 		out.append("inflacja przez 2 lata %s pkt rocznie" % Style.signed(float(fx.energy_infl), 2))
 	if fx.has("revenue"):
-		out.append("dochody budżetu %s mld zł" % Style.signed(float(fx.revenue), 1))
+		out.append("dochody budżetu %s mld %s" % [Style.signed(float(fx.revenue), 1), Game.sim.cur()])
 	if fx.has("spend_admin"):
-		out.append("wydatki %s mld zł" % Style.signed(float(fx.spend_admin), 1))
+		out.append("wydatki %s mld %s" % [Style.signed(float(fx.spend_admin), 1), Game.sim.cur()])
 	return ", ".join(out)
 
 

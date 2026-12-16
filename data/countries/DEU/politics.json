@@ -1,0 +1,1539 @@
+{
+ "note": "Fikcja alternatywna: wybory do Bundestagu 24 września 2017 wygrała fikcyjna partia gracza. Udziały pozostałych partii to ich prawdziwe wyniki przeskalowane na resztę miejsc. Cechy polityków to założenia gry do strojenia, a nie oceny prawdziwych osób.",
+ "majority_pct": 51.0,
+ "start_modes": {
+  "solo": {
+   "name": "Samodzielne rządy",
+   "player_share": 55.0,
+   "text": "Twoja partia ma 55% miejsc w parlamencie i rządzi sama. Wszystkie resorty obsadzasz swoimi ludźmi, ale bunt kilku posłów może odebrać większość."
+  },
+  "coalition": {
+   "name": "Rząd koalicyjny",
+   "player_share": 41.3,
+   "text": "Twoja partia wygrała, ale ma 41,3% miejsc. Do większości 51% potrzebujesz koalicjantów, a każdy ma swoje żądania."
+  }
+ },
+ "election": {
+  "date": "24 września 2017",
+  "turnout": 76.2,
+  "next": "26 września 2021"
+ },
+ "parties": [
+  {
+   "id": "gracz",
+   "name": "Deutschland Morgen",
+   "short": "Deutschland Morgen",
+   "color": "#c9a227",
+   "vote": 38.0,
+   "econ": 0,
+   "social": 0,
+   "player": true,
+   "share": 41.3
+  },
+  {
+   "id": "union",
+   "name": "CDU/CSU",
+   "short": "CDU/CSU",
+   "color": "#7d838c",
+   "vote": 32.9,
+   "econ": 25,
+   "social": 30,
+   "seats_2017": 246,
+   "share": 34.7
+  },
+  {
+   "id": "spd",
+   "name": "SPD",
+   "short": "SPD",
+   "color": "#e3000f",
+   "vote": 20.5,
+   "econ": -30,
+   "social": -25,
+   "seats_2017": 153,
+   "share": 21.6
+  },
+  {
+   "id": "afd",
+   "name": "Alternatywa dla Niemiec (AfD)",
+   "short": "AfD",
+   "color": "#009ee0",
+   "vote": 12.6,
+   "econ": 40,
+   "social": 80,
+   "seats_2017": 94,
+   "share": 13.3
+  },
+  {
+   "id": "fdp",
+   "name": "FDP",
+   "short": "FDP",
+   "color": "#ffed00",
+   "vote": 10.7,
+   "econ": 70,
+   "social": -35,
+   "seats_2017": 80,
+   "share": 11.3
+  },
+  {
+   "id": "linke",
+   "name": "Die Linke",
+   "short": "Linke",
+   "color": "#be3075",
+   "vote": 9.2,
+   "econ": -75,
+   "social": -50,
+   "seats_2017": 69,
+   "share": 9.7
+  },
+  {
+   "id": "gruene",
+   "name": "Zieloni (Bündnis 90/Die Grünen)",
+   "short": "Zieloni",
+   "color": "#46962b",
+   "vote": 8.9,
+   "econ": -20,
+   "social": -65,
+   "seats_2017": 67,
+   "share": 9.4
+  }
+ ],
+ "player_party": "gracz",
+ "coalition": [
+  "gracz"
+ ],
+ "partners": [
+  {
+   "party": "union",
+   "demands": [
+    {
+     "type": "ministry",
+     "ministry": "msw",
+     "text": "MSW dla CDU/CSU"
+    },
+    {
+     "type": "deficit_max",
+     "value": 0.0,
+     "text": "Czarne zero: budżet bez deficytu"
+    },
+    {
+     "type": "tax_max",
+     "tax": "pit",
+     "param": "rate2",
+     "value": 42,
+     "text": "Najwyższa stawka PIT nie wyższa niż 42%"
+    }
+   ]
+  },
+  {
+   "party": "spd",
+   "demands": [
+    {
+     "type": "ministry",
+     "ministry": "finanse",
+     "text": "Ministerstwo Finansów dla SPD"
+    },
+    {
+     "type": "spend_min",
+     "line": "social",
+     "ratio": 1.0,
+     "text": "Bez cięć pomocy społecznej"
+    },
+    {
+     "type": "spend_min",
+     "line": "pensions",
+     "ratio": 1.0,
+     "text": "Bez cięć emerytur"
+    }
+   ]
+  },
+  {
+   "party": "gruene",
+   "demands": [
+    {
+     "type": "ministry",
+     "ministry": "klimat",
+     "text": "Ministerstwo Środowiska dla Zielonych"
+    },
+    {
+     "type": "spend_min",
+     "line": "energy",
+     "ratio": 1.5,
+     "text": "Więcej na transformację energetyczną (+50%)"
+    },
+    {
+     "type": "spend_min",
+     "line": "transit",
+     "ratio": 1.1,
+     "text": "Więcej na transport publiczny (+10%)"
+    }
+   ]
+  },
+  {
+   "party": "fdp",
+   "demands": [
+    {
+     "type": "ministry",
+     "ministry": "finanse",
+     "text": "Ministerstwo Finansów dla FDP"
+    },
+    {
+     "type": "tax_max",
+     "tax": "pit",
+     "param": "rate2",
+     "value": 42,
+     "text": "Bez podwyżki najwyższej stawki PIT"
+    },
+    {
+     "type": "tax_max",
+     "tax": "cit",
+     "param": "rate",
+     "value": 30,
+     "text": "Bez podwyżki podatków od firm"
+    },
+    {
+     "type": "deficit_max",
+     "value": 0.5,
+     "text": "Deficyt najwyżej 0,5% PKB"
+    }
+   ]
+  },
+  {
+   "party": "linke",
+   "demands": [
+    {
+     "type": "ministry",
+     "ministry": "zdrowie",
+     "text": "Ministerstwo Zdrowia dla Linke"
+    },
+    {
+     "type": "spend_min",
+     "line": "social",
+     "ratio": 1.1,
+     "text": "Więcej na pomoc społeczną (+10%)"
+    },
+    {
+     "type": "tax_max",
+     "tax": "vat",
+     "param": "standard",
+     "value": 19,
+     "text": "VAT nie wyższy niż 19%"
+    }
+   ]
+  },
+  {
+   "party": "afd",
+   "demands": [
+    {
+     "type": "ministry",
+     "ministry": "msw",
+     "text": "MSW dla AfD"
+    },
+    {
+     "type": "spend_min",
+     "line": "police",
+     "ratio": 1.1,
+     "text": "Więcej na policję (+10%)"
+    },
+    {
+     "type": "spend_min",
+     "line": "defence",
+     "ratio": 1.1,
+     "text": "Więcej na Bundeswehrę (+10%)"
+    }
+   ]
+  }
+ ],
+ "ministries": [
+  {
+   "id": "finanse",
+   "name": "Finanse",
+   "full": "Federalne Ministerstwo Finansów",
+   "effect": "Ściągalność podatków i trafność prognoz budżetu."
+  },
+  {
+   "id": "rozwoj",
+   "name": "Rozwój",
+   "full": "Federalne Ministerstwo Gospodarki i Energii",
+   "effect": "Inwestycje firm."
+  },
+  {
+   "id": "klimat",
+   "name": "Środowisko i klimat",
+   "full": "Federalne Ministerstwo Środowiska",
+   "effect": "Koszty energii, a przez nie inflacja."
+  },
+  {
+   "id": "msz",
+   "name": "Sprawy zagraniczne",
+   "full": "Urząd Spraw Zagranicznych",
+   "effect": "Pozycja eksporterów za granicą."
+  },
+  {
+   "id": "obrona",
+   "name": "Obrona",
+   "full": "Federalne Ministerstwo Obrony",
+   "effect": "Na razie poparcie; wojsko w kolejnych wersjach."
+  },
+  {
+   "id": "msw",
+   "name": "Sprawy wewnętrzne",
+   "full": "Federalne Ministerstwo Spraw Wewnętrznych",
+   "effect": "Na razie poparcie; służby w kolejnych wersjach."
+  },
+  {
+   "id": "zdrowie",
+   "name": "Zdrowie",
+   "full": "Federalne Ministerstwo Zdrowia",
+   "effect": "Jakość ochrony zdrowia, a przez nią poparcie."
+  },
+  {
+   "id": "edukacja",
+   "name": "Edukacja",
+   "full": "Federalne Ministerstwo Edukacji i Badań",
+   "effect": "Jak mocno szkoły podnoszą wydajność po latach."
+  },
+  {
+   "id": "rolnictwo",
+   "name": "Rolnictwo",
+   "full": "Federalne Ministerstwo Żywności i Rolnictwa",
+   "effect": "Dochody wsi, a przez nie poparcie na wsi."
+  },
+  {
+   "id": "sprawiedliwosc",
+   "name": "Sprawiedliwość",
+   "full": "Federalne Ministerstwo Sprawiedliwości",
+   "effect": "Na razie poparcie i koalicja; sądy w kolejnych wersjach."
+  }
+ ],
+ "politicians": [
+  {
+   "id": "g_fin1",
+   "name": "Katharina Albrecht",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "finanse"
+   ],
+   "competence": 74,
+   "loyalty": 84,
+   "popularity": 30,
+   "econ": 15,
+   "social": 0,
+   "fictional": true
+  },
+  {
+   "id": "g_fin2",
+   "name": "Matthias Brandt",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "finanse"
+   ],
+   "competence": 61,
+   "loyalty": 92,
+   "popularity": 26,
+   "econ": -10,
+   "social": 5,
+   "fictional": true
+  },
+  {
+   "id": "g_roz1",
+   "name": "Stefan Hoffmann",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "rozwoj"
+   ],
+   "competence": 70,
+   "loyalty": 80,
+   "popularity": 31,
+   "econ": 30,
+   "social": 10,
+   "fictional": true
+  },
+  {
+   "id": "g_roz2",
+   "name": "Julia Neumann",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "rozwoj"
+   ],
+   "competence": 64,
+   "loyalty": 88,
+   "popularity": 34,
+   "econ": 5,
+   "social": -10,
+   "fictional": true
+  },
+  {
+   "id": "g_kli1",
+   "name": "Lena Schwarz",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "klimat"
+   ],
+   "competence": 68,
+   "loyalty": 82,
+   "popularity": 36,
+   "econ": -15,
+   "social": -30,
+   "fictional": true
+  },
+  {
+   "id": "g_kli2",
+   "name": "Thomas Krüger",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "klimat"
+   ],
+   "competence": 58,
+   "loyalty": 90,
+   "popularity": 25,
+   "econ": 10,
+   "social": 10,
+   "fictional": true
+  },
+  {
+   "id": "g_msz1",
+   "name": "Christian Weber",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "msz"
+   ],
+   "competence": 72,
+   "loyalty": 78,
+   "popularity": 38,
+   "econ": 20,
+   "social": -10,
+   "fictional": true
+  },
+  {
+   "id": "g_msz2",
+   "name": "Sabine Wolf",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "msz"
+   ],
+   "competence": 63,
+   "loyalty": 90,
+   "popularity": 30,
+   "econ": 0,
+   "social": 0,
+   "fictional": true
+  },
+  {
+   "id": "g_obr1",
+   "name": "Michael Becker",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "obrona"
+   ],
+   "competence": 66,
+   "loyalty": 85,
+   "popularity": 28,
+   "econ": 20,
+   "social": 30,
+   "fictional": true
+  },
+  {
+   "id": "g_obr2",
+   "name": "Andrea Richter",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "obrona"
+   ],
+   "competence": 60,
+   "loyalty": 91,
+   "popularity": 27,
+   "econ": 0,
+   "social": 10,
+   "fictional": true
+  },
+  {
+   "id": "g_msw1",
+   "name": "Frank Schäfer",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "msw"
+   ],
+   "competence": 69,
+   "loyalty": 80,
+   "popularity": 32,
+   "econ": 15,
+   "social": 35,
+   "fictional": true
+  },
+  {
+   "id": "g_msw2",
+   "name": "Petra Zimmermann",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "msw"
+   ],
+   "competence": 62,
+   "loyalty": 89,
+   "popularity": 29,
+   "econ": -5,
+   "social": 0,
+   "fictional": true
+  },
+  {
+   "id": "g_zdr1",
+   "name": "Anna Lehmann",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "zdrowie"
+   ],
+   "competence": 71,
+   "loyalty": 83,
+   "popularity": 35,
+   "econ": -10,
+   "social": -10,
+   "fictional": true
+  },
+  {
+   "id": "g_zdr2",
+   "name": "Jan Hartmann",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "zdrowie"
+   ],
+   "competence": 59,
+   "loyalty": 92,
+   "popularity": 27,
+   "econ": 5,
+   "social": 15,
+   "fictional": true
+  },
+  {
+   "id": "g_edu1",
+   "name": "Miriam Koch",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "edukacja"
+   ],
+   "competence": 67,
+   "loyalty": 86,
+   "popularity": 33,
+   "econ": -15,
+   "social": -25,
+   "fictional": true
+  },
+  {
+   "id": "g_edu2",
+   "name": "Daniel Fischer",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "edukacja"
+   ],
+   "competence": 61,
+   "loyalty": 90,
+   "popularity": 28,
+   "econ": 10,
+   "social": 10,
+   "fictional": true
+  },
+  {
+   "id": "g_rol1",
+   "name": "Hans Bauer",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "rolnictwo"
+   ],
+   "competence": 65,
+   "loyalty": 84,
+   "popularity": 30,
+   "econ": 0,
+   "social": 40,
+   "fictional": true
+  },
+  {
+   "id": "g_rol2",
+   "name": "Claudia Meyer",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "rolnictwo"
+   ],
+   "competence": 60,
+   "loyalty": 91,
+   "popularity": 26,
+   "econ": -10,
+   "social": 5,
+   "fictional": true
+  },
+  {
+   "id": "g_spr1",
+   "name": "Tobias Schmitt",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "sprawiedliwosc"
+   ],
+   "competence": 70,
+   "loyalty": 82,
+   "popularity": 31,
+   "econ": 10,
+   "social": -15,
+   "fictional": true
+  },
+  {
+   "id": "g_spr2",
+   "name": "Ute König",
+   "party": "gracz",
+   "role": "polityk partii gracza",
+   "posts": [
+    "sprawiedliwosc"
+   ],
+   "competence": 62,
+   "loyalty": 90,
+   "popularity": 28,
+   "econ": 0,
+   "social": 20,
+   "fictional": true
+  },
+  {
+   "id": "altmaier",
+   "name": "Peter Altmaier",
+   "party": "union",
+   "role": "minister gospodarki",
+   "posts": [
+    "rozwoj",
+    "finanse"
+   ],
+   "competence": 66,
+   "loyalty": 62,
+   "popularity": 35,
+   "econ": 30,
+   "social": 20
+  },
+  {
+   "id": "akk",
+   "name": "Annegret Kramp-Karrenbauer",
+   "party": "union",
+   "role": "minister obrony, przewodnicząca CDU",
+   "posts": [
+    "obrona",
+    "msw"
+   ],
+   "competence": 58,
+   "loyalty": 55,
+   "popularity": 30,
+   "econ": 15,
+   "social": 40
+  },
+  {
+   "id": "seehofer",
+   "name": "Horst Seehofer",
+   "party": "union",
+   "role": "minister spraw wewnętrznych (CSU)",
+   "posts": [
+    "msw"
+   ],
+   "competence": 60,
+   "loyalty": 40,
+   "popularity": 28,
+   "econ": 10,
+   "social": 60
+  },
+  {
+   "id": "spahn",
+   "name": "Jens Spahn",
+   "party": "union",
+   "role": "minister zdrowia",
+   "posts": [
+    "zdrowie",
+    "finanse"
+   ],
+   "competence": 70,
+   "loyalty": 50,
+   "popularity": 45,
+   "econ": 40,
+   "social": 40
+  },
+  {
+   "id": "karliczek",
+   "name": "Anja Karliczek",
+   "party": "union",
+   "role": "minister edukacji",
+   "posts": [
+    "edukacja"
+   ],
+   "competence": 50,
+   "loyalty": 65,
+   "popularity": 15,
+   "econ": 25,
+   "social": 45
+  },
+  {
+   "id": "kloeckner",
+   "name": "Julia Klöckner",
+   "party": "union",
+   "role": "minister rolnictwa",
+   "posts": [
+    "rolnictwo"
+   ],
+   "competence": 57,
+   "loyalty": 60,
+   "popularity": 30,
+   "econ": 20,
+   "social": 50
+  },
+  {
+   "id": "merz",
+   "name": "Friedrich Merz",
+   "party": "union",
+   "role": "polityk CDU, były szef klubu",
+   "posts": [
+    "finanse",
+    "rozwoj"
+   ],
+   "competence": 72,
+   "loyalty": 35,
+   "popularity": 42,
+   "econ": 60,
+   "social": 45
+  },
+  {
+   "id": "roettgen",
+   "name": "Norbert Röttgen",
+   "party": "union",
+   "role": "przewodniczący komisji spraw zagranicznych",
+   "posts": [
+    "msz",
+    "klimat"
+   ],
+   "competence": 70,
+   "loyalty": 50,
+   "popularity": 35,
+   "econ": 30,
+   "social": 20
+  },
+  {
+   "id": "laschet",
+   "name": "Armin Laschet",
+   "party": "union",
+   "role": "premier Nadrenii Północnej-Westfalii",
+   "posts": [
+    "msw",
+    "rozwoj"
+   ],
+   "competence": 63,
+   "loyalty": 55,
+   "popularity": 36,
+   "econ": 25,
+   "social": 25
+  },
+  {
+   "id": "soeder",
+   "name": "Markus Söder",
+   "party": "union",
+   "role": "premier Bawarii (CSU)",
+   "posts": [
+    "msw",
+    "finanse"
+   ],
+   "competence": 72,
+   "loyalty": 30,
+   "popularity": 55,
+   "econ": 30,
+   "social": 50
+  },
+  {
+   "id": "brinkhaus",
+   "name": "Ralph Brinkhaus",
+   "party": "union",
+   "role": "przewodniczący klubu CDU/CSU",
+   "posts": [
+    "finanse",
+    "sprawiedliwosc"
+   ],
+   "competence": 65,
+   "loyalty": 65,
+   "popularity": 20,
+   "econ": 35,
+   "social": 40
+  },
+  {
+   "id": "wadephul",
+   "name": "Johann Wadephul",
+   "party": "union",
+   "role": "wiceprzewodniczący klubu",
+   "posts": [
+    "obrona",
+    "msz"
+   ],
+   "competence": 64,
+   "loyalty": 66,
+   "popularity": 15,
+   "econ": 30,
+   "social": 35
+  },
+  {
+   "id": "baer",
+   "name": "Dorothee Bär",
+   "party": "union",
+   "role": "minister ds. cyfryzacji (CSU)",
+   "posts": [
+    "edukacja"
+   ],
+   "competence": 55,
+   "loyalty": 62,
+   "popularity": 25,
+   "econ": 30,
+   "social": 30
+  },
+  {
+   "id": "krings",
+   "name": "Günter Krings",
+   "party": "union",
+   "role": "wiceminister spraw wewnętrznych",
+   "posts": [
+    "sprawiedliwosc",
+    "msw"
+   ],
+   "competence": 63,
+   "loyalty": 68,
+   "popularity": 10,
+   "econ": 30,
+   "social": 55
+  },
+  {
+   "id": "scholz",
+   "name": "Olaf Scholz",
+   "party": "spd",
+   "role": "minister finansów, wicekanclerz",
+   "posts": [
+    "finanse"
+   ],
+   "competence": 76,
+   "loyalty": 55,
+   "popularity": 40,
+   "econ": 0,
+   "social": -10
+  },
+  {
+   "id": "maas",
+   "name": "Heiko Maas",
+   "party": "spd",
+   "role": "minister spraw zagranicznych",
+   "posts": [
+    "msz",
+    "sprawiedliwosc"
+   ],
+   "competence": 60,
+   "loyalty": 60,
+   "popularity": 30,
+   "econ": -15,
+   "social": -30
+  },
+  {
+   "id": "schulze",
+   "name": "Svenja Schulze",
+   "party": "spd",
+   "role": "minister środowiska",
+   "posts": [
+    "klimat"
+   ],
+   "competence": 58,
+   "loyalty": 65,
+   "popularity": 20,
+   "econ": -30,
+   "social": -30
+  },
+  {
+   "id": "lambrecht",
+   "name": "Christine Lambrecht",
+   "party": "spd",
+   "role": "minister sprawiedliwości",
+   "posts": [
+    "sprawiedliwosc",
+    "msw"
+   ],
+   "competence": 57,
+   "loyalty": 65,
+   "popularity": 18,
+   "econ": -20,
+   "social": -30
+  },
+  {
+   "id": "heil",
+   "name": "Hubertus Heil",
+   "party": "spd",
+   "role": "minister pracy",
+   "posts": [
+    "rozwoj",
+    "zdrowie"
+   ],
+   "competence": 66,
+   "loyalty": 62,
+   "popularity": 28,
+   "econ": -40,
+   "social": -20
+  },
+  {
+   "id": "giffey",
+   "name": "Franziska Giffey",
+   "party": "spd",
+   "role": "minister rodziny",
+   "posts": [
+    "edukacja"
+   ],
+   "competence": 62,
+   "loyalty": 55,
+   "popularity": 40,
+   "econ": -25,
+   "social": 0
+  },
+  {
+   "id": "lauterbach",
+   "name": "Karl Lauterbach",
+   "party": "spd",
+   "role": "poseł, epidemiolog",
+   "posts": [
+    "zdrowie"
+   ],
+   "competence": 72,
+   "loyalty": 45,
+   "popularity": 45,
+   "econ": -35,
+   "social": -30
+  },
+  {
+   "id": "muetzenich",
+   "name": "Rolf Mützenich",
+   "party": "spd",
+   "role": "przewodniczący klubu SPD",
+   "posts": [
+    "msz",
+    "obrona"
+   ],
+   "competence": 63,
+   "loyalty": 60,
+   "popularity": 15,
+   "econ": -35,
+   "social": -35
+  },
+  {
+   "id": "pistorius",
+   "name": "Boris Pistorius",
+   "party": "spd",
+   "role": "minister spraw wewnętrznych Dolnej Saksonii",
+   "posts": [
+    "msw",
+    "obrona"
+   ],
+   "competence": 70,
+   "loyalty": 60,
+   "popularity": 25,
+   "econ": -10,
+   "social": 0
+  },
+  {
+   "id": "faeser",
+   "name": "Nancy Faeser",
+   "party": "spd",
+   "role": "szefowa SPD w Hesji",
+   "posts": [
+    "msw",
+    "sprawiedliwosc"
+   ],
+   "competence": 60,
+   "loyalty": 62,
+   "popularity": 10,
+   "econ": -25,
+   "social": -30
+  },
+  {
+   "id": "baerbock",
+   "name": "Annalena Baerbock",
+   "party": "gruene",
+   "role": "współprzewodnicząca Zielonych",
+   "posts": [
+    "msz",
+    "klimat"
+   ],
+   "competence": 62,
+   "loyalty": 70,
+   "popularity": 42,
+   "econ": -15,
+   "social": -60
+  },
+  {
+   "id": "habeck",
+   "name": "Robert Habeck",
+   "party": "gruene",
+   "role": "współprzewodniczący Zielonych",
+   "posts": [
+    "rozwoj",
+    "klimat"
+   ],
+   "competence": 68,
+   "loyalty": 68,
+   "popularity": 50,
+   "econ": -20,
+   "social": -55
+  },
+  {
+   "id": "oezdemir",
+   "name": "Cem Özdemir",
+   "party": "gruene",
+   "role": "poseł, były przewodniczący",
+   "posts": [
+    "rolnictwo",
+    "msz"
+   ],
+   "competence": 66,
+   "loyalty": 60,
+   "popularity": 40,
+   "econ": 0,
+   "social": -45
+  },
+  {
+   "id": "hofreiter",
+   "name": "Anton Hofreiter",
+   "party": "gruene",
+   "role": "współprzewodniczący klubu",
+   "posts": [
+    "klimat",
+    "rolnictwo"
+   ],
+   "competence": 60,
+   "loyalty": 62,
+   "popularity": 20,
+   "econ": -40,
+   "social": -60
+  },
+  {
+   "id": "goering",
+   "name": "Katrin Göring-Eckardt",
+   "party": "gruene",
+   "role": "współprzewodnicząca klubu",
+   "posts": [
+    "edukacja"
+   ],
+   "competence": 58,
+   "loyalty": 65,
+   "popularity": 25,
+   "econ": -20,
+   "social": -50
+  },
+  {
+   "id": "paus",
+   "name": "Lisa Paus",
+   "party": "gruene",
+   "role": "posłanka, ekspertka finansów",
+   "posts": [
+    "finanse"
+   ],
+   "competence": 62,
+   "loyalty": 70,
+   "popularity": 8,
+   "econ": -45,
+   "social": -55
+  },
+  {
+   "id": "notz",
+   "name": "Konstantin von Notz",
+   "party": "gruene",
+   "role": "wiceprzewodniczący klubu",
+   "posts": [
+    "msw",
+    "sprawiedliwosc"
+   ],
+   "competence": 65,
+   "loyalty": 70,
+   "popularity": 10,
+   "econ": -15,
+   "social": -55
+  },
+  {
+   "id": "tlindner",
+   "name": "Tobias Lindner",
+   "party": "gruene",
+   "role": "poseł, ekspert obronności",
+   "posts": [
+    "obrona"
+   ],
+   "competence": 63,
+   "loyalty": 72,
+   "popularity": 5,
+   "econ": -5,
+   "social": -40
+  },
+  {
+   "id": "lindner",
+   "name": "Christian Lindner",
+   "party": "fdp",
+   "role": "przewodniczący FDP",
+   "posts": [
+    "finanse",
+    "rozwoj"
+   ],
+   "competence": 70,
+   "loyalty": 55,
+   "popularity": 40,
+   "econ": 80,
+   "social": -30
+  },
+  {
+   "id": "buschmann",
+   "name": "Marco Buschmann",
+   "party": "fdp",
+   "role": "pierwszy sekretarz klubu FDP",
+   "posts": [
+    "sprawiedliwosc"
+   ],
+   "competence": 68,
+   "loyalty": 68,
+   "popularity": 10,
+   "econ": 70,
+   "social": -40
+  },
+  {
+   "id": "wissing",
+   "name": "Volker Wissing",
+   "party": "fdp",
+   "role": "minister gospodarki Nadrenii-Palatynatu",
+   "posts": [
+    "rozwoj"
+   ],
+   "competence": 67,
+   "loyalty": 66,
+   "popularity": 12,
+   "econ": 60,
+   "social": -20
+  },
+  {
+   "id": "strack",
+   "name": "Marie-Agnes Strack-Zimmermann",
+   "party": "fdp",
+   "role": "posłanka, ekspertka obronności",
+   "posts": [
+    "obrona"
+   ],
+   "competence": 66,
+   "loyalty": 55,
+   "popularity": 20,
+   "econ": 60,
+   "social": -30
+  },
+  {
+   "id": "stark",
+   "name": "Bettina Stark-Watzinger",
+   "party": "fdp",
+   "role": "posłanka",
+   "posts": [
+    "edukacja",
+    "finanse"
+   ],
+   "competence": 60,
+   "loyalty": 68,
+   "popularity": 8,
+   "econ": 70,
+   "social": -30
+  },
+  {
+   "id": "lambsdorff",
+   "name": "Alexander Graf Lambsdorff",
+   "party": "fdp",
+   "role": "wiceprzewodniczący klubu FDP",
+   "posts": [
+    "msz"
+   ],
+   "competence": 68,
+   "loyalty": 62,
+   "popularity": 15,
+   "econ": 55,
+   "social": -35
+  },
+  {
+   "id": "kubicki",
+   "name": "Wolfgang Kubicki",
+   "party": "fdp",
+   "role": "wiceprzewodniczący Bundestagu",
+   "posts": [
+    "msw",
+    "sprawiedliwosc"
+   ],
+   "competence": 62,
+   "loyalty": 45,
+   "popularity": 30,
+   "econ": 65,
+   "social": -20
+  },
+  {
+   "id": "bartsch",
+   "name": "Dietmar Bartsch",
+   "party": "linke",
+   "role": "współprzewodniczący klubu Linke",
+   "posts": [
+    "finanse"
+   ],
+   "competence": 63,
+   "loyalty": 62,
+   "popularity": 20,
+   "econ": -70,
+   "social": -35
+  },
+  {
+   "id": "wagenknecht",
+   "name": "Sahra Wagenknecht",
+   "party": "linke",
+   "role": "posłanka",
+   "posts": [
+    "rozwoj",
+    "finanse"
+   ],
+   "competence": 62,
+   "loyalty": 30,
+   "popularity": 45,
+   "econ": -75,
+   "social": -10
+  },
+  {
+   "id": "kipping",
+   "name": "Katja Kipping",
+   "party": "linke",
+   "role": "współprzewodnicząca Linke",
+   "posts": [
+    "zdrowie",
+    "edukacja"
+   ],
+   "competence": 58,
+   "loyalty": 62,
+   "popularity": 18,
+   "econ": -80,
+   "social": -60
+  },
+  {
+   "id": "gysi",
+   "name": "Gregor Gysi",
+   "party": "linke",
+   "role": "poseł",
+   "posts": [
+    "msz",
+    "sprawiedliwosc"
+   ],
+   "competence": 68,
+   "loyalty": 55,
+   "popularity": 40,
+   "econ": -60,
+   "social": -40
+  },
+  {
+   "id": "hennig",
+   "name": "Susanne Hennig-Wellsow",
+   "party": "linke",
+   "role": "szefowa Linke w Turyngii",
+   "posts": [
+    "msw"
+   ],
+   "competence": 55,
+   "loyalty": 65,
+   "popularity": 8,
+   "econ": -70,
+   "social": -50
+  },
+  {
+   "id": "weidel",
+   "name": "Alice Weidel",
+   "party": "afd",
+   "role": "współprzewodnicząca klubu AfD",
+   "posts": [
+    "finanse"
+   ],
+   "competence": 58,
+   "loyalty": 55,
+   "popularity": 30,
+   "econ": 60,
+   "social": 70
+  },
+  {
+   "id": "gauland",
+   "name": "Alexander Gauland",
+   "party": "afd",
+   "role": "współprzewodniczący klubu AfD",
+   "posts": [
+    "msz"
+   ],
+   "competence": 52,
+   "loyalty": 55,
+   "popularity": 25,
+   "econ": 30,
+   "social": 85
+  },
+  {
+   "id": "meuthen",
+   "name": "Jörg Meuthen",
+   "party": "afd",
+   "role": "współprzewodniczący AfD",
+   "posts": [
+    "rozwoj"
+   ],
+   "competence": 55,
+   "loyalty": 40,
+   "popularity": 15,
+   "econ": 70,
+   "social": 70
+  },
+  {
+   "id": "chrupalla",
+   "name": "Tino Chrupalla",
+   "party": "afd",
+   "role": "współprzewodniczący AfD",
+   "posts": [
+    "msw"
+   ],
+   "competence": 45,
+   "loyalty": 60,
+   "popularity": 15,
+   "econ": 30,
+   "social": 85
+  },
+  {
+   "id": "lucassen",
+   "name": "Rüdiger Lucassen",
+   "party": "afd",
+   "role": "poseł, były oficer",
+   "posts": [
+    "obrona"
+   ],
+   "competence": 55,
+   "loyalty": 65,
+   "popularity": 5,
+   "econ": 30,
+   "social": 75
+  },
+  {
+   "id": "brandner",
+   "name": "Stephan Brandner",
+   "party": "afd",
+   "role": "poseł",
+   "posts": [
+    "sprawiedliwosc"
+   ],
+   "competence": 45,
+   "loyalty": 60,
+   "popularity": 8,
+   "econ": 40,
+   "social": 85
+  },
+  {
+   "id": "kukies",
+   "name": "Jörg Kukies",
+   "party": "",
+   "role": "wiceminister finansów",
+   "posts": [
+    "finanse"
+   ],
+   "competence": 76,
+   "loyalty": 60,
+   "popularity": 5,
+   "econ": 30,
+   "social": 0
+  },
+  {
+   "id": "fuest",
+   "name": "Clemens Fuest",
+   "party": "",
+   "role": "szef instytutu ifo",
+   "posts": [
+    "finanse",
+    "rozwoj"
+   ],
+   "competence": 80,
+   "loyalty": 45,
+   "popularity": 12,
+   "econ": 50,
+   "social": 0
+  },
+  {
+   "id": "kemfert",
+   "name": "Claudia Kemfert",
+   "party": "",
+   "role": "ekonomistka, energetyka",
+   "posts": [
+    "klimat"
+   ],
+   "competence": 75,
+   "loyalty": 50,
+   "popularity": 15,
+   "econ": -30,
+   "social": -40
+  },
+  {
+   "id": "drosten",
+   "name": "Christian Drosten",
+   "party": "",
+   "role": "wirusolog, Charité",
+   "posts": [
+    "zdrowie"
+   ],
+   "competence": 82,
+   "loyalty": 45,
+   "popularity": 20,
+   "econ": -10,
+   "social": -20
+  },
+  {
+   "id": "zorn",
+   "name": "Eberhard Zorn",
+   "party": "",
+   "role": "generalny inspektor Bundeswehry",
+   "posts": [
+    "obrona"
+   ],
+   "competence": 72,
+   "loyalty": 65,
+   "popularity": 10,
+   "econ": 20,
+   "social": 30
+  },
+  {
+   "id": "vosskuhle",
+   "name": "Andreas Voßkuhle",
+   "party": "",
+   "role": "prezes Federalnego Trybunału Konstytucyjnego",
+   "posts": [
+    "sprawiedliwosc"
+   ],
+   "competence": 84,
+   "loyalty": 45,
+   "popularity": 25,
+   "econ": 10,
+   "social": -10
+  },
+  {
+   "id": "ischinger",
+   "name": "Wolfgang Ischinger",
+   "party": "",
+   "role": "szef Monachijskiej Konferencji Bezpieczeństwa",
+   "posts": [
+    "msz"
+   ],
+   "competence": 80,
+   "loyalty": 50,
+   "popularity": 15,
+   "econ": 20,
+   "social": 0
+  },
+  {
+   "id": "romann",
+   "name": "Dieter Romann",
+   "party": "",
+   "role": "szef Policji Federalnej",
+   "posts": [
+    "msw"
+   ],
+   "competence": 70,
+   "loyalty": 62,
+   "popularity": 5,
+   "econ": 20,
+   "social": 40
+  },
+  {
+   "id": "rukwied",
+   "name": "Joachim Rukwied",
+   "party": "",
+   "role": "prezes związku rolników",
+   "posts": [
+    "rolnictwo"
+   ],
+   "competence": 68,
+   "loyalty": 50,
+   "popularity": 10,
+   "econ": 30,
+   "social": 40
+  },
+  {
+   "id": "koeller",
+   "name": "Olaf Köller",
+   "party": "",
+   "role": "badacz edukacji",
+   "posts": [
+    "edukacja"
+   ],
+   "competence": 72,
+   "loyalty": 50,
+   "popularity": 5,
+   "econ": 0,
+   "social": -10
+  }
+ ],
+ "fictional_first": [
+  "Lukas",
+  "Anna",
+  "Felix",
+  "Marie",
+  "Jonas",
+  "Sophie",
+  "Paul",
+  "Laura",
+  "Leon",
+  "Hannah",
+  "Maximilian",
+  "Lea",
+  "Tim",
+  "Lisa",
+  "Moritz",
+  "Johanna",
+  "Niklas",
+  "Clara",
+  "Florian",
+  "Katrin",
+  "Sebastian",
+  "Monika"
+ ],
+ "fictional_last": [
+  "Müller",
+  "Schmidt",
+  "Schneider",
+  "Fischer",
+  "Weber",
+  "Meyer",
+  "Wagner",
+  "Becker",
+  "Schulz",
+  "Hoffmann",
+  "Koch",
+  "Richter",
+  "Klein",
+  "Wolf",
+  "Schröder",
+  "Neumann",
+  "Schwarz",
+  "Zimmermann",
+  "Braun",
+  "Krüger",
+  "Hofmann",
+  "Hartmann",
+  "Lange",
+  "Werner"
+ ],
+ "seat_order": [
+  "linke",
+  "spd",
+  "gruene",
+  "gracz",
+  "niez",
+  "fdp",
+  "union",
+  "afd"
+ ],
+ "seats_note": "Prawdziwy wynik 2017 (709 miejsc): CDU/CSU 246, SPD 153, AfD 94, FDP 80, Linke 69, Zieloni 67. Udziały podajemy w procentach."
+}
