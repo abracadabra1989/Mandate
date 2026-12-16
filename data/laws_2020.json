@@ -1,0 +1,683 @@
+{
+ "note": "Spory światopoglądowe i społeczne. Opinie społeczne (% za każdą opcją) to przybliżenia sondaży z lat 2019-2020 (CBOS, IPSOS, IBRiS), stanowiska partii to założenia gry do strojenia: [preferowana opcja, siła 0-1].",
+ "stages": {
+  "consult": 14,
+  "sejm": 14,
+  "sejm_urgent": 5,
+  "senat": 14,
+  "senat_urgent": 3,
+  "override": 7,
+  "vacatio": 14
+ },
+ "factions": [
+  {
+   "id": "f_lib",
+   "name": "Liberałowie",
+   "share": 0.35,
+   "econ": 40,
+   "text": "Niskie podatki, swobody obyczajowe, Unia Europejska."
+  },
+  {
+   "id": "f_kon",
+   "name": "Konserwatyści",
+   "share": 0.35,
+   "econ": 10,
+   "text": "Tradycja, Kościół, ostrożność w wydatkach."
+  },
+  {
+   "id": "f_soc",
+   "name": "Skrzydło socjalne",
+   "share": 0.3,
+   "econ": -40,
+   "text": "Świadczenia, usługi publiczne, prawa pracowników."
+  }
+ ],
+ "deal_lines": {
+  "pis": "family",
+  "por": "business",
+  "sp": "courts",
+  "ko": "infrastructure",
+  "lew": "social",
+  "psl": "agriculture",
+  "konf": "defence",
+  "mn": "education"
+ },
+ "deal_text": {
+  "family": "dopłata do świadczeń rodzinnych",
+  "business": "dotacje dla firm",
+  "courts": "pieniądze dla sądów i prokuratury",
+  "infrastructure": "drogi i kolej w regionach",
+  "social": "wyższa pomoc społeczna",
+  "agriculture": "dopłaty dla rolników",
+  "defence": "zakupy dla wojska",
+  "education": "pieniądze na szkoły"
+ },
+ "topics": [
+  {
+   "id": "aborcja",
+   "name": "Prawo do aborcji",
+   "question": "Kiedy przerwanie ciąży jest legalne?",
+   "options": [
+    "Całkowity zakaz aborcji",
+    "Tylko zagrożenie życia matki i gwałt (bez wady płodu)",
+    "Kompromis z 1993 r.: trzy przesłanki",
+    "Aborcja na życzenie do 12. tygodnia"
+   ],
+   "current": 2,
+   "opinion": [
+    8,
+    12,
+    45,
+    35
+   ],
+   "salience": 0.9,
+   "stances": {
+    "pis": [
+     1,
+     0.9
+    ],
+    "por": [
+     2,
+     0.5
+    ],
+    "sp": [
+     0,
+     1.0
+    ],
+    "ko": [
+     2,
+     0.5
+    ],
+    "lew": [
+     3,
+     1.0
+    ],
+    "psl": [
+     2,
+     0.6
+    ],
+    "konf": [
+     0,
+     0.9
+    ],
+    "mn": [
+     2,
+     0.1
+    ],
+    "f_lib": [
+     3,
+     0.6
+    ],
+    "f_kon": [
+     1,
+     0.8
+    ],
+    "f_soc": [
+     2,
+     0.4
+    ]
+   },
+   "note": "Stan na 2020: ustawa z 1993 r. (zagrożenie życia lub zdrowia, ciężka wada płodu, czyn zabroniony).",
+   "protest": {
+    "down": "Strajk kobiet: setki tysięcy ludzi na ulicach miast przeciw zaostrzeniu prawa aborcyjnego.",
+    "up": "Marsze w obronie życia: Kościół i organizacje katolickie protestują przeciw liberalizacji."
+   }
+  },
+  {
+   "id": "zwiazki",
+   "name": "Związki osób tej samej płci",
+   "question": "Jak prawo traktuje pary tej samej płci?",
+   "options": [
+    "Brak uznania",
+    "Umowa o wspólnym pożyciu (u notariusza)",
+    "Związki partnerskie",
+    "Równość małżeńska"
+   ],
+   "current": 0,
+   "opinion": [
+    33,
+    12,
+    30,
+    25
+   ],
+   "salience": 0.5,
+   "stances": {
+    "pis": [
+     0,
+     0.8
+    ],
+    "por": [
+     1,
+     0.3
+    ],
+    "sp": [
+     0,
+     1.0
+    ],
+    "ko": [
+     2,
+     0.6
+    ],
+    "lew": [
+     3,
+     0.9
+    ],
+    "psl": [
+     1,
+     0.4
+    ],
+    "konf": [
+     0,
+     0.9
+    ],
+    "mn": [
+     0,
+     0.1
+    ],
+    "f_lib": [
+     2,
+     0.7
+    ],
+    "f_kon": [
+     0,
+     0.6
+    ],
+    "f_soc": [
+     1,
+     0.4
+    ]
+   },
+   "note": "Stan na 2020: brak jakiejkolwiek formy uznania. Konstytucja (art. 18) mówi o małżeństwie kobiety i mężczyzny.",
+   "protest": {
+    "up": "Protesty organizacji katolickich i prawicowych przeciw uznaniu związków jednopłciowych.",
+    "down": "Parady równości i protesty przeciw dyskryminacji osób LGBT."
+   }
+  },
+  {
+   "id": "edukacja_seks",
+   "name": "Edukacja seksualna",
+   "question": "Czego uczą szkoły?",
+   "options": [
+    "Zakaz edukacji seksualnej w szkołach",
+    "Wychowanie do życia w rodzinie, nieobowiązkowe",
+    "Obowiązkowa edukacja seksualna"
+   ],
+   "current": 1,
+   "opinion": [
+    15,
+    40,
+    45
+   ],
+   "salience": 0.4,
+   "stances": {
+    "pis": [
+     0,
+     0.7
+    ],
+    "por": [
+     1,
+     0.4
+    ],
+    "sp": [
+     0,
+     0.9
+    ],
+    "ko": [
+     2,
+     0.5
+    ],
+    "lew": [
+     2,
+     0.8
+    ],
+    "psl": [
+     1,
+     0.5
+    ],
+    "konf": [
+     0,
+     0.8
+    ],
+    "mn": [
+     1,
+     0.1
+    ],
+    "f_lib": [
+     2,
+     0.5
+    ],
+    "f_kon": [
+     1,
+     0.6
+    ],
+    "f_soc": [
+     1,
+     0.3
+    ]
+   },
+   "note": "Stan na 2020: przedmiot „wychowanie do życia w rodzinie”, rodzice mogą wypisać dziecko."
+  },
+  {
+   "id": "religia",
+   "name": "Religia w szkołach",
+   "question": "Jak szkoła uczy religii?",
+   "options": [
+    "Obowiązkowo religia albo etyka",
+    "Religia albo etyka do wyboru, opłacane przez państwo",
+    "Religia poza szkołą, bez pieniędzy z budżetu"
+   ],
+   "current": 1,
+   "opinion": [
+    15,
+    55,
+    30
+   ],
+   "salience": 0.3,
+   "stances": {
+    "pis": [
+     0,
+     0.5
+    ],
+    "por": [
+     1,
+     0.4
+    ],
+    "sp": [
+     0,
+     0.7
+    ],
+    "ko": [
+     1,
+     0.3
+    ],
+    "lew": [
+     2,
+     0.7
+    ],
+    "psl": [
+     1,
+     0.5
+    ],
+    "konf": [
+     1,
+     0.3
+    ],
+    "mn": [
+     1,
+     0.1
+    ],
+    "f_lib": [
+     2,
+     0.4
+    ],
+    "f_kon": [
+     1,
+     0.6
+    ],
+    "f_soc": [
+     1,
+     0.2
+    ]
+   },
+   "note": "Stan na 2020: religia i etyka są nieobowiązkowe, katechetów opłaca budżet (ok. 1,4 mld zł rocznie).",
+   "effects": {
+    "2": {
+     "spend_admin": -1.4
+    },
+    "0": {
+     "spend_admin": 0.6
+    }
+   }
+  },
+  {
+   "id": "eutanazja",
+   "name": "Eutanazja",
+   "question": "Czy ciężko chory może zdecydować o końcu życia?",
+   "options": [
+    "Zakaz eutanazji",
+    "Testament życia: można odmówić uporczywej terapii",
+    "Legalna eutanazja pod kontrolą lekarzy"
+   ],
+   "current": 0,
+   "opinion": [
+    35,
+    30,
+    35
+   ],
+   "salience": 0.3,
+   "stances": {
+    "pis": [
+     0,
+     0.8
+    ],
+    "por": [
+     0,
+     0.5
+    ],
+    "sp": [
+     0,
+     0.9
+    ],
+    "ko": [
+     1,
+     0.3
+    ],
+    "lew": [
+     2,
+     0.6
+    ],
+    "psl": [
+     0,
+     0.6
+    ],
+    "konf": [
+     0,
+     0.7
+    ],
+    "mn": [
+     0,
+     0.1
+    ],
+    "f_lib": [
+     1,
+     0.4
+    ],
+    "f_kon": [
+     0,
+     0.7
+    ],
+    "f_soc": [
+     1,
+     0.2
+    ]
+   },
+   "note": "Stan na 2020: eutanazja to przestępstwo (art. 150 kk), brak ustawy o testamencie życia."
+  },
+  {
+   "id": "bron",
+   "name": "Prawo do broni",
+   "question": "Kto może mieć broń palną?",
+   "options": [
+    "Restrykcyjne pozwolenia policji",
+    "Łatwiejsze pozwolenia (sport, kolekcja, ochrona)",
+    "Broń dla każdego niekaranego dorosłego"
+   ],
+   "current": 0,
+   "opinion": [
+    62,
+    25,
+    13
+   ],
+   "salience": 0.2,
+   "stances": {
+    "pis": [
+     0,
+     0.3
+    ],
+    "por": [
+     1,
+     0.3
+    ],
+    "sp": [
+     1,
+     0.3
+    ],
+    "ko": [
+     0,
+     0.4
+    ],
+    "lew": [
+     0,
+     0.5
+    ],
+    "psl": [
+     1,
+     0.3
+    ],
+    "konf": [
+     2,
+     1.0
+    ],
+    "mn": [
+     0,
+     0.1
+    ],
+    "f_lib": [
+     0,
+     0.3
+    ],
+    "f_kon": [
+     1,
+     0.3
+    ],
+    "f_soc": [
+     0,
+     0.3
+    ]
+   },
+   "note": "Stan na 2020: pozwolenie wydaje policja, w Polsce jest ok. 2,5 sztuki broni na 100 mieszkańców."
+  },
+  {
+   "id": "marihuana",
+   "name": "Marihuana",
+   "question": "Jak państwo traktuje marihuanę?",
+   "options": [
+    "Karanie za posiadanie",
+    "Depenalizacja małych ilości",
+    "Legalny rynek z akcyzą"
+   ],
+   "current": 0,
+   "opinion": [
+    55,
+    25,
+    20
+   ],
+   "salience": 0.2,
+   "stances": {
+    "pis": [
+     0,
+     0.6
+    ],
+    "por": [
+     0,
+     0.3
+    ],
+    "sp": [
+     0,
+     0.7
+    ],
+    "ko": [
+     1,
+     0.3
+    ],
+    "lew": [
+     2,
+     0.6
+    ],
+    "psl": [
+     0,
+     0.5
+    ],
+    "konf": [
+     1,
+     0.4
+    ],
+    "mn": [
+     0,
+     0.1
+    ],
+    "f_lib": [
+     1,
+     0.4
+    ],
+    "f_kon": [
+     0,
+     0.5
+    ],
+    "f_soc": [
+     0,
+     0.3
+    ]
+   },
+   "note": "Stan na 2020: posiadanie jest przestępstwem, marihuana medyczna dozwolona od 2017 r.",
+   "effects": {
+    "2": {
+     "revenue": 2.0,
+     "cons_pct": 0.1
+    }
+   }
+  },
+  {
+   "id": "niedziele",
+   "name": "Handel w niedziele",
+   "question": "Czy sklepy mogą być otwarte w niedziele?",
+   "options": [
+    "Pełny zakaz handlu",
+    "Zakaz z wyjątkami (7 niedziel handlowych)",
+    "Handel w każdą niedzielę"
+   ],
+   "current": 1,
+   "opinion": [
+    25,
+    30,
+    45
+   ],
+   "salience": 0.3,
+   "stances": {
+    "pis": [
+     0,
+     0.6
+    ],
+    "por": [
+     1,
+     0.3
+    ],
+    "sp": [
+     0,
+     0.6
+    ],
+    "ko": [
+     2,
+     0.5
+    ],
+    "lew": [
+     1,
+     0.5
+    ],
+    "psl": [
+     1,
+     0.3
+    ],
+    "konf": [
+     2,
+     0.8
+    ],
+    "mn": [
+     1,
+     0.1
+    ],
+    "f_lib": [
+     2,
+     0.6
+    ],
+    "f_kon": [
+     1,
+     0.4
+    ],
+    "f_soc": [
+     0,
+     0.5
+    ]
+   },
+   "note": "Stan na 2020: ustawa z 2018 r., w 2020 r. siedem niedziel handlowych.",
+   "effects": {
+    "0": {
+     "cons_pct": -0.3
+    },
+    "2": {
+     "cons_pct": 0.4
+    }
+   }
+  },
+  {
+   "id": "klimat",
+   "name": "Polityka klimatyczna",
+   "question": "Jak szybko odchodzimy od węgla?",
+   "options": [
+    "Węgiel jako podstawa energetyki",
+    "Powolna transformacja",
+    "Neutralność klimatyczna do 2050 (cel UE)",
+    "Odejście od węgla do 2035"
+   ],
+   "current": 1,
+   "opinion": [
+    12,
+    38,
+    35,
+    15
+   ],
+   "salience": 0.4,
+   "stances": {
+    "pis": [
+     1,
+     0.5
+    ],
+    "por": [
+     1,
+     0.4
+    ],
+    "sp": [
+     0,
+     0.8
+    ],
+    "ko": [
+     2,
+     0.6
+    ],
+    "lew": [
+     3,
+     0.7
+    ],
+    "psl": [
+     1,
+     0.6
+    ],
+    "konf": [
+     0,
+     0.9
+    ],
+    "mn": [
+     1,
+     0.1
+    ],
+    "f_lib": [
+     2,
+     0.6
+    ],
+    "f_kon": [
+     1,
+     0.5
+    ],
+    "f_soc": [
+     1,
+     0.6
+    ]
+   },
+   "note": "Stan na 2020: ok. 70% prądu z węgla, Polska jako jedyna nie przyjęła celu neutralności UE na 2050.",
+   "effects": {
+    "0": {
+     "energy_infl": -0.1,
+     "invest_pct": -1.0
+    },
+    "2": {
+     "energy_infl": 0.25,
+     "invest_pct": 1.5
+    },
+    "3": {
+     "energy_infl": 0.6,
+     "invest_pct": 3.0
+    }
+   }
+  }
+ ]
+}

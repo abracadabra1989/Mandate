@@ -28,9 +28,22 @@ Silnik: **Godot 4.4** (renderer GL Compatibility), czysty GDScript, interfejs bu
   koalicjantów (opcja fikcyjnych nazwisk) i fachowcy, z cechami: kompetencja, lojalność, popularność, poglądy.
   Kompetencja ministra wpływa na gospodarkę (podatki, inwestycje, energia, eksport, edukacja), a słaby lub
   nielojalny minister daje niepewne prognozy. Nielojalny może wywołać przeciek, sabotaż albo bunt z odejściem
-  posłów. Bez większości Sejm odrzuca zmiany w budżecie. Poparcie rządu zależy od gospodarki, ministrów,
+  posłów. Poparcie rządu zależy od gospodarki, ministrów,
   koalicji i decyzji budżetowych.
-- **Panele**: Gospodarka (źródła wzrostu i inflacji, sektory, wykresy), Budżet i finanse, panel województwa.
+- **Parlament i ustawy**: każda zmiana podatków i wydatków oraz każda zmiana prawa to ustawa, która idzie
+  ścieżką: konsultacje (14 dni, można pominąć), głosowanie w Sejmie, Senat (gdy odrzuci, Sejm głosuje ponownie)
+  i 14 dni vacatio legis. Tryb pilny skraca ścieżkę. Do przyjęcia potrzeba 51% wszystkich miejsc.
+  Gracz widzi przewidywany wynik głosowania klub po klubie. Klub gracza ma trzy frakcje (liberałowie,
+  konserwatyści, skrzydło socjalne) i dyscyplinę: posłowie, którym ustawa się nie podoba, mogą głosować
+  wbrew linii, a frakcja z długo niskim zadowoleniem robi rozłam. Gracz może znieść dyscyplinę (głosowanie
+  wolne) albo negocjować głosy innych klubów pakietem pieniędzy dla ich wyborców. Koalicjanci głosują według
+  zadowolenia i swojej umowy koalicyjnej i pamiętają ustawy wbrew sobie. Opozycja składa własne projekty.
+- **Spory światopoglądowe i społeczne** nazwane wprost: prawo do aborcji, związki osób tej samej płci,
+  edukacja seksualna, religia w szkołach, eutanazja, prawo do broni, marihuana, handel w niedziele,
+  polityka klimatyczna. Każdy ma stan prawny z 2020 roku, opinię publiczną, stanowiska partii i frakcji;
+  część ma skutki gospodarcze (akcyza z marihuany, konsumpcja przy handlu w niedziele, inwestycje i ceny
+  energii przy polityce klimatycznej). Zmiana wbrew opinii obniża poparcie i może wywołać protesty.
+- **Panele**: Parlament, Gospodarka (źródła wzrostu i inflacji, sektory, wykresy), Budżet i finanse, panel województwa.
 
 ## Uruchomienie
 

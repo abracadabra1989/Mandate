@@ -4,6 +4,8 @@ extends Node
 
 const Main := preload("res://scripts/ui/main.gd")
 const Politics := preload("res://scripts/sim/politics.gd")
+const Parliament := preload("res://scripts/sim/parliament.gd")
+const BudgetPanel := preload("res://scripts/ui/budget_panel.gd")
 
 var main
 var shots := ""
@@ -62,6 +64,25 @@ func _ready() -> void:
 	await _shot("07-budzet")
 	bp._apply()
 	await _frames(2)
+	main.close_panel()
+	# Parlament: projekt budżetu w drodze, nowe projekty światopoglądowe, negocjacje.
+	main.open_panel("parliament")
+	await _frames(3)
+	Game.parliament_action(func(s): Parliament.submit_social(s, "zwiazki", 2))
+	Game.parliament_action(func(s): Parliament.submit_social(s, "aborcja", 0))
+	await _frames(3)
+	await _shot("10-parlament")
+	var bud: Dictionary = Game.sim.parl.bills.filter(func(x): return x.kind == "budget")[0]
+	Game.parliament_action(func(s): Parliament.negotiate(s, bud, "pis"))
+	Game.parliament_action(func(s): Parliament.skip_consult(s, bud))
+	for i in range(20):
+		Game.advance_day()
+	await _frames(3)
+	await _shot("11-parlament-glosowania")
+	main._modal_panel.navigate.emit("budget")
+	await _frames(3)
+	if not (main._modal_panel is BudgetPanel):
+		push_error("Przejście z parlamentu do budżetu nie działa")
 	main.close_panel()
 	for i in range(200):
 		Game.advance_day()

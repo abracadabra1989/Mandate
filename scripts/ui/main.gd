@@ -8,6 +8,7 @@ const MapOverlay := preload("res://scripts/ui/map_overlay.gd")
 const BudgetPanel := preload("res://scripts/ui/budget_panel.gd")
 const EconomyPanel := preload("res://scripts/ui/economy_panel.gd")
 const CabinetScreen := preload("res://scripts/ui/cabinet_screen.gd")
+const ParliamentPanel := preload("res://scripts/ui/parliament_panel.gd")
 const Politics := preload("res://scripts/sim/politics.gd")
 const Cal := preload("res://scripts/sim/calendar.gd")
 const Budget := preload("res://scripts/sim/budget.gd")
@@ -15,7 +16,7 @@ const Budget := preload("res://scripts/sim/budget.gd")
 const MINISTRIES := [
 	["economy", "Gospodarka", true], ["budget", "Budżet i finanse", true],
 	["nbp", "Bank centralny", false], ["energy", "Energia", false], ["trade", "Handel", false],
-	["society", "Społeczeństwo", false], ["parliament", "Parlament", false], ["cabinet", "Rząd", true],
+	["society", "Społeczeństwo", false], ["parliament", "Parlament", true], ["cabinet", "Rząd", true],
 	["media", "Media i sondaże", false], ["diplomacy", "Dyplomacja", false], ["army", "Wojsko", false],
 	["services", "Służby", false],
 ]
@@ -331,6 +332,9 @@ func open_panel(id: String) -> void:
 		"cabinet":
 			panel = CabinetScreen.new()
 			panel.live = true
+		"parliament":
+			panel = ParliamentPanel.new()
+			panel.navigate.connect(func(to): open_panel.call_deferred(to))
 		_:
 			return
 	_modal = ColorRect.new()

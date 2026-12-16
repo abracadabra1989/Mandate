@@ -152,23 +152,27 @@ static func pct(x: float) -> String:
 	return String.num(snappedf(x, 0.1), 1).replace(".", ",") + "%"
 
 
-static func demand_met(sim, partner_id: String, d: Dictionary) -> bool:
+## Czy żądanie koalicjanta jest spełnione. over może podmienić stan (taxes, spend, deficit),
+## żeby sprawdzić, jak będzie po przyjęciu ustawy.
+static func demand_met(sim, partner_id: String, d: Dictionary, over: Dictionary = {}) -> bool:
+	var taxes: Dictionary = over.get("taxes", sim.tax_params)
+	var spend: Dictionary = over.get("spend", sim.spend_target)
 	match String(d.type):
 		"ministry":
 			var pid := minister(sim, d.ministry)
 			return pid != "" and politician(sim, pid).party == partner_id
 		"tax_max":
-			return float(sim.tax_params[d.tax][d.param]) <= float(d.value) + 0.001
+			return float(taxes[d.tax][d.param]) <= float(d.value) + 0.001
 		"tax_max_sum":
-			var t: Dictionary = sim.tax_params[d.tax]
+			var t: Dictionary = taxes[d.tax]
 			var s := 0.0
 			for k in t:
 				s += float(t[k])
 			return s <= float(d.value) + 0.01
 		"spend_min":
-			return float(sim.spend_target[d.line]) >= float(sim.spend_start[d.line]) * float(d.ratio) - 0.01
+			return float(spend[d.line]) >= float(sim.spend_start[d.line]) * float(d.ratio) - 0.01
 		"deficit_max":
-			return sim.deficit_pct() <= float(d.value)
+			return float(over.get("deficit", sim.deficit_pct())) <= float(d.value)
 	return true
 
 
@@ -188,6 +192,8 @@ static func partner_target(sim, partner: Dictionary) -> float:
 	else:
 		t -= 10.0 * float(want - got)
 	t += 0.4 * (float(sim.pol.support) - base_support(sim))
+	# Pamięć ustaw i negocjacji (parliament.gd).
+	t += float(sim.pol.partners.get(partner.party, {}).get("mood", 0.0))
 	return clampf(t, 0.0, 100.0)
 
 
