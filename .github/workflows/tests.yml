@@ -1,0 +1,37 @@
+# Automatyczne testy: przy każdym wypchnięciu kodu pobiera Godot i uruchamia
+# test symulacji oraz test interfejsu. Wynik widać w zakładce "Actions".
+name: Testy
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  godot:
+    runs-on: ubuntu-latest
+    env:
+      GODOT_VERSION: "4.4.1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pobierz Godot
+        run: |
+          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -O godot.zip
+          unzip -q godot.zip
+          mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot
+          ./godot --version
+
+      - name: Import projektu
+        run: timeout 300 ./godot --headless --import < /dev/null 2>&1 | tee import.log || true
+
+      - name: Test symulacji
+        run: |
+          timeout 300 ./godot --headless --script res://tests/sim_test.gd < /dev/null 2>&1 | tee sim.log
+          grep -q "WSZYSTKIE TESTY OK" sim.log
+          ! grep -E "SCRIPT ERROR|Parse Error|Failed to load script" sim.log
+
+      - name: Test interfejsu
+        run: |
+          timeout 300 ./godot --headless res://tests/ui_smoke_test.tscn < /dev/null 2>&1 | tee ui.log
+          grep -q "UI SMOKE TEST OK" ui.log
+          ! grep -E "SCRIPT ERROR|Parse Error|Failed to load script|String formatting error" ui.log
