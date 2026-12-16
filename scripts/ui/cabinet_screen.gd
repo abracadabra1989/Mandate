@@ -16,6 +16,7 @@ var _rows: VBoxContainer
 var _swear: Button
 var _fict: CheckBox
 var _hemi
+var _intro_label: Label
 
 
 func _ready() -> void:
@@ -39,7 +40,10 @@ func _ready() -> void:
 		head.add_child(close)
 	else:
 		tt.add_child(Style.label("Tworzenie rządu", 24, Style.ACCENT, true))
-		tt.add_child(Style.label("Twoja partia wygrała wybory 13 października 2019 (190 mandatów), ale do większości brakuje 41. Zaproś koalicjantów i obsadź 10 resortów.", 13, Style.TEXT_DIM))
+		var intro := Style.label(_intro(sim), 13, Style.TEXT_DIM)
+		intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tt.add_child(intro)
+		_intro_label = intro
 	var cols := HBoxContainer.new()
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	cols.add_theme_constant_override("separation", 18)
@@ -102,6 +106,24 @@ func _on_swear() -> void:
 	sworn_in.emit()
 
 
+func _intro(sim) -> String:
+	if sim.pol.mode == "solo":
+		return "Twoja partia wygrała wybory 13 października 2019 i ma samodzielną większość. Obsadź 10 resortów i zaprzysięż rząd."
+	return "Twoja partia wygrała wybory 13 października 2019, ale do większości (51%% miejsc) brakuje jej %s. Zaproś koalicjantów i obsadź 10 resortów." % Politics.pct(Politics.majority_pct(sim) - Politics.share(sim, sim.db.politics.player_party))
+
+
+func _set_mode(mode: String) -> void:
+	var sim = Game.sim
+	Politics.set_mode(sim, mode)
+	var pp: String = sim.db.politics.player_party
+	for m in picks:
+		if picks[m] != "" and Politics.politician(sim, picks[m]).party != pp:
+			picks[m] = ""
+	if _intro_label:
+		_intro_label.text = _intro(sim)
+	_rebuild()
+
+
 func _rename(t: String) -> void:
 	t = t.strip_edges()
 	if t != "" and t != Game.sim.pol.player_name:
@@ -143,7 +165,7 @@ func _rebuild() -> void:
 		var maj := Politics.has_majority(sim)
 		_swear.disabled = filled < picks.size() or not maj
 		if not maj:
-			_swear.tooltip_text = "Rząd potrzebuje większości w Sejmie: zaproś koalicjantów."
+			_swear.tooltip_text = "Rząd potrzebuje %s miejsc w parlamencie: zaproś koalicjantów." % Politics.pct(Politics.majority_pct(sim))
 		elif filled < picks.size():
 			_swear.tooltip_text = "Obsadź wszystkie resorty (%d z %d)." % [filled, picks.size()]
 		else:
@@ -164,6 +186,23 @@ func _build_left(sim) -> void:
 			_left.add_child(_kv("    " + String(k), Style.signed(float(parts[k]), 1, " pkt"), Style.GOOD if float(parts[k]) >= 0.0 else Style.BAD))
 		_left.add_child(HSeparator.new())
 	if not live:
+		_left.add_child(Style.label("JAK RZĄDZISZ PO WYBORACH", 12, Style.TEXT_DIM, true))
+		var mh := HBoxContainer.new()
+		mh.add_theme_constant_override("separation", 6)
+		_left.add_child(mh)
+		for mode in ["solo", "coalition"]:
+			var mb := Button.new()
+			mb.text = String(d.start_modes[mode].name)
+			mb.toggle_mode = true
+			mb.button_pressed = sim.pol.mode == mode
+			mb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			mb.tooltip_text = String(d.start_modes[mode].text)
+			mb.pressed.connect(func(): _set_mode(mode))
+			mh.add_child(mb)
+		var mt := Style.label(String(d.start_modes[sim.pol.mode].text), 12, Style.TEXT_DIM)
+		mt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_left.add_child(mt)
+		_left.add_child(HSeparator.new())
 		var nh := HBoxContainer.new()
 		_left.add_child(nh)
 		var nl := Style.label("Nazwa twojej partii", 13, Style.TEXT_DIM)
@@ -176,15 +215,20 @@ func _build_left(sim) -> void:
 		le.text_submitted.connect(func(t): _rename(t))
 		le.focus_exited.connect(func(): _rename(le.text))
 		nh.add_child(le)
-	_left.add_child(Style.label("SEJM: %d MANDATÓW" % int(d.seats_total), 12, Style.TEXT_DIM, true))
+	_left.add_child(Style.label("SEJM: UDZIAŁ MIEJSC W PROCENTACH", 12, Style.TEXT_DIM, true))
 	_hemi = _Hemicycle.new()
 	_hemi.custom_minimum_size = Vector2(420, 200)
 	_hemi.setup(sim)
 	_left.add_child(_hemi)
-	var seats := Politics.coalition_seats(sim)
-	var maj: int = int(d.majority)
-	_left.add_child(_kv("Koalicja rządząca", "%d / %d potrzebnych" % [seats, maj], Style.GOOD if seats >= maj else Style.BAD))
+	var seats := Politics.coalition_share(sim)
+	var maj := Politics.majority_pct(sim)
+	_left.add_child(_kv("Rząd w parlamencie", "%s / %s potrzebnych" % [Politics.pct(seats), Politics.pct(maj)], Style.GOOD if seats >= maj - 0.001 else Style.BAD))
 	_left.add_child(HSeparator.new())
+	if sim.pol.mode == "solo" and sim.pol.coalition.size() <= 1 and sim.pol.left.is_empty():
+		var solo := Style.label("Rządzisz sam: wszystkie resorty obsadzasz ludźmi swojej partii, a nikt nie stawia ci żądań. Pilnuj lojalności posłów, bo bunt może odebrać większość.", 12, Style.TEXT_DIM)
+		solo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_left.add_child(solo)
+		return
 	_left.add_child(Style.label("KOALICJANCI I ICH ŻĄDANIA" if live else "PARTIE: ZAPROŚ DO KOALICJI", 12, Style.TEXT_DIM, true))
 	for p in d.partners:
 		var pid: String = p.party
@@ -211,7 +255,7 @@ func _build_left(sim) -> void:
 						picks[m] = ""
 				_rebuild())
 			h.add_child(cb)
-		var nm := Style.label("%s  (%d posłów)" % [pr.name, int(sim.pol.seats.get(pid, 0))], 14, Style.TEXT, true)
+		var nm := Style.label("%s  (%s miejsc)" % [pr.name, Politics.pct(Politics.share(sim, pid))], 14, Style.TEXT, true)
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(nm)
 		var sat: float = sim.pol.partners[pid].sat if live else Politics.partner_target(sim, p)
@@ -346,7 +390,7 @@ class _Traits extends Control:
 			draw_rect(Rect2(x, 2, w * clampf(float(values[i]) / 100.0, 0.0, 1.0), size.y - 4), cols[i])
 
 
-## Półkole Sejmu: 460 miejsc w rzędach, kolory partii od lewej do prawej.
+## Półkole parlamentu: 200 kropek po 0,5% miejsc, kolory partii od lewej do prawej.
 class _Hemicycle extends Control:
 	const ORDER := ["lew", "ko", "psl", "mn", "gracz", "niez", "por", "pis", "sp", "konf"]
 	var seats: Array = []  # [kolor, w_koalicji]
@@ -357,7 +401,7 @@ class _Hemicycle extends Control:
 		for p in sim.db.politics.parties:
 			colors[p.id] = Color(p.color)
 		for pid in ORDER:
-			for i in range(int(sim.pol.seats.get(pid, 0))):
+			for i in range(int(round(float(sim.pol.shares.get(pid, 0.0)) * 2.0))):
 				seats.append([colors.get(pid, Color.GRAY), pid in sim.pol.coalition])
 		queue_redraw()
 

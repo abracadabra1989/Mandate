@@ -5,11 +5,8 @@ extends RefCounted
 
 
 
-static func setup(sim) -> void:
+static func setup(sim, mode := "coalition") -> void:
 	var d: Dictionary = sim.db.politics
-	var seats := {}
-	for p in d.parties:
-		seats[p.id] = int(p.seats)
 	var people := {}
 	for p in d.politicians:
 		people[p.id] = {"loyalty": float(p.loyalty)}
@@ -20,11 +17,38 @@ static func setup(sim) -> void:
 	for m in d.ministries:
 		cab[m.id] = ""
 	sim.pol = {
-		"formed": false, "fictional": false, "seats": seats, "coalition": d.coalition.duplicate(),
+		"formed": false, "fictional": false, "mode": "", "shares": {}, "coalition": d.coalition.duplicate(),
 		"player_name": party(sim, d.player_party).name,
 		"left": [], "partners": partners, "cabinet": cab, "people": people, "support": base_support(sim),
 		"shock": 0.0, "sabotage": {}, "fake_bias": 0.0, "fake_months": 0, "support_parts": {},
 	}
+	set_mode(sim, mode)
+
+
+## Wariant startu: "solo" (samodzielne rządy) albo "coalition" (trzeba koalicjantów).
+## Udziały w parlamencie są w procentach, bo każdy kraj ma inną liczbę miejsc.
+## Partia gracza dostaje udział z wariantu, a reszta partii dzieli pozostałe miejsca
+## w proporcji do swoich wyników.
+static func set_mode(sim, mode: String) -> void:
+	if sim.pol.formed:
+		return
+	var d: Dictionary = sim.db.politics
+	var pp: String = d.player_party
+	var mine: float = float(d.start_modes[mode].player_share)
+	var others := 0.0
+	for p in d.parties:
+		if p.id != pp:
+			others += float(p.share)
+	var shares := {}
+	for p in d.parties:
+		shares[p.id] = mine if p.id == pp else float(p.share) * (100.0 - mine) / others
+	sim.pol.mode = mode
+	sim.pol.shares = shares
+	sim.pol.coalition = [pp]
+	for c in sim.pol.cabinet:
+		var pid: String = sim.pol.cabinet[c]
+		if pid != "" and politician(sim, pid).party != pp:
+			sim.pol.cabinet[c] = ""
 
 
 # ---------------------------------------------------------------- odczyty
@@ -101,15 +125,31 @@ static func eff(sim, mid: String) -> float:
 	return e
 
 
-static func coalition_seats(sim) -> int:
-	var s := 0
+## Udział partii w parlamencie w procentach.
+static func share(sim, party_id: String) -> float:
+	return float(sim.pol.shares.get(party_id, 0.0))
+
+
+## Łączny udział koalicji rządzącej w parlamencie, w procentach.
+static func coalition_share(sim) -> float:
+	var s := 0.0
 	for p in sim.pol.coalition:
-		s += int(sim.pol.seats.get(p, 0))
+		s += share(sim, p)
 	return s
 
 
+static func majority_pct(sim) -> float:
+	return float(sim.db.politics.majority_pct)
+
+
+## Do rządzenia i uchwalania ustaw potrzeba 51% miejsc.
 static func has_majority(sim) -> bool:
-	return coalition_seats(sim) >= int(sim.db.politics.majority)
+	return coalition_share(sim) >= majority_pct(sim) - 0.001
+
+
+## Procent z przecinkiem, np. 41,3%.
+static func pct(x: float) -> String:
+	return String.num(snappedf(x, 0.1), 1).replace(".", ",") + "%"
 
 
 static func demand_met(sim, partner_id: String, d: Dictionary) -> bool:
@@ -152,10 +192,10 @@ static func partner_target(sim, partner: Dictionary) -> float:
 
 
 static func expected_posts(sim, party_id: String) -> int:
-	var cs := coalition_seats(sim)
-	if cs <= 0:
+	var cs := coalition_share(sim)
+	if cs <= 0.0:
 		return 0
-	return int(round(float(sim.db.politics.ministries.size()) * float(sim.pol.seats.get(party_id, 0)) / float(cs)))
+	return int(round(float(sim.db.politics.ministries.size()) * share(sim, party_id) / cs))
 
 
 static func posts_of(sim, party_id: String) -> int:
@@ -287,7 +327,7 @@ static func form_cabinet(sim, picks: Dictionary, fictional: bool = false) -> voi
 	var names: Array = []
 	for pid in sim.pol.coalition:
 		names.append(party(sim, pid).short)
-	sim.add_news("Rząd zaprzysiężony. Koalicja: %s, razem %d mandatów. Ministrem finansów został(a) %s." % [", ".join(names), coalition_seats(sim), fin], "politics")
+	sim.add_news("Rząd zaprzysiężony. Koalicja: %s, razem %s miejsc w parlamencie. Ministrem finansów został(a) %s." % [", ".join(names), pct(coalition_share(sim)), fin], "politics")
 
 
 ## Zmiana ministra. Zwraca opis skutków (do wiadomości).
@@ -414,10 +454,10 @@ static func _rebellion(sim, pid: String, when: String) -> void:
 			sim.pol.cabinet[m] = ""
 	var pp: String = p.party
 	if pp == sim.db.politics.player_party:
-		var n: int = 3 + sim.rng.randi() % 6
-		sim.pol.seats[pp] = int(sim.pol.seats[pp]) - n
-		sim.pol.seats["niez"] = int(sim.pol.seats.get("niez", 0)) + n
-		sim.add_news("Bunt %s: %s odchodzi i zabiera %d posłów. Koalicja ma teraz %d mandatów." % [when, name, n, coalition_seats(sim)], "alarm")
+		var n: float = snappedf(sim.rng.randf_range(0.7, 1.8), 0.1)
+		sim.pol.shares[pp] = share(sim, pp) - n
+		sim.pol.shares["niez"] = share(sim, "niez") + n
+		sim.add_news("Bunt %s: %s odchodzi i zabiera posłów (%s miejsc). Rząd ma teraz %s miejsc w parlamencie." % [when, name, pct(n), pct(coalition_share(sim))], "alarm")
 	elif sim.pol.partners.has(pp):
 		sim.pol.partners[pp].sat = maxf(0.0, sim.pol.partners[pp].sat - 15.0)
 		sim.add_news("%s odchodzi z rządu w proteście. %s jest niezadowolona." % [name, party(sim, pp).short], "alarm")

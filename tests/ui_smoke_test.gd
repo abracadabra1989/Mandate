@@ -16,6 +16,12 @@ func _ready() -> void:
 	await _frames(5)
 	await _shot("00-rzad-pusty")
 	var f = main._formation
+	f._set_mode("solo")
+	f.picks = Politics.auto_picks(Game.sim)
+	f._rebuild()
+	await _frames(3)
+	await _shot("00b-rzad-samodzielny")
+	f._set_mode("coalition")
 	Politics.toggle_partner(Game.sim, "lew", true)
 	Politics.toggle_partner(Game.sim, "psl", true)
 	f.picks = Politics.auto_picks(Game.sim)

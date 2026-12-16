@@ -467,8 +467,8 @@ func _rating_review() -> void:
 ## Po zaprzysiężeniu rządu zmiany wymagają większości w Sejmie. Zwraca false, gdy Sejm je odrzucił.
 func apply_budget(new_taxes: Dictionary, new_spend: Dictionary) -> bool:
 	if pol.formed and not Politics.has_majority(self):
-		add_news("Sejm odrzucił zmiany w budżecie: rząd nie ma większości (%d z %d potrzebnych mandatów)." % [
-			Politics.coalition_seats(self), int(db.politics.majority)], "alarm")
+		add_news("Sejm odrzucił zmiany w budżecie: rząd nie ma większości (%s miejsc, potrzeba %s)." % [
+			Politics.pct(Politics.coalition_share(self)), Politics.pct(Politics.majority_pct(self))], "alarm")
 		return false
 	var impact := Budget.price_impact(tax_params, new_taxes)
 	if absf(impact) > 0.001:

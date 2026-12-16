@@ -1,7 +1,18 @@
 {
  "note": "Fikcja alternatywna: wybory do Sejmu 13 października 2019 wygrała fikcyjna partia gracza. Mandaty pozostałych partii to ich prawdziwe wyniki przeskalowane na resztę miejsc. Cechy polityków (kompetencja, lojalność, popularność, poglądy) to założenia gry do strojenia, a nie oceny prawdziwych osób.",
- "seats_total": 460,
- "majority": 231,
+ "majority_pct": 51.0,
+ "start_modes": {
+  "solo": {
+   "name": "Samodzielne rządy",
+   "player_share": 55.0,
+   "text": "Twoja partia ma 55% miejsc w parlamencie i rządzi sama. Wszystkie resorty obsadzasz swoimi ludźmi, ale bunt kilku posłów może odebrać większość."
+  },
+  "coalition": {
+   "name": "Rząd koalicyjny",
+   "player_share": 41.3,
+   "text": "Twoja partia wygrała, ale ma 41,3% miejsc. Do większości 51% potrzebujesz koalicjantów, a każdy ma swoje żądania."
+  }
+ },
  "election": {
   "date": "13 października 2019",
   "turnout": 61.7,
@@ -13,97 +24,97 @@
    "name": "Polska Jutra",
    "short": "Polska Jutra",
    "color": "#c9a227",
-   "seats": 190,
    "vote": 39.0,
    "econ": 0,
    "social": 0,
-   "player": true
+   "player": true,
+   "share": 41.3
   },
   {
    "id": "pis",
    "name": "Prawo i Sprawiedliwość",
    "short": "PiS",
    "color": "#1f4e8c",
-   "seats": 117,
    "vote": 43.6,
    "econ": -20,
    "social": 70,
-   "seats_2019": 200
+   "seats_2019": 200,
+   "share": 25.4
   },
   {
    "id": "por",
    "name": "Porozumienie",
    "short": "Porozumienie",
    "color": "#3c8dbc",
-   "seats": 11,
    "econ": 30,
    "social": 45,
-   "seats_2019": 18
+   "seats_2019": 18,
+   "share": 2.4
   },
   {
    "id": "sp",
    "name": "Solidarna Polska",
    "short": "SP",
    "color": "#0f2f5c",
-   "seats": 10,
    "econ": -10,
    "social": 90,
-   "seats_2019": 17
+   "seats_2019": 17,
+   "share": 2.2
   },
   {
    "id": "ko",
    "name": "Koalicja Obywatelska",
    "short": "KO",
    "color": "#f28c28",
-   "seats": 79,
    "vote": 27.4,
    "econ": 35,
    "social": -25,
-   "seats_2019": 134
+   "seats_2019": 134,
+   "share": 17.2
   },
   {
    "id": "lew",
    "name": "Lewica",
    "short": "Lewica",
    "color": "#c8102e",
-   "seats": 29,
    "vote": 12.6,
    "econ": -50,
    "social": -70,
-   "seats_2019": 49
+   "seats_2019": 49,
+   "share": 6.3
   },
   {
    "id": "psl",
    "name": "Koalicja Polska (PSL)",
    "short": "PSL",
    "color": "#2e8b3a",
-   "seats": 17,
    "vote": 8.6,
    "econ": -5,
    "social": 30,
-   "seats_2019": 30
+   "seats_2019": 30,
+   "share": 3.7
   },
   {
    "id": "konf",
    "name": "Konfederacja",
    "short": "Konfederacja",
    "color": "#1b1b2f",
-   "seats": 6,
    "vote": 6.8,
    "econ": 80,
    "social": 80,
-   "seats_2019": 11
+   "seats_2019": 11,
+   "share": 1.3
   },
   {
    "id": "mn",
    "name": "Mniejszość Niemiecka",
    "short": "MN",
    "color": "#8a8a8a",
-   "seats": 1,
    "vote": 0.2,
    "econ": 0,
    "social": 0,
-   "seats_2019": 1
+   "seats_2019": 1,
+   "share": 0.2
   }
  ],
  "player_party": "gracz",
@@ -1546,5 +1557,5 @@
   "Laskowski",
   "Ostrowski"
  ],
- "seats_note": "Prawdziwy wynik 2019: Zjednoczona Prawica 235 (PiS 200, Porozumienie 18, SP 17), KO 134, Lewica 49, PSL 30, Konfederacja 11, MN 1."
+ "seats_note": "Prawdziwy wynik 2019: Zjednoczona Prawica 235 (PiS 200, Porozumienie 18, SP 17), KO 134, Lewica 49, PSL 30, Konfederacja 11, MN 1. Udziały w parlamencie podajemy w procentach, żeby ten sam model działał dla każdego kraju."
 }

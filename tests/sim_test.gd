@@ -69,11 +69,28 @@ func _init() -> void:
 		sim4.advance_day()
 	check(sim3.e.C > sim4.e.C, "niższy PIT zwiększa konsumpcję")
 	check(sim3.debt_to_gdp() > sim4.debt_to_gdp(), "niższy PIT zwiększa dług")
-	# Rząd: partia gracza (190) + PiS, automatyczny skład, rok gry, koalicja trwa
+	# Samodzielne rządy: 55% miejsc, większość bez koalicjantów, wszystkie resorty dla partii gracza
+	var so = Sim.new()
+	so.setup(db, 3)
+	Politics.set_mode(so, "solo")
+	check(absf(Politics.coalition_share(so) - 55.0) < 0.01, "samodzielne rządy: 55% miejsc")
+	check(Politics.has_majority(so), "samodzielne rządy mają większość")
+	var ps: Dictionary = Politics.auto_picks(so)
+	var all_own := true
+	for m in ps:
+		all_own = all_own and ps[m] != "" and Politics.politician(so, ps[m]).party == "gracz"
+	check(all_own, "przy samodzielnych rządach wszystkie resorty dla partii gracza")
+	var tot := 0.0
+	for k in so.pol.shares:
+		tot += float(so.pol.shares[k])
+	check(absf(tot - 100.0) < 0.01, "udziały w parlamencie sumują się do 100%")
+	Politics.set_mode(so, "coalition")
+	check(not Politics.has_majority(so), "po zmianie na koalicję sama partia nie ma większości")
+	# Rząd: partia gracza (41,3%) + PiS, automatyczny skład, rok gry, koalicja trwa
 	var sp = Sim.new()
 	sp.setup(db, 3)
 	check(not sp.pol.formed, "przed zaprzysiężeniem rząd nie istnieje")
-	check(Politics.coalition_seats(sp) == 190, "partia gracza ma 190 mandatów")
+	check(absf(Politics.coalition_share(sp) - 41.3) < 0.01, "partia gracza ma 41,3% miejsc")
 	check(not Politics.has_majority(sp), "sama partia gracza nie ma większości")
 	Politics.toggle_partner(sp, "pis", true)
 	check(Politics.has_majority(sp), "z PiS jest większość")
@@ -82,7 +99,7 @@ func _init() -> void:
 	Politics.form_cabinet(sp, picks)
 	for i in range(365):
 		sp.advance_day()
-	print("Rok rządu: poparcie %.1f%%, PiS %.0f, koalicja %d mandatów" % [sp.pol.support, sp.pol.partners.pis.sat, Politics.coalition_seats(sp)])
+	print("Rok rządu: poparcie %.1f%%, PiS %.0f, koalicja %.1f%% miejsc" % [sp.pol.support, sp.pol.partners.pis.sat, Politics.coalition_share(sp)])
 	check(sp.pol.support > 25.0 and sp.pol.support < 55.0, "poparcie w rozsądnym zakresie")
 	check("pis" in sp.pol.coalition, "koalicja przetrwała rok bez konfliktów")
 	# Koalicja z Lewicą i PSL: bez ministerstwa edukacji dla Lewicy i z cięciem zdrowia Lewica odchodzi
@@ -90,7 +107,7 @@ func _init() -> void:
 	sq.setup(db, 3)
 	Politics.toggle_partner(sq, "lew", true)
 	Politics.toggle_partner(sq, "psl", true)
-	check(Politics.coalition_seats(sq) == 236, "gracz + Lewica + PSL = 236 mandatów")
+	check(Politics.has_majority(sq), "gracz + Lewica + PSL mają ponad 51% miejsc")
 	var pq: Dictionary = Politics.auto_picks(sq)
 	pq.edukacja = "g_edu1"
 	for m in pq:

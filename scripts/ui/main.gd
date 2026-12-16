@@ -224,8 +224,8 @@ func _update_kpis() -> void:
 		"Rentowność obligacji 10-letnich: tyle rynek chce za pożyczanie państwu.\nRating: %s" % sim.RATINGS[e.rating])
 	if sim.pol.formed:
 		var sp: float = sim.pol.support
-		var tip := "Poparcie dla partii rządzących (wynik w 2019: 43,6%%)\nKoalicja: %d mandatów, większość: %s\n" % [
-			Politics.coalition_seats(sim), "tak" if Politics.has_majority(sim) else "NIE"]
+		var tip := "Poparcie dla partii rządzących (wynik w 2019: 43,6%%)\nRząd ma %s miejsc w parlamencie (potrzeba %s), większość: %s\n" % [
+			Politics.pct(Politics.coalition_share(sim)), Politics.pct(Politics.majority_pct(sim)), "tak" if Politics.has_majority(sim) else "NIE"]
 		for k in sim.pol.support_parts:
 			tip += "\n  %s  %s pkt" % [k, Style.signed(float(sim.pol.support_parts[k]), 1)]
 		_set_kpi("support", Style.pct(sp), "", Style.TEXT_DIM, tip,
