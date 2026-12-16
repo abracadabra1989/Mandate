@@ -1,7 +1,8 @@
 # Mandate
 
 Strategia ekonomiczno-polityczna w czasie rzeczywistym. Gracz wygrywa wybory i 1 stycznia 2020 roku
-przejmuje rząd w prawdziwym kraju. Na start grywalna jest Polska. Sercem gry jest gospodarka.
+przejmuje rząd w prawdziwym kraju. Grywalne są Polska i Niemcy (kraj wybiera się na ekranie startowym).
+Sercem gry jest gospodarka.
 
 Silnik: **Godot 4.4** (renderer GL Compatibility), czysty GDScript, interfejs budowany w kodzie.
 
@@ -61,8 +62,10 @@ Zrzuty ekranu: `SCREENS=/tmp/zrzuty xvfb-run -a godot --rendering-driver opengl3
 
 ## Układ
 
-- `data/` – dane: `world_map.json` (mapa), `poland_2020.json` (makro, województwa, sektory), `budget_2020.json` (podatki, wydatki), `politics_2020.json` (partie, udziały w parlamencie, warianty startu, koalicja, kandydaci), `SOURCES.md`
-- `tools/` – skrypty Pythona budujące dane (`build_map.py`, `poland_data.py`)
+- `data/` – dane: `world_map.json` (mapa), `countries.json` (lista grywalnych krajów), `law_topics.json` (wspólne tematy ustaw: opcje, skutki, frakcje)
+- `data/countries/<ISO3>/` – profil kraju: `country.json` (ustrój: izby, etapy ustawy, próg, kadencja, data wyborów; waluta albo euro; urząd statystyczny, limit długu), `economy.json` (makro, regiony, sektory), `budget.json` (podatki, wydatki), `politics.json` (partie, warianty startu, koalicja, resorty, kandydaci), `laws.json` (stan prawa, sondaże, stanowiska partii), `SOURCES.md`
+- Nowy kraj = nowy katalog z tymi plikami + wpis w `countries.json` (+ regiony w `tools/build_map.py`, jeśli ma być podzielony na prowincje). Kraj ze strefy euro (`currency.euro`) nie ma własnych stóp ani kursu – stopy ustala EBC.
+- `tools/` – skrypty Pythona budujące dane (`build_map.py`, `poland_data.py`, `germany_data.py`)
 - `scripts/core/game.gd` – autoload `Game`: dane, czas, sygnały
 - `scripts/sim/` – symulacja (`sim.gd` gospodarka i finanse, `budget.gd` podatki, `politics.gd` rząd i koalicja, `calendar.gd`)
 - `scripts/ui/` – interfejs (mapa, napisy na mapie, panele, wykresy, styl)

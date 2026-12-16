@@ -7,10 +7,29 @@ extends RefCounted
 const Politics := preload("res://scripts/sim/politics.gd")
 const Budget := preload("res://scripts/sim/budget.gd")
 
-const STAGE_NAMES := {
-	"consult": "Konsultacje", "sejm": "Głosowanie w Sejmie", "senat": "Senat",
-	"override": "Sejm po wecie Senatu", "vacatio": "Vacatio legis",
-}
+## Nazwy etapów z izbami kraju (np. Sejm i Senat, Bundestag i Bundesrat).
+static func stage_name(sim, stage: String) -> String:
+	var c: Dictionary = sim.db.country.constitution
+	match stage:
+		"consult":
+			return "Konsultacje"
+		"lower":
+			return "Głosowanie: " + String(c.lower.name)
+		"upper":
+			return String(c.upper.name) if c.has("upper") else ""
+		"override":
+			return "%s po wecie: %s" % [c.lower.name, c.upper.name] if c.has("upper") else ""
+		"vacatio":
+			return "Vacatio legis"
+	return stage
+
+
+static func lower_name(sim) -> String:
+	return String(sim.db.country.constitution.lower.name)
+
+
+static func has_upper(sim) -> bool:
+	return sim.db.country.constitution.has("upper")
 const SOCIAL_LINES := ["pensions", "family", "social", "health", "education"]
 
 
@@ -101,12 +120,12 @@ static func _new_bill(sim, kind: String, origin: String) -> Dictionary:
 	var b := {
 		"id": 0, "kind": kind, "origin": origin, "title": "", "desc": "",
 		"taxes": {}, "spend": {}, "topic": "", "option": -1, "from": -1,
-		"stage": "consult" if origin == "gov" else "sejm", "days": 0,
+		"stage": "consult" if origin == "gov" else "lower", "days": 0,
 		"urgent": false, "skipped": false, "whip": true, "stance": "for" if origin == "gov" else "against",
 		"deals": [], "votes": [], "submitted": sim.Cal.format(sim.date), "result": "",
 	}
 	var st: Dictionary = sim.db.laws.stages
-	b.days = int(st.consult) if b.stage == "consult" else int(st.sejm)
+	b.days = int(st.consult) if b.stage == "consult" else int(st.lower)
 	return b
 
 
@@ -187,7 +206,7 @@ static func budget_desc(sim, b: Dictionary) -> String:
 			lines.append("%s, %s: %s → %s %s" % [_tax_name(sim, t), String(pd.get("name", p)).to_lower(),
 				_fmt(float(sim.tax_params[t][p])), _fmt(float(b.taxes[t][p])), unit])
 	for s in b.spend:
-		lines.append("%s: %s → %s mld zł" % [_spend_name(sim, s), _fmt(float(sim.spend_target[s])), _fmt(float(b.spend[s]))])
+		lines.append("%s: %s → %s mld %s" % [_spend_name(sim, s), _fmt(float(sim.spend_target[s])), _fmt(float(b.spend[s])), sim.cur()])
 	return "\n".join(lines)
 
 
@@ -216,7 +235,7 @@ static func submit_social(sim, tid: String, option: int, origin: String = "gov")
 	if origin == "gov":
 		sim.add_news("Rząd przyjął projekt ustawy: %s." % b.title, "politics")
 	else:
-		sim.add_news("%s składa w Sejmie projekt ustawy: %s. Rząd jest przeciw, chyba że zmienisz stanowisko." % [Politics.party(sim, origin).short, b.title], "politics")
+		sim.add_news(("%s składa " + String(sim.db.country.constitution.lower["in"]) + " projekt ustawy: %s. Rząd jest przeciw, chyba że zmienisz stanowisko.") % [Politics.party(sim, origin).short, b.title], "politics")
 	return b
 
 
@@ -226,18 +245,18 @@ static func skip_consult(sim, b: Dictionary) -> void:
 	if b.stage != "consult":
 		return
 	b.skipped = true
-	b.stage = "sejm"
-	b.days = int(sim.db.laws.stages.sejm_urgent if b.urgent else sim.db.laws.stages.sejm)
+	b.stage = "lower"
+	b.days = int(sim.db.laws.stages.lower_urgent if b.urgent else sim.db.laws.stages.lower)
 	sim.pol.shock -= 0.3
 	sim.add_news("Rząd pomija konsultacje projektu „%s”. Opozycja i organizacje społeczne krytykują pośpiech." % b.title, "politics")
 
 
 static func set_urgent(sim, b: Dictionary) -> void:
-	if b.urgent or not (b.stage in ["consult", "sejm"]) or b.origin != "gov":
+	if b.urgent or not (b.stage in ["consult", "lower"]) or b.origin != "gov":
 		return
 	b.urgent = true
-	if b.stage == "sejm":
-		b.days = mini(int(b.days), int(sim.db.laws.stages.sejm_urgent))
+	if b.stage == "lower":
+		b.days = mini(int(b.days), int(sim.db.laws.stages.lower_urgent))
 	sim.pol.shock -= 0.3
 	sim.add_news("Projekt „%s” w trybie pilnym. Opozycja: „ustawa pisana na kolanie”." % b.title, "politics")
 
@@ -259,7 +278,7 @@ static func negotiate(sim, b: Dictionary, pid: String) -> bool:
 	b.deals.append(pid)
 	if sim.pol.partners.has(pid) and pid in sim.pol.coalition:
 		sim.pol.partners[pid].mood = float(sim.pol.partners[pid].mood) + 4.0
-	sim.add_news("Rząd dogaduje się z klubem %s: %s (%s mld zł rocznie) w zamian za głosy." % [
+	sim.add_news(("Rząd dogaduje się z klubem %s: %s (%s mld " + sim.cur() + " rocznie) w zamian za głosy.") % [
 		Politics.party(sim, pid).short, sim.db.laws.deal_text.get(deal_line(sim, pid), "pieniądze"), _fmt(deal_cost(sim, pid))], "politics")
 	return true
 
@@ -402,7 +421,11 @@ static func tally(sim, b: Dictionary, noise: bool = false) -> Dictionary:
 		var s := pref
 		if pid in sim.pol.coalition:
 			var sat: float = sim.pol.partners[pid].sat if sim.pol.partners.has(pid) else 60.0
-			s += g * (0.2 + sat / 100.0 * 0.7)
+			if b.kind == "social":
+				# W sporach światopoglądowych koalicjant broni swojej tożsamości mocniej niż linii rządu.
+				s = pref * 1.3 + g * (0.1 + sat / 100.0 * 0.5)
+			else:
+				s += g * (0.2 + sat / 100.0 * 0.7)
 		elif pid == b.origin:
 			s += 2.0
 		else:
@@ -445,25 +468,26 @@ static func _advance(sim, b: Dictionary) -> void:
 	var st: Dictionary = sim.db.laws.stages
 	match String(b.stage):
 		"consult":
-			b.stage = "sejm"
-			b.days = int(st.sejm_urgent if b.urgent else st.sejm)
-			sim.add_news("Koniec konsultacji projektu „%s”. Projekt trafia do Sejmu." % b.title, "politics")
-		"sejm", "override":
-			var r := _vote(sim, b, "Sejm")
+			b.stage = "lower"
+			b.days = int(st.lower_urgent if b.urgent else st.lower)
+			sim.add_news("Koniec konsultacji projektu „%s”. Projekt trafia %s." % [b.title, sim.db.country.constitution.lower.to], "politics")
+		"lower", "override":
+			var r := _vote(sim, b, "lower")
 			if r.passed:
-				b.stage = "senat" if b.stage == "sejm" else "vacatio"
-				b.days = int(st.senat_urgent if b.urgent else st.senat) if b.stage == "senat" else int(st.vacatio)
+				b.stage = "upper" if b.stage == "lower" and has_upper(sim) else "vacatio"
+				b.days = int(st.upper_urgent if b.urgent else st.upper) if b.stage == "upper" else int(st.vacatio)
 			else:
 				_fail(sim, b, r)
-		"senat":
-			var r := _vote(sim, b, "Senat")
+		"upper":
+			var r := _vote(sim, b, "upper")
 			if r.passed:
 				b.stage = "vacatio"
 				b.days = int(st.vacatio)
 			else:
 				b.stage = "override"
 				b.days = int(st.override)
-				sim.add_news("Senat odrzucił ustawę „%s”. Wraca do Sejmu, który może odrzucić weto Senatu." % b.title, "politics")
+				var c: Dictionary = sim.db.country.constitution
+				sim.add_news("%s odrzucił ustawę „%s”. Wraca %s, który może odrzucić weto." % [c.upper.name, b.title, c.lower.to], "politics")
 		"vacatio":
 			sim.parl.bills.erase(b)
 			_enact(sim, b)
@@ -474,10 +498,11 @@ static func _vote(sim, b: Dictionary, chamber: String) -> Dictionary:
 	b.votes.append({"chamber": chamber, "date": sim.Cal.format(sim.date), "yes": r.yes, "no": r.no,
 		"abst": r.abst, "rebels": r.rebels, "passed": r.passed})
 	var res := "przyjął" if r.passed else "odrzucił"
-	var who := "Sejm" if chamber == "Sejm" else "Senat"
+	var c: Dictionary = sim.db.country.constitution
+	var who: String = c.lower.name if chamber == "lower" else c.upper.name
 	sim.add_news("%s %s ustawę „%s”: za %s, przeciw %s, wstrzymało się %s." % [who, res, b.title,
 		Politics.pct(r.yes), Politics.pct(r.no), Politics.pct(r.abst)], "politics" if r.passed == (b.origin == "gov") else "alarm")
-	if chamber != "Sejm":
+	if chamber != "lower":
 		return r
 	# Reakcje: bunt we własnym klubie, koalicjant przeciw rządowi.
 	var g := 1.0 if b.stance == "for" else (-1.0 if b.stance == "against" else 0.0)

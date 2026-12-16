@@ -1,7 +1,7 @@
-## Symulacja Polski: gospodarka (popyt, sektory w województwach, praca, płace, ceny),
-## bank centralny, kurs, obligacje i budżet. Czas płynie dniami; gospodarka liczy się
+## Symulacja kraju gracza (dane z data/countries/<kraj>/): gospodarka (popyt, sektory w regionach,
+## praca, płace, ceny), bank centralny (albo EBC w strefie euro), kurs, obligacje i budżet. Czas płynie dniami; gospodarka liczy się
 ## co tydzień (w poniedziałki), a bank centralny, kurs, budżet i statystyki co miesiąc.
-## Kwoty w mld zł rocznie (ceny stałe 2019 dla wielkości realnych), ludzie w tysiącach.
+## Kwoty w mld waluty kraju rocznie (ceny stałe 2019 dla wielkości realnych), ludzie w tysiącach.
 extends RefCounted
 
 const Budget := preload("res://scripts/sim/budget.gd")
@@ -10,12 +10,16 @@ const Politics := preload("res://scripts/sim/politics.gd")
 const Parliament := preload("res://scripts/sim/parliament.gd")
 
 const WEEK := 7.0 / 365.0
-const PROD_TREND := 2.5       # % rocznie, wzrost wydajności pracy
-const U_NAT := 5.5            # % bezrobocia, przy którym płace nie przyspieszają
-const EXPORT_GAIN := 5.0      # % rocznie, zyskiwanie udziałów w rynkach (doganianie Zachodu)
-const LF_TREND := -0.25       # % rocznie, zmiana liczby osób aktywnych (demografia)
 const ECB_RATE := 0.0
-const RATINGS := ["BBB-", "BBB", "BBB+", "A-", "A", "A+", "AA-", "AA"]
+const RATINGS := ["BBB-", "BBB", "BBB+", "A-", "A", "A+", "AA-", "AA", "AA+", "AAA"]
+
+# Parametry kraju (z economy.json, pole macro.trend; domyślnie wartości dla Polski).
+var PROD_TREND := 2.5         # % rocznie, wzrost wydajności pracy
+var U_NAT := 5.5              # % bezrobocia, przy którym płace nie przyspieszają
+var EXPORT_GAIN := 5.0        # % rocznie, zyskiwanie udziałów w rynkach (doganianie bogatszych)
+var LF_TREND := -0.25         # % rocznie, zmiana liczby osób aktywnych (demografia)
+var euro := false             # strefa euro: stopy ustala EBC, kursu nie ma
+var country := {}
 
 var db: Dictionary
 var rng := RandomNumberGenerator.new()
@@ -53,8 +57,17 @@ var _hist_eur: Array = []
 func setup(p_db: Dictionary, seed_value: int = 2020) -> void:
 	db = p_db
 	rng.seed = seed_value
-	var pl: Dictionary = db.poland
+	country = db.country
+	money = String(country.currency.symbol)
+	euro = bool(country.currency.get("euro", false))
+	var pl: Dictionary = db.economy
 	var m: Dictionary = pl.macro
+	var tr: Dictionary = m.get("trend", {})
+	PROD_TREND = float(tr.get("productivity", 2.5))
+	U_NAT = float(tr.get("u_nat", 5.5))
+	EXPORT_GAIN = float(tr.get("export_gain", 5.0))
+	LF_TREND = float(tr.get("labour_force", -0.25))
+	Budget.configure(self)
 	sectors = pl.sectors
 	sector_ids = []
 	for s in sectors:
@@ -66,16 +79,16 @@ func setup(p_db: Dictionary, seed_value: int = 2020) -> void:
 		"C": gdp * d.C / 100.0, "I": gdp * d.I / 100.0, "G": gdp * d.G / 100.0,
 		"X": gdp * d.X / 100.0, "M": gdp * d.M / 100.0,
 		"price": 1.0, "infl": float(m.cpi), "infl_yoy": float(m.cpi), "infl_e": 2.8,
-		"infl_parts": {}, "rate": float(m.nbp_rate), "rate_bias": 0.0,
-		"eur": float(m.eur_pln), "usd": float(m.usd_pln), "eurusd": 0.0,
+		"infl_parts": {}, "rate": float(m.policy_rate), "rate_bias": 0.0,
+		"eur": float(m.fx_eur), "usd": float(m.fx_usd), "eurusd": 0.0,
 		"y10": float(m.bond_10y), "debt": float(m.debt), "debt_cost": float(m.debt_avg_cost),
-		"avg_wage": float(m.avg_wage), "wage_growth": 6.5, "min_wage": float(m.min_wage),
+		"avg_wage": float(m.avg_wage), "wage_growth": float(m.get("wage_growth", 6.5)), "min_wage": float(m.min_wage),
 		"foreign_idx": 1.0, "foreign_price": 1.0, "foreign_growth": float(m.foreign_growth),
 		"prod": 1.0, "hc": 0.0, "infra": 0.0, "g_pot": 3.0,
 		"unemp": float(m.unemployment), "rating": RATINGS.find(m.rating), "growth": float(m.gdp_growth),
 		"contrib": {"C": 0.0, "I": 0.0, "G": 0.0, "NX": 0.0},
 	}
-	e.eurusd = float(m.usd_pln) / float(m.eur_pln)
+	e.eurusd = float(m.fx_usd) / float(m.fx_eur)
 	# Prowincje
 	provinces = []
 	prov_index = {}
@@ -122,10 +135,11 @@ func setup(p_db: Dictionary, seed_value: int = 2020) -> void:
 			tax_calib[t.id] = float(t.revenue) / raw if raw > 0.0 else 1.0
 	revenue = Budget.revenues(self)
 	e0["Yd"] = _disposable_real()
-	e0["rr"] = e.rate - e.infl_e
 	e0["cit_eff"] = Budget.cit_effective(tax_params.cit)
 	interest = e.debt * e.debt_cost / 100.0
 	_calibrate_prices()
+	# Realna stopa na starcie liczona po kalibracji oczekiwań (inaczej start = nagły szok stóp).
+	e0["rr"] = e.rate - e.infl_e
 	# Historia wsteczna (żeby wskaźniki r/r działały od pierwszego dnia).
 	for i in range(12, 0, -1):
 		_hist_gdp.append(e.gdp_real / pow(1.0 + float(m.gdp_growth) / 100.0, i / 12.0))
@@ -133,14 +147,14 @@ func setup(p_db: Dictionary, seed_value: int = 2020) -> void:
 		_hist_comp.append({"C": e.C, "I": e.I, "G": e.G, "X": e.X, "M": e.M, "Y": _hist_gdp[-1]})
 		_hist_eur.append(e.eur)
 	_snapshot()
-	add_news("Rząd rozpoczyna pracę. Gospodarka rośnie w tempie 4,5%, bezrobocie jest najniższe w historii.", "info")
+	add_news(String(country.get("start_news", "Rząd rozpoczyna pracę.")), "info")
 
 
 func _calibrate_prices() -> void:
 	_update_inflation_parts()
 	var p: Dictionary = e.infl_parts
 	# Oczekiwania dobieramy tak, żeby inflacja startowa = dane z grudnia 2019.
-	e.infl_e = float(db.poland.macro.cpi) - (p.demand + p.wages + p.imports)
+	e.infl_e = float(db.economy.macro.cpi) - (p.demand + p.wages + p.imports)
 	_update_inflation_parts()
 	e.infl = _infl_from_parts()
 	# Rada Polityki Pieniężnej była w 2019 łagodna: dobieramy jej nastawienie tak,
@@ -321,7 +335,7 @@ func step_month() -> void:
 	e.wage_growth = e.infl_e + PROD_TREND + 0.9 * (U_NAT - e.unemp)
 	e.avg_wage *= 1.0 + e.wage_growth / 1200.0
 	# Inflacja i oczekiwania
-	e.infl_e += 0.08 * (e.infl_yoy - e.infl_e) + 0.03 * (2.5 - e.infl_e)
+	e.infl_e += 0.08 * (e.infl_yoy - e.infl_e) + 0.03 * (target_inflation() - e.infl_e)
 	_update_inflation_parts()
 	e.infl = _infl_from_parts()
 	_monetary_policy()
@@ -354,8 +368,8 @@ func step_year() -> void:
 
 
 func _spending_month() -> void:
-	# Waloryzacja emerytur w marcu: inflacja + 20% realnego wzrostu płac (jak w ustawie).
-	if date.m == 3:
+	# Waloryzacja emerytur raz w roku (w Polsce w marcu): inflacja + 20% realnego wzrostu płac.
+	if date.m == int(country.get("pension_indexation_month", 3)):
 		var w: float = 1.0 + (e.infl_yoy + 0.2 * maxf(e.wage_growth - e.infl_yoy, 0.0)) / 100.0
 		spend_target.pensions *= w
 		spend_actual.pensions *= w
@@ -410,18 +424,25 @@ func _infl_from_parts() -> float:
 	return p.expect + p.demand + p.wages + p.imports + p.get("energy", 0.0)
 
 
+func target_inflation() -> float:
+	return float(country.currency.get("target", 2.5))
+
+
 func _taylor() -> float:
-	return 1.0 + e.infl_e + 0.8 * (e.infl_yoy - 2.5) + 0.3 * e.gap * 100.0 + e.rate_bias
+	return 1.0 + e.infl_e + 0.8 * (e.infl_yoy - target_inflation()) + 0.3 * e.gap * 100.0 + e.rate_bias
 
 
 func _monetary_policy() -> void:
+	# W strefie euro stopy ustala EBC dla całej strefy: nie reaguje na jeden kraj.
+	if euro:
+		return
 	var target := maxf(0.1, _taylor())
 	var diff: float = target - e.rate
 	if absf(diff) >= 0.375:
 		var step := 0.5 if absf(diff) >= 1.0 else 0.25
 		var old: float = e.rate
 		e.rate = maxf(0.1, e.rate + signf(diff) * step)
-		add_news("RPP %s stopy procentowe o %d pb, do %s%%." % [
+		add_news((String(country.currency.council) + " %s stopy procentowe o %d pb, do %s%%.") % [
 			"podniosła" if e.rate > old else "obniżyła", int(round(absf(e.rate - old) * 100.0)), _n(e.rate, 2)], "nbp")
 
 
@@ -431,6 +452,11 @@ func competitiveness() -> float:
 
 
 func _exchange_rate() -> void:
+	if euro:
+		# Kraj płaci w euro: kurs do euro stały, wahania tylko euro do dolara.
+		e.eurusd += (float(e0.eurusd) - e.eurusd) * 0.1 + rng.randfn(0.0, 0.01) * e.eurusd
+		e.usd = e.eur * e.eurusd
+		return
 	var risk := _risk_premium()
 	var fair: float = e0.eur * (e.price / e.foreign_price) \
 		* exp(-0.025 * ((e.rate - ECB_RATE) - (e0.rate - ECB_RATE))) * exp(0.04 * risk)
@@ -438,36 +464,42 @@ func _exchange_rate() -> void:
 	e.usd = e.eur * e.eurusd
 
 
+## Premia za ryzyko: rośnie, gdy dług i deficyt przekraczają poziom startowy (rynki znają kraj)
+## i reguły UE, oraz gdy rating spada poniżej startowego.
 func _risk_premium() -> float:
 	var debt_pct := debt_to_gdp()
 	var def_pct := deficit_pct()
-	var r := maxf(0.0, debt_pct - 50.0) * 0.05 + maxf(0.0, def_pct - 3.0) * 0.2
-	r += float(RATINGS.find("A-") - e.rating) * 0.3
+	var d0: float = 100.0 * e0.debt / e0.gdp_nom
+	var r := maxf(0.0, debt_pct - maxf(50.0, d0 + 5.0)) * 0.05 + maxf(0.0, def_pct - 3.0) * 0.2
+	r += float(e0.rating - e.rating) * 0.3
 	return r
 
 
 func _bonds() -> void:
-	var target: float = e.rate + 0.65 + _risk_premium()
+	var target: float = e.rate + float(db.economy.macro.get("term_premium", 0.65)) + _risk_premium()
 	e.y10 += (target - e.y10) * 0.3
 	e.debt_cost += (e.y10 - e.debt_cost) / 60.0
 
 
+## Raz w roku agencja ocenia kraj względem jego stanu wyjściowego (dług, deficyt).
 func _rating_review() -> void:
 	var d := debt_to_gdp()
 	var df := deficit_pct()
-	var score := 3
-	if d > 55.0 or df > 4.0:
-		score = 2
-	if d > 60.0 or df > 6.0:
-		score = 1
-	if d > 70.0:
-		score = 0
-	if d < 40.0 and df < 1.5:
-		score = 4
+	var d0: float = 100.0 * e0.debt / e0.gdp_nom
+	var score: int = e0.rating
+	if d > d0 + 8.0 or df > 4.0:
+		score -= 1
+	if d > d0 + 15.0 or df > 6.0:
+		score -= 1
+	if d > d0 + 25.0:
+		score -= 1
+	if d < d0 - 8.0 and df < 1.5:
+		score += 1
+	score = clampi(score, 0, RATINGS.size() - 1)
 	if score != e.rating:
 		var up: bool = score > e.rating
 		e.rating += 1 if up else -1
-		add_news("Agencja ratingowa %s ocenę Polski do %s." % ["podniosła" if up else "obniżyła", RATINGS[e.rating]], "alarm" if not up else "info")
+		add_news(("Agencja ratingowa %s ocenę " + String(country.name_gen) + " do %s.") % ["podniosła" if up else "obniżyła", RATINGS[e.rating]], "alarm" if not up else "info")
 
 
 # ---------------------------------------------------------------- decyzje gracza
@@ -539,7 +571,7 @@ func province(id: String) -> Dictionary:
 
 
 func province_gdp_pc(pr: Dictionary) -> float:
-	return pr.gdp_real * e.price / pr.pop  # tys. zł na osobę (mld zł / mln osób)
+	return pr.gdp_real * e.price / pr.pop  # tys. na osobę (mld / mln osób)
 
 
 func sector_totals() -> Dictionary:
@@ -624,10 +656,11 @@ func _monthly_news() -> void:
 	if prev.m < 1:
 		prev.m = 12
 		prev.y -= 1
-	add_news("GUS: inflacja w %s %d wyniosła %s%% r/r, bezrobocie %s%%." % [
+	var so: String = country.get("stats_office", "Urząd statystyczny")
+	add_news((so + ": inflacja w %s %d wyniosła %s%% r/r, bezrobocie %s%%.") % [
 		Cal.MONTHS_LOC[prev.m - 1], prev.y, _n(e.infl_yoy), _n(e.unemp)], "gus")
 	if date.m in [3, 6, 9, 12]:
-		add_news("GUS: PKB rośnie w tempie %s%% rok do roku." % _n(e.growth), "gus")
+		add_news((so + ": PKB rośnie w tempie %s%% rok do roku.") % _n(e.growth), "gus")
 
 
 func add_news(text: String, kind: String = "info") -> void:
@@ -640,8 +673,16 @@ static func _n(v: float, dec: int = 1) -> String:
 	return (("%." + str(dec) + "f") % v).replace(".", ",")
 
 
+static var money := "zł"
+
+
+## Symbol waluty kraju (zł, €).
+func cur() -> String:
+	return money
+
+
 static func fmt_bln(v: float) -> String:
-	return ("%.1f mld zł" % v).replace(".", ",")
+	return ("%.1f mld " % v).replace(".", ",") + money
 
 
 static func _sum(d: Dictionary) -> float:

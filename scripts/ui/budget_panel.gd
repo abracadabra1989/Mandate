@@ -33,7 +33,7 @@ func _ready() -> void:
 	tt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(tt)
 	tt.add_child(Style.label("Budżet i finanse publiczne", 22, Style.ACCENT, true))
-	tt.add_child(Style.label("Sektor finansów publicznych: rząd, samorządy, ZUS i NFZ. Kwoty roczne w mld zł. Liczby podaje Ministerstwo Finansów.", 13, Style.TEXT_DIM))
+	tt.add_child(Style.label(String(Game.db.country.budget_note), 13, Style.TEXT_DIM))
 	var close := Button.new()
 	close.text = "  Zamknij  "
 	close.pressed.connect(func(): closed.emit())
@@ -70,8 +70,9 @@ func _ready() -> void:
 	reset.pressed.connect(reset_draft)
 	btns.add_child(reset)
 	_apply_btn = Button.new()
-	_apply_btn.text = "Wyślij projekt do Sejmu"
-	_apply_btn.tooltip_text = "Zmiana podatków i wydatków to ustawa: konsultacje (14 dni), Sejm, Senat i 14 dni vacatio legis.\nPrzebieg i negocjacje w panelu Parlament."
+	var con: Dictionary = Game.db.country.constitution
+	_apply_btn.text = "Wyślij projekt " + String(con.lower.to)
+	_apply_btn.tooltip_text = "Zmiana podatków i wydatków to ustawa: konsultacje, %s%s i vacatio legis.\nPrzebieg i negocjacje w panelu Parlament." % [con.lower.name, (", " + String(con.upper.name)) if con.has("upper") else ""]
 	_apply_btn.add_theme_font_override("font", Style.font_bold())
 	_apply_btn.pressed.connect(_apply)
 	btns.add_child(_apply_btn)
@@ -155,7 +156,7 @@ func _build_spending(box: VBoxContainer) -> void:
 	var b := Style.label("teraz", 12, Style.TEXT_DIM)
 	b.custom_minimum_size.x = 80
 	hdr.add_child(b)
-	var c := Style.label("plan (mld zł)", 12, Style.TEXT_DIM)
+	var c := Style.label("plan (mld %s)" % Game.sim.cur(), 12, Style.TEXT_DIM)
 	c.custom_minimum_size.x = 150
 	hdr.add_child(c)
 	for s in Game.db.budget.spending:
@@ -292,7 +293,7 @@ func refresh() -> void:
 	var bal := rev_t - exp_t
 	_kpi("Dochody", Style.bln(rev_t), Style.TEXT)
 	_kpi("Wydatki z odsetkami", Style.bln(exp_t), Style.TEXT)
-	_kpi("Saldo", Style.signed(bal, 1, " mld zł"), Style.GOOD if bal >= 0.0 else Style.BAD)
+	_kpi("Saldo", Style.signed(bal, 1, " mld " + sim.cur()), Style.GOOD if bal >= 0.0 else Style.BAD)
 	_kpi("Saldo / PKB", Style.signed(-sim.deficit_pct(), 2, "%"), Style.GOOD if bal >= 0.0 else (Style.BAD if sim.deficit_pct() > 3.0 else Style.WARN))
 	_kpi("Dług / PKB", Style.pct(sim.debt_to_gdp()), Style.BAD if sim.debt_to_gdp() > 55.0 else Style.TEXT)
 	_kpi("Dług", Style.bln(sim.e.debt, 0), Style.TEXT)
@@ -310,7 +311,7 @@ func refresh() -> void:
 		if b.kind == "budget":
 			pending += 1
 	if pending > 0:
-		src += "\n[color=%s]W Sejmie: %d %s budżetowe w drodze (panel Parlament).[/color]" % [_hex(Style.BLUE), pending, "projekt" if pending == 1 else "projekty"]
+		src += "\n[color=%s]%s: %d %s budżetowe w drodze (panel Parlament).[/color]" % [_hex(Style.BLUE), String(sim.country.constitution.lower["in"]).capitalize(), pending, "projekt" if pending == 1 else "projekty"]
 	if not changed:
 		_forecast.text = "[b]Minister finansów:[/b] budżet wykonuje się zgodnie z planem. Zmień stawki lub kwoty, a pokażę skutki przed ich wprowadzeniem." + src
 		return
@@ -326,9 +327,9 @@ func refresh() -> void:
 	var price := Budget.price_impact(sim.tax_params, draft_taxes)
 	var gdp: float = sim.e.gdp_nom
 	var txt := "[b]Prognoza ministra finansów[/b] (rocznie, przy obecnej gospodarce):  dochody [color=%s]%s[/color],  wydatki docelowe [color=%s]%s[/color],  saldo [b]%s[/b] (%s PKB)." % [
-		_hex(Style.GOOD if d_rev >= 0.0 else Style.BAD), Style.signed(d_rev, 1, " mld zł"),
-		_hex(Style.BAD if d_exp > 0.0 else Style.GOOD), Style.signed(d_exp, 1, " mld zł"),
-		Style.signed(new_bal, 1, " mld zł"), Style.signed(100.0 * new_bal / gdp, 2, "%")]
+		_hex(Style.GOOD if d_rev >= 0.0 else Style.BAD), Style.signed(d_rev, 1, " mld " + sim.cur()),
+		_hex(Style.BAD if d_exp > 0.0 else Style.GOOD), Style.signed(d_exp, 1, " mld " + sim.cur()),
+		Style.signed(new_bal, 1, " mld " + sim.cur()), Style.signed(100.0 * new_bal / gdp, 2, "%")]
 	if absf(price) > 0.01:
 		txt += "\nCeny: jednorazowo [color=%s]%s pkt proc.[/color] inflacji w ciągu pół roku (VAT i akcyza)." % [_hex(Style.BAD if price > 0.0 else Style.GOOD), Style.signed(price, 2)]
 	if 100.0 * -new_bal / gdp > 3.0:
@@ -341,7 +342,7 @@ func refresh() -> void:
 		var bill := Parliament.draft_budget(sim, draft_taxes, spend)
 		if not bill.is_empty():
 			var r := Parliament.tally(sim, bill)
-			txt += "\n[b]Sejm[/b] (przewidywanie): za [color=%s]%s[/color], przeciw %s, potrzeba %s. %s" % [
+			txt += "\n[b]%s[/b] (przewidywanie): za [color=%s]%s[/color], przeciw %s, potrzeba %s. %s" % [sim.country.constitution.lower.name,
 				_hex(Style.GOOD if r.passed else Style.BAD), Politics.pct(r.yes), Politics.pct(r.no), Politics.pct(r.need),
 				"Projekt ma większość." if r.passed else "[color=%s]Bez większości: trzeba negocjować głosy albo zmienić projekt.[/color]" % _hex(Style.BAD)]
 			if r.rebels > 0.05:

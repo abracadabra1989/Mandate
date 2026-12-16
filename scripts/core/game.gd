@@ -13,6 +13,7 @@ signal news_added
 const SECONDS_PER_DAY := [1.0, 0.5, 0.25, 0.1, 0.03]
 
 var db := {}
+var country_id := "POL"
 var sim
 var speed := 2
 var paused := true
@@ -20,7 +21,7 @@ var _acc := 0.0
 
 
 func _ready() -> void:
-	db = load_db()
+	db = load_db(country_id)
 	new_game()
 
 
@@ -32,14 +33,52 @@ static func load_json(path: String) -> Variant:
 	return JSON.parse_string(f.get_as_text())
 
 
-static func load_db() -> Dictionary:
+static var _map_cache := {}
+
+
+## Kraje grywalne (data/countries.json).
+static func countries() -> Array:
+	return load_json("res://data/countries.json").countries
+
+
+## Dane gry dla kraju gracza: mapa świata (wspólna) i profil kraju z data/countries/<id>/:
+## country (ustrój, waluta, nazwy), economy, budget, politics, laws (stan prawny i sondaże,
+## nałożone na wspólne tematy z data/law_topics.json).
+static func load_db(cid: String = "POL") -> Dictionary:
+	if _map_cache.is_empty():
+		_map_cache = load_json("res://data/world_map.json")
+	var dir := "res://data/countries/%s/" % cid
+	var country: Dictionary = load_json(dir + "country.json")
+	var laws: Dictionary = load_json("res://data/law_topics.json")
+	var cl: Dictionary = load_json(dir + "laws.json")
+	var topics: Array = []
+	for t in laws.topics:
+		if not cl.topics.has(t.id):
+			continue
+		var m: Dictionary = t.duplicate(true)
+		m.merge(cl.topics[t.id], true)
+		if not m.has("protest"):
+			m.protest = laws.protest_default
+		topics.append(m)
+	laws.topics = topics
+	laws.deal_lines = cl.deal_lines
+	laws.note = cl.get("note", laws.note)
+	laws.stages = country.constitution.stages
 	return {
-		"map": load_json("res://data/world_map.json"),
-		"poland": load_json("res://data/poland_2020.json"),
-		"budget": load_json("res://data/budget_2020.json"),
-		"politics": load_json("res://data/politics_2020.json"),
-		"laws": load_json("res://data/laws_2020.json"),
+		"map": _map_cache,
+		"country": country,
+		"economy": load_json(dir + "economy.json"),
+		"budget": load_json(dir + "budget.json"),
+		"politics": load_json(dir + "politics.json"),
+		"laws": laws,
 	}
+
+
+## Nowa gra w innym kraju (wybór na starcie).
+func set_country(cid: String) -> void:
+	country_id = cid
+	db = load_db(cid)
+	new_game()
 
 
 func new_game(seed_value: int = 2020) -> void:

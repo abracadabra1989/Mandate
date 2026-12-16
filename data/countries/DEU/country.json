@@ -1,0 +1,69 @@
+{
+ "id": "DEU",
+ "name": "Niemcy",
+ "name_full": "Republika Federalna Niemiec",
+ "name_gen": "Niemiec",
+ "people": "Niemców",
+ "flag": [
+  "#000000",
+  "#dd0000",
+  "#ffce00"
+ ],
+ "region": {
+  "one": "kraj związkowy",
+  "many": "kraje związkowe",
+  "panel": "kraju związkowego"
+ },
+ "currency": {
+  "code": "EUR",
+  "symbol": "€",
+  "euro": true,
+  "name_gen": "euro",
+  "bank": "EBC",
+  "bank_full": "Europejski Bank Centralny",
+  "council": "Rada Prezesów EBC",
+  "council_full": "Rada Prezesów EBC",
+  "target": 2.0,
+  "fx_label": "EUR/USD"
+ },
+ "stats_office": "Destatis",
+ "finance_ministry": "Federalne Ministerstwo Finansów",
+ "budget_note": "Sektor instytucji rządowych: federacja, kraje związkowe, gminy i ubezpieczenia społeczne. Kwoty roczne w mld €. Liczby podaje Federalne Ministerstwo Finansów.",
+ "debt_limit": {
+  "pct": 60,
+  "text": "Reguła UE: 60% PKB. Hamulec zadłużenia w Ustawie Zasadniczej: deficyt strukturalny federacji do 0,35% PKB."
+ },
+ "pension_indexation_month": 7,
+ "start_news": "Rząd rozpoczyna pracę. Gospodarka zwalnia (wzrost 0,6%), przemysł jest w recesji, ale bezrobocie jest najniższe od zjednoczenia.",
+ "constitution": {
+  "majority_pct": 51.0,
+  "term_years": 4,
+  "lower": {
+   "name": "Bundestag",
+   "in": "w Bundestagu",
+   "to": "do Bundestagu",
+   "gen": "Bundestagu"
+  },
+  "upper": {
+   "name": "Bundesrat",
+   "can_reject": true,
+   "note": "Bundesrat (rządy krajów związkowych) może zgłosić sprzeciw, a Bundestag może go odrzucić."
+  },
+  "stages": {
+   "consult": 14,
+   "lower": 21,
+   "lower_urgent": 7,
+   "upper": 21,
+   "upper_urgent": 7,
+   "override": 7,
+   "vacatio": 14
+  },
+  "last_election": "24 września 2017",
+  "next_election": {
+   "y": 2021,
+   "m": 9,
+   "d": 26,
+   "text": "26 września 2021"
+  }
+ }
+}

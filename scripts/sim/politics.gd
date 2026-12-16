@@ -1,4 +1,4 @@
-## Rząd i koalicja: gabinet, cechy ministrów, zadowolenie koalicjantów, większość w Sejmie,
+## Rząd i koalicja: gabinet, cechy ministrów, zadowolenie koalicjantów, większość w parlamencie,
 ## poparcie rządu, przecieki, sabotaż i bunty nielojalnych ministrów.
 ## Stan w sim.pol, funkcje statyczne biorą sim.
 extends RefCounted
@@ -481,5 +481,5 @@ static func _partner_leaves(sim, party_id: String) -> void:
 		if pid != "" and politician(sim, pid).party == party_id:
 			sim.pol.cabinet[m] = ""
 	sim.pol.shock -= 3.0
-	var maj := "Rząd traci większość w Sejmie." if not has_majority(sim) else "Rząd zachowuje większość."
+	var maj := ("Rząd traci większość " + String(sim.db.country.constitution.lower["in"]) + ".") if not has_majority(sim) else "Rząd zachowuje większość."
 	sim.add_news("%s wychodzi z koalicji, a jej ministrowie odchodzą. %s" % [party(sim, party_id).name, maj], "alarm")

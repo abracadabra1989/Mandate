@@ -1,0 +1,186 @@
+{
+ "note": "Wspólne dla wszystkich krajów: tematy sporów światopoglądowych i społecznych (opcje, skutki gospodarcze), domyślne etapy ustawy, frakcje partii gracza, opisy pakietów dla wyborców. Stan prawny, sondaże i stanowiska partii są w data/countries/<kraj>/laws.json.",
+ "stages": {
+  "consult": 14,
+  "lower": 14,
+  "lower_urgent": 5,
+  "upper": 14,
+  "upper_urgent": 3,
+  "override": 7,
+  "vacatio": 14
+ },
+ "factions": [
+  {
+   "id": "f_lib",
+   "name": "Liberałowie",
+   "share": 0.35,
+   "econ": 40,
+   "text": "Niskie podatki, swobody obyczajowe, Unia Europejska."
+  },
+  {
+   "id": "f_kon",
+   "name": "Konserwatyści",
+   "share": 0.35,
+   "econ": 10,
+   "text": "Tradycja, Kościół, ostrożność w wydatkach."
+  },
+  {
+   "id": "f_soc",
+   "name": "Skrzydło socjalne",
+   "share": 0.3,
+   "econ": -40,
+   "text": "Świadczenia, usługi publiczne, prawa pracowników."
+  }
+ ],
+ "deal_text": {
+  "family": "dopłata do świadczeń rodzinnych",
+  "business": "dotacje dla firm",
+  "courts": "pieniądze dla sądów i prokuratury",
+  "infrastructure": "drogi i kolej w regionach",
+  "social": "wyższa pomoc społeczna",
+  "agriculture": "dopłaty dla rolników",
+  "defence": "zakupy dla wojska",
+  "education": "pieniądze na szkoły",
+  "police": "więcej policji",
+  "higher": "nauka, uczelnie i cyfryzacja",
+  "health": "pieniądze na szpitale",
+  "energy": "transformacja energetyczna",
+  "pensions": "wyższe emerytury",
+  "transit": "transport publiczny"
+ },
+ "topics": [
+  {
+   "id": "aborcja",
+   "name": "Prawo do aborcji",
+   "question": "Kiedy przerwanie ciąży jest legalne?",
+   "options": [
+    "Całkowity zakaz aborcji",
+    "Tylko zagrożenie życia matki i gwałt",
+    "Gdy zagrożone życie lub zdrowie, gwałt lub ciężka wada płodu",
+    "Aborcja na życzenie do 12. tygodnia"
+   ]
+  },
+  {
+   "id": "zwiazki",
+   "name": "Związki osób tej samej płci",
+   "question": "Jak prawo traktuje pary tej samej płci?",
+   "options": [
+    "Brak uznania",
+    "Umowa o wspólnym pożyciu (u notariusza)",
+    "Związki partnerskie",
+    "Równość małżeńska"
+   ]
+  },
+  {
+   "id": "edukacja_seks",
+   "name": "Edukacja seksualna",
+   "question": "Czego uczą szkoły?",
+   "options": [
+    "Zakaz edukacji seksualnej w szkołach",
+    "Wychowanie do życia w rodzinie, nieobowiązkowe",
+    "Obowiązkowa edukacja seksualna"
+   ]
+  },
+  {
+   "id": "religia",
+   "name": "Religia w szkołach",
+   "question": "Jak szkoła uczy religii?",
+   "options": [
+    "Obowiązkowo religia albo etyka",
+    "Religia albo etyka do wyboru, opłacane przez państwo",
+    "Religia poza szkołą, bez pieniędzy z budżetu"
+   ],
+   "effects": {
+    "2": {
+     "spend_admin": -1.4
+    },
+    "0": {
+     "spend_admin": 0.6
+    }
+   }
+  },
+  {
+   "id": "eutanazja",
+   "name": "Eutanazja",
+   "question": "Czy ciężko chory może zdecydować o końcu życia?",
+   "options": [
+    "Zakaz eutanazji",
+    "Testament życia: można odmówić uporczywej terapii",
+    "Legalna eutanazja pod kontrolą lekarzy"
+   ]
+  },
+  {
+   "id": "bron",
+   "name": "Prawo do broni",
+   "question": "Kto może mieć broń palną?",
+   "options": [
+    "Restrykcyjne pozwolenia policji",
+    "Łatwiejsze pozwolenia (sport, kolekcja, ochrona)",
+    "Broń dla każdego niekaranego dorosłego"
+   ]
+  },
+  {
+   "id": "marihuana",
+   "name": "Marihuana",
+   "question": "Jak państwo traktuje marihuanę?",
+   "options": [
+    "Karanie za posiadanie",
+    "Depenalizacja małych ilości",
+    "Legalny rynek z akcyzą"
+   ],
+   "effects": {
+    "2": {
+     "revenue": 2.0,
+     "cons_pct": 0.1
+    }
+   }
+  },
+  {
+   "id": "niedziele",
+   "name": "Handel w niedziele",
+   "question": "Czy sklepy mogą być otwarte w niedziele?",
+   "options": [
+    "Pełny zakaz handlu",
+    "Zakaz z wyjątkami",
+    "Handel w każdą niedzielę"
+   ],
+   "effects": {
+    "0": {
+     "cons_pct": -0.3
+    },
+    "2": {
+     "cons_pct": 0.4
+    }
+   }
+  },
+  {
+   "id": "klimat",
+   "name": "Polityka klimatyczna",
+   "question": "Jak szybko odchodzimy od węgla?",
+   "options": [
+    "Węgiel jako podstawa energetyki",
+    "Powolna transformacja",
+    "Neutralność klimatyczna do 2050 (cel UE)",
+    "Odejście od węgla do 2035"
+   ],
+   "effects": {
+    "0": {
+     "energy_infl": -0.1,
+     "invest_pct": -1.0
+    },
+    "2": {
+     "energy_infl": 0.25,
+     "invest_pct": 1.5
+    },
+    "3": {
+     "energy_infl": 0.6,
+     "invest_pct": 3.0
+    }
+   }
+  }
+ ],
+ "protest_default": {
+  "up": "Protesty przeciwników zmiany na ulicach kilku miast.",
+  "down": "Protesty przeciwników zmiany na ulicach kilku miast."
+ }
+}

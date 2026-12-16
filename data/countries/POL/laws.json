@@ -1,37 +1,5 @@
 {
- "note": "Spory światopoglądowe i społeczne. Opinie społeczne (% za każdą opcją) to przybliżenia sondaży z lat 2019-2020 (CBOS, IPSOS, IBRiS), stanowiska partii to założenia gry do strojenia: [preferowana opcja, siła 0-1].",
- "stages": {
-  "consult": 14,
-  "sejm": 14,
-  "sejm_urgent": 5,
-  "senat": 14,
-  "senat_urgent": 3,
-  "override": 7,
-  "vacatio": 14
- },
- "factions": [
-  {
-   "id": "f_lib",
-   "name": "Liberałowie",
-   "share": 0.35,
-   "econ": 40,
-   "text": "Niskie podatki, swobody obyczajowe, Unia Europejska."
-  },
-  {
-   "id": "f_kon",
-   "name": "Konserwatyści",
-   "share": 0.35,
-   "econ": 10,
-   "text": "Tradycja, Kościół, ostrożność w wydatkach."
-  },
-  {
-   "id": "f_soc",
-   "name": "Skrzydło socjalne",
-   "share": 0.3,
-   "econ": -40,
-   "text": "Świadczenia, usługi publiczne, prawa pracowników."
-  }
- ],
+ "note": "Polska, stan na 1 stycznia 2020. Opinia publiczna (% za każdą opcją) to przybliżenia sondaży z lat 2019-2020 (CBOS, IPSOS, IBRiS), stanowiska partii to założenia gry do strojenia: [preferowana opcja, siła 0-1].",
  "deal_lines": {
   "pis": "family",
   "por": "business",
@@ -42,27 +10,8 @@
   "konf": "defence",
   "mn": "education"
  },
- "deal_text": {
-  "family": "dopłata do świadczeń rodzinnych",
-  "business": "dotacje dla firm",
-  "courts": "pieniądze dla sądów i prokuratury",
-  "infrastructure": "drogi i kolej w regionach",
-  "social": "wyższa pomoc społeczna",
-  "agriculture": "dopłaty dla rolników",
-  "defence": "zakupy dla wojska",
-  "education": "pieniądze na szkoły"
- },
- "topics": [
-  {
-   "id": "aborcja",
-   "name": "Prawo do aborcji",
-   "question": "Kiedy przerwanie ciąży jest legalne?",
-   "options": [
-    "Całkowity zakaz aborcji",
-    "Tylko zagrożenie życia matki i gwałt (bez wady płodu)",
-    "Kompromis z 1993 r.: trzy przesłanki",
-    "Aborcja na życzenie do 12. tygodnia"
-   ],
+ "topics": {
+  "aborcja": {
    "current": 2,
    "opinion": [
     8,
@@ -123,16 +72,7 @@
     "up": "Marsze w obronie życia: Kościół i organizacje katolickie protestują przeciw liberalizacji."
    }
   },
-  {
-   "id": "zwiazki",
-   "name": "Związki osób tej samej płci",
-   "question": "Jak prawo traktuje pary tej samej płci?",
-   "options": [
-    "Brak uznania",
-    "Umowa o wspólnym pożyciu (u notariusza)",
-    "Związki partnerskie",
-    "Równość małżeńska"
-   ],
+  "zwiazki": {
    "current": 0,
    "opinion": [
     33,
@@ -193,15 +133,7 @@
     "down": "Parady równości i protesty przeciw dyskryminacji osób LGBT."
    }
   },
-  {
-   "id": "edukacja_seks",
-   "name": "Edukacja seksualna",
-   "question": "Czego uczą szkoły?",
-   "options": [
-    "Zakaz edukacji seksualnej w szkołach",
-    "Wychowanie do życia w rodzinie, nieobowiązkowe",
-    "Obowiązkowa edukacja seksualna"
-   ],
+  "edukacja_seks": {
    "current": 1,
    "opinion": [
     15,
@@ -257,15 +189,7 @@
    },
    "note": "Stan na 2020: przedmiot „wychowanie do życia w rodzinie”, rodzice mogą wypisać dziecko."
   },
-  {
-   "id": "religia",
-   "name": "Religia w szkołach",
-   "question": "Jak szkoła uczy religii?",
-   "options": [
-    "Obowiązkowo religia albo etyka",
-    "Religia albo etyka do wyboru, opłacane przez państwo",
-    "Religia poza szkołą, bez pieniędzy z budżetu"
-   ],
+  "religia": {
    "current": 1,
    "opinion": [
     15,
@@ -319,25 +243,9 @@
      0.2
     ]
    },
-   "note": "Stan na 2020: religia i etyka są nieobowiązkowe, katechetów opłaca budżet (ok. 1,4 mld zł rocznie).",
-   "effects": {
-    "2": {
-     "spend_admin": -1.4
-    },
-    "0": {
-     "spend_admin": 0.6
-    }
-   }
+   "note": "Stan na 2020: religia i etyka są nieobowiązkowe, katechetów opłaca budżet (ok. 1,4 mld zł rocznie)."
   },
-  {
-   "id": "eutanazja",
-   "name": "Eutanazja",
-   "question": "Czy ciężko chory może zdecydować o końcu życia?",
-   "options": [
-    "Zakaz eutanazji",
-    "Testament życia: można odmówić uporczywej terapii",
-    "Legalna eutanazja pod kontrolą lekarzy"
-   ],
+  "eutanazja": {
    "current": 0,
    "opinion": [
     35,
@@ -393,15 +301,7 @@
    },
    "note": "Stan na 2020: eutanazja to przestępstwo (art. 150 kk), brak ustawy o testamencie życia."
   },
-  {
-   "id": "bron",
-   "name": "Prawo do broni",
-   "question": "Kto może mieć broń palną?",
-   "options": [
-    "Restrykcyjne pozwolenia policji",
-    "Łatwiejsze pozwolenia (sport, kolekcja, ochrona)",
-    "Broń dla każdego niekaranego dorosłego"
-   ],
+  "bron": {
    "current": 0,
    "opinion": [
     62,
@@ -457,15 +357,7 @@
    },
    "note": "Stan na 2020: pozwolenie wydaje policja, w Polsce jest ok. 2,5 sztuki broni na 100 mieszkańców."
   },
-  {
-   "id": "marihuana",
-   "name": "Marihuana",
-   "question": "Jak państwo traktuje marihuanę?",
-   "options": [
-    "Karanie za posiadanie",
-    "Depenalizacja małych ilości",
-    "Legalny rynek z akcyzą"
-   ],
+  "marihuana": {
    "current": 0,
    "opinion": [
     55,
@@ -519,23 +411,9 @@
      0.3
     ]
    },
-   "note": "Stan na 2020: posiadanie jest przestępstwem, marihuana medyczna dozwolona od 2017 r.",
-   "effects": {
-    "2": {
-     "revenue": 2.0,
-     "cons_pct": 0.1
-    }
-   }
+   "note": "Stan na 2020: posiadanie jest przestępstwem, marihuana medyczna dozwolona od 2017 r."
   },
-  {
-   "id": "niedziele",
-   "name": "Handel w niedziele",
-   "question": "Czy sklepy mogą być otwarte w niedziele?",
-   "options": [
-    "Pełny zakaz handlu",
-    "Zakaz z wyjątkami (7 niedziel handlowych)",
-    "Handel w każdą niedzielę"
-   ],
+  "niedziele": {
    "current": 1,
    "opinion": [
     25,
@@ -589,26 +467,9 @@
      0.5
     ]
    },
-   "note": "Stan na 2020: ustawa z 2018 r., w 2020 r. siedem niedziel handlowych.",
-   "effects": {
-    "0": {
-     "cons_pct": -0.3
-    },
-    "2": {
-     "cons_pct": 0.4
-    }
-   }
+   "note": "Stan na 2020: ustawa z 2018 r., w 2020 r. siedem niedziel handlowych."
   },
-  {
-   "id": "klimat",
-   "name": "Polityka klimatyczna",
-   "question": "Jak szybko odchodzimy od węgla?",
-   "options": [
-    "Węgiel jako podstawa energetyki",
-    "Powolna transformacja",
-    "Neutralność klimatyczna do 2050 (cel UE)",
-    "Odejście od węgla do 2035"
-   ],
+  "klimat": {
    "current": 1,
    "opinion": [
     12,
@@ -663,21 +524,7 @@
      0.6
     ]
    },
-   "note": "Stan na 2020: ok. 70% prądu z węgla, Polska jako jedyna nie przyjęła celu neutralności UE na 2050.",
-   "effects": {
-    "0": {
-     "energy_infl": -0.1,
-     "invest_pct": -1.0
-    },
-    "2": {
-     "energy_infl": 0.25,
-     "invest_pct": 1.5
-    },
-    "3": {
-     "energy_infl": 0.6,
-     "invest_pct": 3.0
-    }
-   }
+   "note": "Stan na 2020: ok. 70% prądu z węgla, Polska jako jedyna nie przyjęła celu neutralności UE na 2050."
   }
- ]
+ }
 }

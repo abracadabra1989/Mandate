@@ -1,0 +1,456 @@
+{
+ "note": "Niemcy, stan na 1 stycznia 2020. Opinia publiczna (% za każdą opcją) to przybliżenia sondaży z lat 2019-2020 (Infratest dimap, Forsa, Allensbach), stanowiska partii to założenia gry do strojenia: [preferowana opcja, siła 0-1].",
+ "deal_lines": {
+  "union": "family",
+  "spd": "social",
+  "afd": "police",
+  "fdp": "higher",
+  "linke": "health",
+  "gruene": "energy"
+ },
+ "topics": {
+  "aborcja": {
+   "current": 3,
+   "opinion": [
+    3,
+    5,
+    22,
+    70
+   ],
+   "salience": 0.3,
+   "stances": {
+    "union": [
+     3,
+     0.4
+    ],
+    "spd": [
+     3,
+     0.6
+    ],
+    "afd": [
+     2,
+     0.6
+    ],
+    "fdp": [
+     3,
+     0.5
+    ],
+    "linke": [
+     3,
+     0.8
+    ],
+    "gruene": [
+     3,
+     0.8
+    ],
+    "f_lib": [
+     3,
+     0.5
+    ],
+    "f_kon": [
+     2,
+     0.6
+    ],
+    "f_soc": [
+     3,
+     0.4
+    ]
+   },
+   "note": "Stan na 2020: aborcja do 12. tygodnia formalnie nielegalna, ale niekarana po obowiązkowej konsultacji (§218, §219 kk); w grze odpowiada to opcji na życzenie do 12. tygodnia.",
+   "protest": {
+    "down": "Wielkie demonstracje w obronie prawa do aborcji w Berlinie, Hamburgu i Monachium.",
+    "up": "Marsz dla życia w Berlinie: Kościoły protestują przeciw zniesieniu konsultacji."
+   }
+  },
+  "zwiazki": {
+   "current": 3,
+   "opinion": [
+    12,
+    5,
+    13,
+    70
+   ],
+   "salience": 0.2,
+   "stances": {
+    "union": [
+     3,
+     0.2
+    ],
+    "spd": [
+     3,
+     0.7
+    ],
+    "afd": [
+     2,
+     0.6
+    ],
+    "fdp": [
+     3,
+     0.6
+    ],
+    "linke": [
+     3,
+     0.7
+    ],
+    "gruene": [
+     3,
+     0.9
+    ],
+    "f_lib": [
+     3,
+     0.6
+    ],
+    "f_kon": [
+     2,
+     0.4
+    ],
+    "f_soc": [
+     3,
+     0.4
+    ]
+   },
+   "note": "Stan na 2020: równość małżeńska od 2017 r. (Ehe für alle)."
+  },
+  "edukacja_seks": {
+   "current": 2,
+   "opinion": [
+    8,
+    22,
+    70
+   ],
+   "salience": 0.2,
+   "stances": {
+    "union": [
+     2,
+     0.3
+    ],
+    "spd": [
+     2,
+     0.5
+    ],
+    "afd": [
+     1,
+     0.6
+    ],
+    "fdp": [
+     2,
+     0.4
+    ],
+    "linke": [
+     2,
+     0.6
+    ],
+    "gruene": [
+     2,
+     0.6
+    ],
+    "f_lib": [
+     2,
+     0.5
+    ],
+    "f_kon": [
+     1,
+     0.4
+    ],
+    "f_soc": [
+     2,
+     0.3
+    ]
+   },
+   "note": "Stan na 2020: edukacja seksualna obowiązkowa w programach wszystkich krajów związkowych."
+  },
+  "religia": {
+   "current": 1,
+   "opinion": [
+    15,
+    55,
+    30
+   ],
+   "salience": 0.2,
+   "stances": {
+    "union": [
+     1,
+     0.5
+    ],
+    "spd": [
+     1,
+     0.3
+    ],
+    "afd": [
+     1,
+     0.3
+    ],
+    "fdp": [
+     2,
+     0.3
+    ],
+    "linke": [
+     2,
+     0.6
+    ],
+    "gruene": [
+     1,
+     0.2
+    ],
+    "f_lib": [
+     2,
+     0.4
+    ],
+    "f_kon": [
+     1,
+     0.6
+    ],
+    "f_soc": [
+     1,
+     0.2
+    ]
+   },
+   "note": "Stan na 2020: religia jest zwykłym przedmiotem szkolnym (art. 7 Ustawy Zasadniczej), z możliwością wyboru etyki; Kościoły utrzymuje podatek kościelny, nie budżet."
+  },
+  "eutanazja": {
+   "current": 1,
+   "opinion": [
+    20,
+    35,
+    45
+   ],
+   "salience": 0.4,
+   "stances": {
+    "union": [
+     1,
+     0.6
+    ],
+    "spd": [
+     1,
+     0.3
+    ],
+    "afd": [
+     1,
+     0.4
+    ],
+    "fdp": [
+     2,
+     0.6
+    ],
+    "linke": [
+     2,
+     0.4
+    ],
+    "gruene": [
+     1,
+     0.3
+    ],
+    "f_lib": [
+     2,
+     0.4
+    ],
+    "f_kon": [
+     1,
+     0.6
+    ],
+    "f_soc": [
+     1,
+     0.2
+    ]
+   },
+   "note": "Stan na 2020: testament życia jest ważny, a odpłatna pomoc w samobójstwie zakazana (§217 kk; Trybunał uchyli zakaz w lutym 2020)."
+  },
+  "bron": {
+   "current": 0,
+   "opinion": [
+    75,
+    20,
+    5
+   ],
+   "salience": 0.2,
+   "stances": {
+    "union": [
+     0,
+     0.4
+    ],
+    "spd": [
+     0,
+     0.5
+    ],
+    "afd": [
+     1,
+     0.6
+    ],
+    "fdp": [
+     1,
+     0.3
+    ],
+    "linke": [
+     0,
+     0.5
+    ],
+    "gruene": [
+     0,
+     0.6
+    ],
+    "f_lib": [
+     0,
+     0.3
+    ],
+    "f_kon": [
+     1,
+     0.3
+    ],
+    "f_soc": [
+     0,
+     0.4
+    ]
+   },
+   "note": "Stan na 2020: broń tylko z pozwoleniem dla myśliwych, sportowców i kolekcjonerów."
+  },
+  "marihuana": {
+   "current": 1,
+   "opinion": [
+    40,
+    25,
+    35
+   ],
+   "salience": 0.3,
+   "stances": {
+    "union": [
+     0,
+     0.6
+    ],
+    "spd": [
+     2,
+     0.4
+    ],
+    "afd": [
+     0,
+     0.6
+    ],
+    "fdp": [
+     2,
+     0.7
+    ],
+    "linke": [
+     2,
+     0.7
+    ],
+    "gruene": [
+     2,
+     0.8
+    ],
+    "f_lib": [
+     2,
+     0.5
+    ],
+    "f_kon": [
+     0,
+     0.6
+    ],
+    "f_soc": [
+     1,
+     0.3
+    ]
+   },
+   "note": "Stan na 2020: posiadanie jest przestępstwem, ale prokuratury zwykle umarzają sprawy o małe ilości; marihuana medyczna od 2017 r."
+  },
+  "niedziele": {
+   "current": 1,
+   "opinion": [
+    30,
+    45,
+    25
+   ],
+   "salience": 0.2,
+   "stances": {
+    "union": [
+     1,
+     0.5
+    ],
+    "spd": [
+     1,
+     0.5
+    ],
+    "afd": [
+     1,
+     0.3
+    ],
+    "fdp": [
+     2,
+     0.6
+    ],
+    "linke": [
+     1,
+     0.5
+    ],
+    "gruene": [
+     1,
+     0.3
+    ],
+    "f_lib": [
+     2,
+     0.6
+    ],
+    "f_kon": [
+     1,
+     0.5
+    ],
+    "f_soc": [
+     1,
+     0.6
+    ]
+   },
+   "note": "Stan na 2020: sklepy w niedziele zamknięte (art. 140 Ustawy Zasadniczej), z kilkoma niedzielami handlowymi w roku ustalanymi przez kraje związkowe."
+  },
+  "klimat": {
+   "current": 2,
+   "opinion": [
+    8,
+    22,
+    40,
+    30
+   ],
+   "salience": 0.7,
+   "stances": {
+    "union": [
+     2,
+     0.5
+    ],
+    "spd": [
+     2,
+     0.5
+    ],
+    "afd": [
+     0,
+     0.9
+    ],
+    "fdp": [
+     1,
+     0.4
+    ],
+    "linke": [
+     3,
+     0.5
+    ],
+    "gruene": [
+     3,
+     1.0
+    ],
+    "f_lib": [
+     2,
+     0.6
+    ],
+    "f_kon": [
+     1,
+     0.5
+    ],
+    "f_soc": [
+     2,
+     0.6
+    ]
+   },
+   "note": "Stan na 2020: ustawa klimatyczna z 2019 r., neutralność klimatyczna do 2050 r., odejście od węgla do 2038 r.",
+   "protest": {
+    "down": "Fridays for Future: setki tysięcy młodych ludzi protestują przeciw osłabieniu polityki klimatycznej.",
+    "up": "Protesty rolników i kierowców ciężarówek przeciw kosztom szybszej transformacji."
+   }
+  }
+ }
+}

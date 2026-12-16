@@ -23,7 +23,7 @@ func _draw() -> void:
 	# Kraje: wielkie, rozstrzelone nazwy jak na mapach strategicznych.
 	for id in map.countries:
 		var c: Dictionary = map.countries[id]
-		if id == "POL" and z > 2.2:
+		if id == Game.country_id and z > 2.2:
 			continue
 		var lm: float = c.label_min
 		if lm > 1.5 + z * 2.2:
@@ -33,12 +33,12 @@ func _draw() -> void:
 			continue
 		var size := int(clampf(9.0 + z * 4.0 - (lm - 2.0) * 1.3, 9.0, 26.0))
 		var text := _spaced(String(c.name).to_upper())
-		var col := Color(0.12, 0.1, 0.09, 0.62) if id != "POL" else Color(0.25, 0.05, 0.05, 0.75)
+		var col := Color(0.12, 0.1, 0.09, 0.62) if id != Game.country_id else Color(0.25, 0.05, 0.05, 0.75)
 		_text_center(f, pos, text, size, col)
 	# Województwa
 	if z > 2.2:
 		for p in map.provinces:
-			if p.country != "POL":
+			if p.country != Game.country_id:
 				continue
 			var pos: Vector2 = map.world_to_screen(p.center)
 			if not vp.grow(60).has_point(pos):
@@ -48,7 +48,7 @@ func _draw() -> void:
 			_draw_icons(p, pos + Vector2(0, 12), z)
 	# Miasta
 	for c in map.cities:
-		var pol: bool = c.country == "POL"
+		var pol: bool = c.country == Game.country_id
 		if pol and z < 4.5 and not c.capital:
 			continue
 		if not pol and (z < 1.2 or not c.capital):
@@ -119,7 +119,7 @@ func _glyph(sid: String, c: Vector2, s: float) -> void:
 			draw_circle(c + Vector2(0, -s * 0.85), s * 0.2, ink)
 		"fin":  # moneta
 			draw_arc(c, s * 0.85, 0, TAU, 16, ink, w)
-			draw_string(Style.font_bold(), c + Vector2(-s * 0.55, s * 0.38), "zł", HORIZONTAL_ALIGNMENT_LEFT, -1, int(s * 1.05), ink)
+			draw_string(Style.font_bold(), c + Vector2(-s * 0.55, s * 0.38), Game.sim.cur(), HORIZONTAL_ALIGNMENT_LEFT, -1, int(s * 1.05), ink)
 		"usl":  # laptop
 			draw_rect(Rect2(c + Vector2(-s * 0.7, -s * 0.7), Vector2(s * 1.4, s * 1.0)), ink, false, w)
 			draw_line(c + Vector2(-s, s * 0.55), c + Vector2(s, s * 0.55), ink, w + 0.5)

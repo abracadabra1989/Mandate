@@ -25,7 +25,7 @@ func _ready() -> void:
 	tt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(tt)
 	tt.add_child(Style.label("Gospodarka", 22, Style.ACCENT, true))
-	tt.add_child(Style.label("Dane GUS i NBP. Gospodarka liczy się co tydzień, statystyki co miesiąc.", 13, Style.TEXT_DIM))
+	tt.add_child(Style.label("Dane: %s i %s. Gospodarka" % [Game.db.country.stats_office, Game.db.country.currency.bank] + " liczy się co tydzień, statystyki co miesiąc.", 13, Style.TEXT_DIM))
 	var close := Button.new()
 	close.text = "  Zamknij  "
 	close.pressed.connect(func(): closed.emit())
@@ -86,17 +86,20 @@ func refresh() -> void:
 	_kpi("Wzrost PKB r/r", Style.pct(e.growth))
 	_kpi("Inflacja r/r", Style.pct(e.infl_yoy))
 	_kpi("Bezrobocie", Style.pct(e.unemp))
-	_kpi("Przeciętna płaca", Style.num(e.avg_wage, 0) + " zł")
+	_kpi("Przeciętna płaca", Style.num(e.avg_wage, 0) + " " + Game.sim.cur())
 	_kpi("Wzrost płac", Style.pct(e.wage_growth))
-	_kpi("Stopa NBP", Style.pct(e.rate, 2))
-	_kpi("EUR/PLN", Style.num(e.eur, 4))
+	_kpi("Stopa " + String(Game.db.country.currency.bank), Style.pct(e.rate, 2))
+	if Game.sim.euro:
+		_kpi("EUR/USD", Style.num(1.0 / e.eurusd, 4))
+	else:
+		_kpi(String(Game.db.country.currency.fx_label), Style.num(e.eur, 4))
 	_bars(_growth_box, [
 		["Konsumpcja", e.contrib.C], ["Inwestycje", e.contrib.I], ["Zakupy państwa", e.contrib.G],
 		["Eksport netto", e.contrib.NX], ["Razem (wzrost PKB)", e.growth]], 4.0)
 	var p: Dictionary = e.infl_parts
 	_bars(_infl_box, [
 		["Oczekiwania ludzi", p.expect], ["Popyt (koniunktura)", p.demand], ["Płace ponad wydajność", p.wages],
-		["Import i kurs złotego", p.imports], ["Podatki (VAT, akcyza)", p.taxes], ["Inflacja r/r", e.infl_yoy]], 5.0)
+		["Import i kurs waluty", p.imports], ["Podatki (VAT, akcyza)", p.taxes], ["Inflacja r/r", e.infl_yoy]], 5.0)
 	_fill_sectors(sim)
 	var h: Array = sim.history
 	var labels: Array = []
@@ -117,7 +120,7 @@ func refresh() -> void:
 		{"name": "inflacja", "color": Style.BAD, "values": inf},
 		{"name": "bezrobocie", "color": Style.BLUE, "values": u}], labels, "%", "Wzrost, inflacja, bezrobocie (%)")
 	_chart_rates.set_data([
-		{"name": "stopa NBP", "color": Style.ACCENT, "values": r},
+		{"name": "stopa " + String(Game.db.country.currency.bank), "color": Style.ACCENT, "values": r},
 		{"name": "obligacje 10L", "color": Style.GOOD, "values": y}], labels, "%", "Stopy procentowe (%)")
 
 
@@ -158,7 +161,7 @@ func _bars(box: VBoxContainer, rows: Array, scale_max: float) -> void:
 func _fill_sectors(sim) -> void:
 	for c in _sectors.get_children():
 		c.queue_free()
-	for h in ["Sektor", "Produkcja (mld zł)", "Udział", "Zmiana od startu", "Pracujący (tys.)"]:
+	for h in ["Sektor", "Produkcja (mld %s)" % Game.sim.cur(), "Udział", "Zmiana od startu", "Pracujący (tys.)"]:
 		_sectors.add_child(Style.label(h, 12, Style.TEXT_DIM))
 	var tot: Dictionary = sim.sector_totals()
 	var all := 0.0

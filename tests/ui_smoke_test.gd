@@ -54,7 +54,7 @@ func _ready() -> void:
 	main.map.zoom_at(Vector2(800, 450), 0.12)
 	await _frames(3)
 	await _shot("06-swiat")
-	main.map.focus_poland()
+	main.map.focus_home()
 	main.open_panel("budget")
 	await _frames(3)
 	var bp = main._modal_panel
@@ -95,6 +95,49 @@ func _ready() -> void:
 	await _shot("09-rzad")
 	main._modal_panel._pick("finanse", "g_fin2")
 	await _frames(3)
+	main.close_panel()
+	# Niemcy: wybór kraju na ekranie tworzenia rządu, mapa, budżet w euro, Bundestag.
+	main.switch_country("DEU")
+	await _frames(4)
+	for c in get_children():
+		if c.get_script() == Main and not c.is_queued_for_deletion():
+			main = c
+	if Game.country_id != "DEU" or main._formation == null:
+		push_error("Zmiana kraju nie działa")
+	var fd = main._formation
+	fd._set_mode("coalition")
+	Politics.toggle_partner(Game.sim, "union", true)
+	fd.picks = Politics.auto_picks(Game.sim)
+	fd._rebuild()
+	await _frames(3)
+	await _shot("20-de-rzad")
+	fd._on_swear()
+	await _frames(3)
+	for i in range(40):
+		Game.advance_day()
+	main.map.select("de_by")
+	await _frames(3)
+	await _shot("21-de-mapa")
+	main.map.select("")
+	main._set_mode(1)
+	await _frames(3)
+	await _shot("22-de-pkb")
+	main._set_mode(0)
+	main.open_panel("budget")
+	await _frames(3)
+	main._modal_panel._spins["t/vat/standard"].value = 16
+	await _frames(3)
+	await _shot("23-de-budzet")
+	main._modal_panel._apply()
+	main.close_panel()
+	main.open_panel("parliament")
+	Game.parliament_action(func(s): Parliament.submit_social(s, "marihuana", 2))
+	await _frames(3)
+	await _shot("24-de-bundestag")
+	main.close_panel()
+	main.open_panel("economy")
+	await _frames(3)
+	await _shot("25-de-gospodarka")
 	main.close_panel()
 	print("UI SMOKE TEST OK")
 	get_tree().quit()

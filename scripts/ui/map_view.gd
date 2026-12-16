@@ -1,4 +1,4 @@
-## Mapa świata: morze, prowincje (województwa Polski + kraje świata), granice, kamera i wybór myszą.
+## Mapa świata: morze, prowincje (regiony krajów grywalnych + kraje świata), granice, kamera i wybór myszą.
 ## Etykiety i ikony rysuje osobno MapOverlay (w przestrzeni ekranu, żeby tekst był ostry).
 extends Node2D
 
@@ -166,15 +166,15 @@ func build(map: Dictionary) -> void:
 	camera = Camera2D.new()
 	add_child(camera)
 	camera.make_current()
-	focus_poland()
+	focus_home()
 	recolor()
 
 
-func focus_poland() -> void:
+func focus_home() -> void:
 	var r := Rect2()
 	var first := true
 	for p in provinces:
-		if p.country == "POL":
+		if p.country == Game.country_id:
 			r = p.bbox if first else r.merge(p.bbox)
 			first = false
 	camera.position = r.get_center() + Vector2(10, 0)
@@ -200,13 +200,13 @@ func recolor() -> void:
 
 func province_color(p: Dictionary, sim) -> Color:
 	var base: Color
-	if p.country == "POL":
+	if p.country == Game.country_id:
 		var h := float(hash(p.id) % 100) / 100.0
 		base = POLAND_COLOR.lightened(0.03 + 0.07 * h)
 	else:
 		var ci: int = int(countries[p.country].color) if countries.has(p.country) else 1
 		base = PALETTE[(ci - 1) % PALETTE.size()]
-	if mode == Mode.POLITICAL or p.country != "POL":
+	if mode == Mode.POLITICAL or p.country != Game.country_id:
 		if mode != Mode.POLITICAL:
 			var g := base.get_luminance()
 			return Color(g, g, g).lerp(base, 0.25).darkened(0.25)
@@ -216,8 +216,9 @@ func province_color(p: Dictionary, sim) -> Color:
 		return base
 	match mode:
 		Mode.GDP_PC:
-			var v: float = sim.province_gdp_pc(pr)
-			var t := clampf((v - 35.0) / (110.0 - 35.0), 0.0, 1.0)
+			# Względem średniej kraju, żeby skala pasowała do każdej waluty.
+			var v: float = sim.province_gdp_pc(pr) / (sim.e.gdp_nom / float(sim.db.economy.macro.population))
+			var t := clampf((v - 0.6) / 1.25, 0.0, 1.0)
 			return Color(0.25, 0.3, 0.42).lerp(Color(0.95, 0.83, 0.45), pow(t, 0.7))
 		Mode.UNEMPLOYMENT:
 			return Style.scale_color((pr.unemp - 2.5) / 7.0).darkened(0.1)

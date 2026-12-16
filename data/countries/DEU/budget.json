@@ -1,0 +1,399 @@
+{
+ "note": "Sektor instytucji rządowych Niemiec (federacja, kraje związkowe, gminy, ubezpieczenia), roczne kwoty w mld euro na poziomie 2019. Przybliżenia danych BMF, Destatis i Eurostatu (do weryfikacji).",
+ "taxes": [
+  {
+   "id": "pit",
+   "name": "Podatek dochodowy",
+   "full": "Einkommensteuer z dopłatą solidarnościową (Soli)",
+   "revenue": 305.0,
+   "params": [
+    {
+     "id": "rate1",
+     "name": "Stawka w strefie progresji (średnia)",
+     "value": 25.0,
+     "min": 0,
+     "max": 45,
+     "step": 1,
+     "unit": "%"
+    },
+    {
+     "id": "rate2",
+     "name": "Stawka najwyższa",
+     "value": 42.0,
+     "min": 0,
+     "max": 60,
+     "step": 1,
+     "unit": "%"
+    },
+    {
+     "id": "threshold",
+     "name": "Próg stawki najwyższej",
+     "value": 57052,
+     "min": 20000,
+     "max": 300000,
+     "step": 1000,
+     "unit": "€/rok"
+    },
+    {
+     "id": "free",
+     "name": "Kwota wolna (Grundfreibetrag)",
+     "value": 9408,
+     "min": 0,
+     "max": 30000,
+     "step": 100,
+     "unit": "€/rok"
+    },
+    {
+     "id": "child",
+     "name": "Dodatkowa ulga na dziecko",
+     "value": 0,
+     "min": 0,
+     "max": 3000,
+     "step": 50,
+     "unit": "€/rok"
+    }
+   ]
+  },
+  {
+   "id": "cit",
+   "name": "Podatki od firm",
+   "full": "Körperschaftsteuer z Soli i Gewerbesteuer (podatek od działalności, pobierają gminy)",
+   "revenue": 87.0,
+   "params": [
+    {
+     "id": "rate",
+     "name": "Łączna stawka",
+     "value": 30.0,
+     "min": 0,
+     "max": 50,
+     "step": 1,
+     "unit": "%"
+    },
+    {
+     "id": "small",
+     "name": "Stawka dla spółek osobowych i małych firm",
+     "value": 30.0,
+     "min": 0,
+     "max": 50,
+     "step": 1,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "vat",
+   "name": "VAT",
+   "full": "Umsatzsteuer (podatek od towarów i usług)",
+   "revenue": 243.0,
+   "params": [
+    {
+     "id": "standard",
+     "name": "Stawka podstawowa",
+     "value": 19.0,
+     "min": 0,
+     "max": 30,
+     "step": 1,
+     "unit": "%"
+    },
+    {
+     "id": "reduced",
+     "name": "Stawka obniżona (żywność, książki)",
+     "value": 7.0,
+     "min": 0,
+     "max": 30,
+     "step": 1,
+     "unit": "%"
+    }
+   ],
+   "shares": {
+    "standard": 0.62,
+    "reduced": 0.28
+   }
+  },
+  {
+   "id": "excise",
+   "name": "Akcyza",
+   "full": "Energiesteuer, Stromsteuer, Tabaksteuer, podatki od alkoholu",
+   "revenue": 72.0,
+   "params": [
+    {
+     "id": "fuel",
+     "name": "Paliwa",
+     "value": 100,
+     "min": 0,
+     "max": 200,
+     "step": 5,
+     "unit": "% obecnej"
+    },
+    {
+     "id": "alcohol",
+     "name": "Alkohol",
+     "value": 100,
+     "min": 0,
+     "max": 200,
+     "step": 5,
+     "unit": "% obecnej"
+    },
+    {
+     "id": "tobacco",
+     "name": "Papierosy",
+     "value": 100,
+     "min": 0,
+     "max": 200,
+     "step": 5,
+     "unit": "% obecnej"
+    },
+    {
+     "id": "energy",
+     "name": "Energia elektryczna",
+     "value": 100,
+     "min": 0,
+     "max": 200,
+     "step": 5,
+     "unit": "% obecnej"
+    }
+   ]
+  },
+  {
+   "id": "social",
+   "name": "Składki społeczne",
+   "full": "Ubezpieczenie emerytalne, od bezrobocia i pielęgnacyjne",
+   "revenue": 335.0,
+   "params": [
+    {
+     "id": "pension",
+     "name": "Emerytalna",
+     "value": 18.6,
+     "min": 0,
+     "max": 30,
+     "step": 0.1,
+     "unit": "%"
+    },
+    {
+     "id": "unemployment",
+     "name": "Od bezrobocia",
+     "value": 2.4,
+     "min": 0,
+     "max": 10,
+     "step": 0.1,
+     "unit": "%"
+    },
+    {
+     "id": "care",
+     "name": "Pielęgnacyjna",
+     "value": 3.05,
+     "min": 0,
+     "max": 10,
+     "step": 0.05,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "name": "Składka zdrowotna",
+   "full": "Ustawowe ubezpieczenie zdrowotne (GKV) ze składką dodatkową",
+   "revenue": 245.0,
+   "params": [
+    {
+     "id": "rate",
+     "name": "Stawka",
+     "value": 15.7,
+     "min": 0,
+     "max": 25,
+     "step": 0.1,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "id": "local",
+   "name": "Inne podatki",
+   "full": "Podatek od nieruchomości, od nabycia nieruchomości, od spadków i inne",
+   "revenue": 40.0,
+   "fixed": true
+  },
+  {
+   "id": "dividends",
+   "name": "Dywidendy",
+   "full": "Dywidendy ze spółek państwowych i zysk Bundesbanku",
+   "revenue": 4.0,
+   "fixed": true
+  },
+  {
+   "id": "eu",
+   "name": "Fundusze UE",
+   "full": "Środki z budżetu UE trafiające do sektora publicznego",
+   "revenue": 10.0,
+   "fixed": true,
+   "nominal_fixed": true
+  },
+  {
+   "id": "other",
+   "name": "Inne dochody",
+   "full": "Opłaty, sprzedaż usług publicznych, odsetki, transfery",
+   "revenue": 271.0,
+   "fixed": true
+  }
+ ],
+ "spending": [
+  {
+   "id": "pensions",
+   "name": "Emerytury i renty (z emeryturami urzędników)",
+   "amount": 380.0,
+   "kind": "transfer",
+   "rigid": true
+  },
+  {
+   "id": "family",
+   "name": "Świadczenia rodzinne (Kindergeld, Elterngeld)",
+   "amount": 52.0,
+   "kind": "transfer",
+   "rigid": true
+  },
+  {
+   "id": "social",
+   "name": "Pomoc społeczna, Hartz IV, pielęgnacja",
+   "amount": 155.0,
+   "kind": "transfer",
+   "rigid": false,
+   "automatic": true
+  },
+  {
+   "id": "health",
+   "name": "Ochrona zdrowia",
+   "amount": 260.0,
+   "kind": "purchase",
+   "sectors": {
+    "pub": 0.75,
+    "lek": 0.1,
+    "usl": 0.15
+   },
+   "import": 0.15
+  },
+  {
+   "id": "education",
+   "name": "Edukacja (szkoły)",
+   "amount": 140.0,
+   "kind": "purchase",
+   "sectors": {
+    "pub": 0.9,
+    "bud": 0.05,
+    "usl": 0.05
+   },
+   "import": 0.03,
+   "productivity": 0.6
+  },
+  {
+   "id": "higher",
+   "name": "Uczelnie i nauka",
+   "amount": 55.0,
+   "kind": "purchase",
+   "sectors": {
+    "pub": 0.8,
+    "usl": 0.2
+   },
+   "import": 0.05,
+   "productivity": 1.2
+  },
+  {
+   "id": "defence",
+   "name": "Bundeswehra",
+   "amount": 45.0,
+   "kind": "purchase",
+   "sectors": {
+    "pub": 0.5,
+    "zbr": 0.4,
+    "bud": 0.1
+   },
+   "import": 0.35
+  },
+  {
+   "id": "police",
+   "name": "Policja i służby",
+   "amount": 45.0,
+   "kind": "purchase",
+   "sectors": {
+    "pub": 0.9,
+    "mot": 0.05,
+    "usl": 0.05
+   },
+   "import": 0.05
+  },
+  {
+   "id": "courts",
+   "name": "Sądy i więziennictwo",
+   "amount": 25.0,
+   "kind": "purchase",
+   "sectors": {
+    "pub": 0.95,
+    "usl": 0.05
+   },
+   "import": 0.02
+  },
+  {
+   "id": "infrastructure",
+   "name": "Drogi i kolej",
+   "amount": 45.0,
+   "kind": "purchase",
+   "sectors": {
+    "bud": 0.85,
+    "cie": 0.1,
+    "usl": 0.05
+   },
+   "import": 0.12,
+   "productivity": 0.5
+  },
+  {
+   "id": "transit",
+   "name": "Transport publiczny",
+   "amount": 20.0,
+   "kind": "purchase",
+   "sectors": {
+    "tra": 0.8,
+    "mot": 0.2
+   },
+   "import": 0.1
+  },
+  {
+   "id": "energy",
+   "name": "Transformacja energetyczna",
+   "amount": 10.0,
+   "kind": "purchase",
+   "sectors": {
+    "ene": 0.7,
+    "bud": 0.3
+   },
+   "import": 0.2
+  },
+  {
+   "id": "agriculture",
+   "name": "Rolnictwo",
+   "amount": 15.0,
+   "kind": "purchase",
+   "sectors": {
+    "rol": 1.0
+   },
+   "import": 0.02
+  },
+  {
+   "id": "business",
+   "name": "Dotacje dla firm",
+   "amount": 45.0,
+   "kind": "subsidy",
+   "import": 0.1
+  },
+  {
+   "id": "admin",
+   "name": "Administracja, gminy, kultura, składka do UE",
+   "amount": 241.0,
+   "kind": "purchase",
+   "sectors": {
+    "pub": 0.8,
+    "usl": 0.1,
+    "bud": 0.1
+   },
+   "import": 0.05
+  }
+ ]
+}

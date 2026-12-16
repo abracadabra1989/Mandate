@@ -1,5 +1,5 @@
 ## Główny widok: mapa na środku, górny pasek wskaźników z czasem, lewe menu resortów,
-## panel województwa po prawej, pasek wiadomości i tryby mapy na dole.
+## panel regionu po prawej, pasek wiadomości i tryby mapy na dole.
 extends Node
 
 const Style := preload("res://scripts/ui/style.gd")
@@ -90,11 +90,24 @@ func _show_cabinet_formation() -> void:
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	ui.add_child(dim)
 	ui.add_child(_formation)
+	_formation.country_chosen.connect(switch_country)
 	_formation.sworn_in.connect(func():
 		_formation.queue_free()
 		dim.queue_free()
 		_formation = null
 		_update_kpis())
+
+
+## Nowa gra w innym kraju: nowe dane i świeży widok (stary znika z całym interfejsem).
+func switch_country(cid: String) -> void:
+	if cid == Game.country_id:
+		return
+	Game.set_country(cid)
+	var n: Node = get_script().new()
+	n.name = name
+	var parent := get_parent()
+	queue_free()
+	parent.add_child.call_deferred(n)
 
 
 # ---------------------------------------------------------------- górny pasek
@@ -119,11 +132,12 @@ func _build_top_bar() -> void:
 	fl.custom_minimum_size = Vector2(22, 14)
 	fl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	flag.add_child(fl)
-	flag.add_child(Style.label("Rzeczpospolita Polska", 12, Style.TEXT_DIM))
+	flag.add_child(Style.label(String(Game.db.country.name_full), 12, Style.TEXT_DIM))
 	h.add_child(_vsep())
 	var kpis := [
 		["gdp", "PKB r/r"], ["infl", "Inflacja"], ["unemp", "Bezrobocie"], ["deficit", "Saldo / PKB"],
-		["debt", "Dług / PKB"], ["rate", "Stopa NBP"], ["eur", "EUR/PLN"], ["y10", "Obligacje 10L"],
+		["debt", "Dług / PKB"], ["rate", "Stopa " + String(Game.db.country.currency.bank)],
+		[ "eur", String(Game.db.country.currency.fx_label)], ["y10", "Obligacje 10L"],
 		["support", "Poparcie rządu"], ["election", "Do wyborów"],
 	]
 	for k in kpis:
@@ -202,7 +216,8 @@ func _update_kpis() -> void:
 			Style.pct(e.growth), Style.bln(e.gdp_nom, 0), Style.signed(c.C, 2), Style.signed(c.I, 2), Style.signed(c.G, 2), Style.signed(c.NX, 2)])
 	var p: Dictionary = e.infl_parts
 	_set_kpi("infl", Style.pct(e.infl_yoy), _arrow(e.infl_yoy - prev.infl), _dcol(e.infl_yoy - prev.infl, true),
-		"Inflacja CPI rok do roku. Cel NBP: 2,5%% (±1 pkt)\n\nSkładniki (pkt proc.):\n  oczekiwania ludzi  %s\n  popyt  %s\n  płace ponad wydajność  %s\n  import i kurs  %s\n  podatki (VAT, akcyza)  %s" % [
+		"Inflacja CPI rok do roku. Cel %s: %s\n\nSkładniki (pkt proc.):\n  oczekiwania ludzi  %s\n  popyt  %s\n  płace ponad wydajność  %s\n  import i kurs  %s\n  podatki (VAT, akcyza)  %s" % [
+			sim.country.currency.bank, Style.pct(sim.target_inflation()),
 			Style.num(p.expect, 2), Style.signed(p.demand, 2), Style.signed(p.wages, 2), Style.signed(p.imports, 2), Style.signed(p.taxes, 2)],
 		Style.BAD if e.infl_yoy > 3.5 else (Style.WARN if e.infl_yoy > 3.0 else Style.TEXT))
 	_set_kpi("unemp", Style.pct(e.unemp), _arrow(e.unemp - prev.unemp), _dcol(e.unemp - prev.unemp, true),
@@ -214,19 +229,27 @@ func _update_kpis() -> void:
 		Style.BAD if bal < -3.0 else (Style.WARN if bal < -1.5 else (Style.GOOD if bal >= 0.0 else Style.TEXT)))
 	var dp: float = sim.debt_to_gdp()
 	_set_kpi("debt", Style.pct(dp), _arrow(dp - prev.debt_pct), _dcol(dp - prev.debt_pct, true),
-		"Dług publiczny (definicja UE): %s\nLimit w Konstytucji: 60%% PKB\nŚrednie oprocentowanie długu: %s\nOdsetki rocznie: %s" % [
-			Style.bln(e.debt, 0), Style.pct(e.debt_cost, 2), Style.bln(sim.interest)],
-		Style.BAD if dp > 55.0 else Style.TEXT)
-	_set_kpi("rate", Style.pct(e.rate, 2), "", Style.TEXT_DIM,
-		"Stopa referencyjna NBP. Ustala ją Rada Polityki Pieniężnej co miesiąc, patrząc na inflację i koniunkturę.")
-	_set_kpi("eur", Style.num(e.eur, 3), _arrow(e.eur - prev.eur, 3), _dcol(e.eur - prev.eur, true),
-		"Kurs euro w złotych. USD/PLN: %s\nSłabszy złoty pomaga eksportowi, ale droży import i podnosi inflację." % Style.num(e.usd, 3))
+		"Dług publiczny (definicja UE): %s\n%s\nŚrednie oprocentowanie długu: %s\nOdsetki rocznie: %s" % [
+			Style.bln(e.debt, 0), sim.country.debt_limit.text, Style.pct(e.debt_cost, 2), Style.bln(sim.interest)],
+		Style.BAD if dp > float(sim.country.debt_limit.pct) - 5.0 else Style.TEXT)
+	var cur: Dictionary = sim.country.currency
+	if sim.euro:
+		_set_kpi("rate", Style.pct(e.rate, 2), "", Style.TEXT_DIM,
+			"Stopa %s (%s). Kraj jest w strefie euro: stopy ustala EBC dla całej strefy,\nwięc rząd nie ma własnej polityki pieniężnej ani kursu. Zostaje budżet." % [cur.bank, cur.bank_full])
+		var eu: float = 1.0 / e.eurusd
+		_set_kpi("eur", Style.num(eu, 3), "", Style.TEXT_DIM,
+			"Kurs euro w dolarach. Kraj płaci w euro, więc kurs zależy od całej strefy, nie od rządu.")
+	else:
+		_set_kpi("rate", Style.pct(e.rate, 2), "", Style.TEXT_DIM,
+			"Stopa referencyjna %s. Ustala ją %s co miesiąc, patrząc na inflację i koniunkturę." % [cur.bank, cur.council_full])
+		_set_kpi("eur", Style.num(e.eur, 3), _arrow(e.eur - prev.eur, 3), _dcol(e.eur - prev.eur, true),
+			"Kurs euro w walucie kraju. USD: %s\nSłabsza waluta pomaga eksportowi, ale droży import i podnosi inflację." % Style.num(e.usd, 3))
 	_set_kpi("y10", Style.pct(e.y10, 2), "", Style.TEXT_DIM,
 		"Rentowność obligacji 10-letnich: tyle rynek chce za pożyczanie państwu.\nRating: %s" % sim.RATINGS[e.rating])
 	if sim.pol.formed:
 		var sp: float = sim.pol.support
-		var tip := "Poparcie dla partii rządzących (wynik w 2019: 43,6%%)\nRząd ma %s miejsc w parlamencie (potrzeba %s), większość: %s\n" % [
-			Politics.pct(Politics.coalition_share(sim)), Politics.pct(Politics.majority_pct(sim)), "tak" if Politics.has_majority(sim) else "NIE"]
+		var tip := "Poparcie dla partii rządzących (wynik twojej partii w wyborach: %s)\nRząd ma %s miejsc w parlamencie (potrzeba %s), większość: %s\n" % [
+			Politics.pct(Politics.base_support(sim)), Politics.pct(Politics.coalition_share(sim)), Politics.pct(Politics.majority_pct(sim)), "tak" if Politics.has_majority(sim) else "NIE"]
 		for k in sim.pol.support_parts:
 			tip += "\n  %s  %s pkt" % [k, Style.signed(float(sim.pol.support_parts[k]), 1)]
 		_set_kpi("support", Style.pct(sp), "", Style.TEXT_DIM, tip,
@@ -234,16 +257,17 @@ func _update_kpis() -> void:
 	else:
 		_set_kpi("support", "—", "", Style.TEXT_DIM, "Najpierw zaprzysięż rząd.", Style.TEXT_DIM)
 	var days_left := _days_to_election(sim)
-	_set_kpi("election", "%d dni" % days_left, "", Style.TEXT_DIM, "Następne wybory parlamentarne: jesień 2023 (kadencja 4 lata).", Style.TEXT_DIM)
+	var con: Dictionary = sim.country.constitution
+	_set_kpi("election", "%d dni" % days_left, "", Style.TEXT_DIM, "Następne wybory parlamentarne: %s (kadencja %d lata)." % [con.next_election.text, int(con.term_years)], Style.TEXT_DIM)
 
 
 func _days_to_election(sim) -> int:
-	# Wybory jesienią 2023 (przyjmujemy 15 października 2023).
+	var ne: Dictionary = sim.country.constitution.next_election
 	var d := 0
 	var y: int = sim.date.y
 	var m: int = sim.date.m
 	var dd: int = sim.date.d
-	while not (y == 2023 and m == 10 and dd == 15) and d < 4000:
+	while not (y == int(ne.y) and m == int(ne.m) and dd == int(ne.d)) and d < 4000:
 		dd += 1
 		if dd > Cal.days_in_month(y, m):
 			dd = 1
@@ -396,25 +420,25 @@ func _on_province_selected(id: String) -> void:
 	close.custom_minimum_size = Vector2(28, 28)
 	close.pressed.connect(func(): map.select(""))
 	head.add_child(close)
-	if info.country != "POL":
+	if info.country != Game.country_id:
 		var c: Dictionary = map.countries.get(info.country, {})
-		t.add_child(Style.label(String(info.name), 20, Style.ACCENT, true))
-		t.add_child(Style.label("Państwo", 12, Style.TEXT_DIM))
+		t.add_child(Style.label(String(c.get("name", info.name)), 20, Style.ACCENT, true))
+		t.add_child(Style.label("Państwo" if String(c.get("name", "")) == String(info.name) else "Państwo · region: " + String(info.name), 12, Style.TEXT_DIM))
 		if not c.is_empty():
 			_prov_box.add_child(_row("Ludność (szac.)", Style.num(float(c.pop) / 1e6, 1) + " mln"))
 		_prov_box.add_child(Style.label("Gospodarki i polityka innych krajów pojawią się w kolejnych wersjach.", 12, Style.TEXT_DIM))
 		return
 	var pr: Dictionary = sim.province(id)
-	t.add_child(Style.label(String(pr.name).capitalize(), 20, Style.ACCENT, true))
-	t.add_child(Style.label("województwo " + String(pr.name), 12, Style.TEXT_DIM))
+	t.add_child(Style.label(String(pr.name).capitalize() if Game.country_id == "POL" else String(pr.name), 20, Style.ACCENT, true))
+	t.add_child(Style.label(String(sim.country.region.one) + " " + String(pr.name), 12, Style.TEXT_DIM))
 	var gdp: float = pr.gdp_real * sim.e.price
 	_prov_box.add_child(_row("Ludność", Style.num(pr.pop, 2) + " mln"))
 	_prov_box.add_child(_row("PKB regionu", Style.bln(gdp, 1) + " (" + Style.pct(100.0 * pr.gdp_real / sim.e.gdp_real) + " kraju)"))
-	_prov_box.add_child(_row("PKB na osobę", Style.num(sim.province_gdp_pc(pr), 1) + " tys. zł"))
+	_prov_box.add_child(_row("PKB na osobę", Style.num(sim.province_gdp_pc(pr), 1) + " tys. " + sim.cur()))
 	var du: float = pr.unemp - pr.unemp0
 	_prov_box.add_child(_row("Bezrobocie", Style.pct(pr.unemp) + "  (" + Style.signed(du, 1, " od startu") + ")",
 		Style.scale_color((pr.unemp - 2.5) / 7.0)))
-	_prov_box.add_child(_row("Przeciętna płaca", Style.num(sim.e.avg_wage * pr.wage_rel, 0) + " zł"))
+	_prov_box.add_child(_row("Przeciętna płaca", Style.num(sim.e.avg_wage * pr.wage_rel, 0) + " " + sim.cur()))
 	_prov_box.add_child(HSeparator.new())
 	_prov_box.add_child(Style.label("SPECJALIZACJA", 12, Style.TEXT_DIM, true))
 	var tags := HFlowContainer.new()
@@ -543,8 +567,11 @@ class _ShareBar extends Control:
 		draw_rect(Rect2(Vector2.ZERO, Vector2(size.x * clampf(value / 0.35, 0.0, 1.0), size.y)), color)
 
 
+## Flaga z poziomych pasów (kolory z danych kraju).
 class _Flag extends Control:
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, Vector2(size.x, size.y / 2.0)), Color(0.96, 0.96, 0.96))
-		draw_rect(Rect2(Vector2(0, size.y / 2.0), Vector2(size.x, size.y / 2.0)), Color(0.86, 0.08, 0.24))
+		var cols: Array = Game.db.country.flag
+		var h: float = size.y / float(cols.size())
+		for i in range(cols.size()):
+			draw_rect(Rect2(Vector2(0, h * i), Vector2(size.x, h)), Color(String(cols[i])))
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.4), false, 1.0)

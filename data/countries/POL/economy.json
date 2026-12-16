@@ -6,9 +6,10 @@
   "population": 38.383,
   "cpi": 3.4,
   "cpi_target": 2.5,
-  "nbp_rate": 1.5,
-  "eur_pln": 4.2585,
-  "usd_pln": 3.7977,
+  "policy_rate": 1.5,
+  "fx_eur": 4.2585,
+  "fx_usd": 3.7977,
+  "term_premium": 0.65,
   "bond_10y": 2.15,
   "debt": 1045.0,
   "debt_avg_cost": 3.0,
@@ -26,7 +27,15 @@
   "rating": "A-",
   "foreign_growth": 1.3,
   "oil_usd": 66.0,
-  "gas_eur_mwh": 12.0
+  "gas_eur_mwh": 12.0,
+  "wage_growth": 6.5,
+  "children": 6.9,
+  "trend": {
+   "productivity": 2.5,
+   "u_nat": 5.5,
+   "export_gain": 5.0,
+   "labour_force": -0.25
+  }
  },
  "sectors": [
   {

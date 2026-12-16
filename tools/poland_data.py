@@ -1,4 +1,4 @@
-"""Buduje data/poland_2020.json: stan Polski na 1 stycznia 2020.
+"""Buduje data/countries/POL/economy.json: stan Polski na 1 stycznia 2020.
 
 Liczby krajowe i wojewódzkie są przybliżeniami danych GUS, NBP, MF i Eurostatu
 za 2019 rok (stan na koniec 2019 lub cały rok 2019). Do dokładnej weryfikacji
@@ -8,7 +8,8 @@ Podział produkcji województw na sektory jest szacunkiem: krajowa struktura
 wartości dodanej razy mnożniki specjalizacji regionu, dopasowana metodą RAS tak,
 żeby sumy województw zgadzały się z PKB regionów, a sumy sektorów ze strukturą kraju.
 
-Użycie: python poland_data.py ../data/poland_2020.json
+Użycie: python poland_data.py ../data/countries/POL/economy.json
+Funkcja build() służy też innym krajom (np. germany_data.py).
 """
 import json
 import sys
@@ -63,8 +64,9 @@ MACRO = {
     'gdp': GDP_2019, 'gdp_growth': 4.5, 'population': POP,
     'cpi': 3.4,                 # inflacja CPI r/r, grudzień 2019
     'cpi_target': 2.5,
-    'nbp_rate': 1.50,           # stopa referencyjna NBP
-    'eur_pln': 4.2585, 'usd_pln': 3.7977,   # kursy średnie NBP 31.12.2019
+    'policy_rate': 1.50,        # stopa referencyjna NBP
+    'fx_eur': 4.2585, 'fx_usd': 3.7977,     # kursy średnie NBP 31.12.2019 (zł za 1 EUR, 1 USD)
+    'term_premium': 0.65,       # o ile 10-letnie obligacje są zwykle ponad stopę banku centralnego
     'bond_10y': 2.15,           # rentowność 10-letnich obligacji, koniec 2019
     'debt': 1045.0,             # dług sektora instytucji rządowych i samorządowych (def. UE), mld zł
     'debt_avg_cost': 3.0,       # średni koszt obsługi długu, %
@@ -78,6 +80,11 @@ MACRO = {
     'rating': 'A-',
     'foreign_growth': 1.3,      # wzrost popytu w strefie euro, %
     'oil_usd': 66.0, 'gas_eur_mwh': 12.0,
+    'wage_growth': 6.5,         # wzrost płac nominalnych (tempo z końca 2019), %
+    'children': 6.9,            # mln dzieci (do ulgi na dziecko)
+    # Trendy długookresowe: wydajność (doganianie), bezrobocie naturalne, zyskiwanie udziałów
+    # w eksporcie, zmiana liczby osób aktywnych (demografia).
+    'trend': {'productivity': 2.5, 'u_nat': 5.5, 'export_gain': 5.0, 'labour_force': -0.25},
 }
 
 
@@ -94,8 +101,9 @@ def ras(base, row_t, col_t, it=200):
     return m
 
 
-def main():
-    out_path = sys.argv[1]
+def build(out_path, SECTORS, PROVINCES, MACRO, note):
+    GDP_2019 = MACRO['gdp']
+    POP = MACRO['population']
     sec_ids = [s[0] for s in SECTORS]
     gva_tot = sum(s[2] for s in SECTORS)
     sec_share = [s[2] / gva_tot for s in SECTORS]
@@ -128,7 +136,7 @@ def main():
         employed_tot += employed
     unemp_nat = 100 * (1 - employed_tot / lf_tot)
     out = {
-        'note': 'Przybliżony stan Polski na 1 stycznia 2020 (dane za 2019). Mld zł rocznie, tys. osób, mln mieszkańców.',
+        'note': note,
         'macro': MACRO,
         'sectors': [{'id': s[0], 'name': s[1], 'demand': s[4]} for s in SECTORS],
         'provinces': provinces,
@@ -138,6 +146,11 @@ def main():
     for i, p in enumerate(pids):
         top = sorted(range(len(sec_ids)), key=lambda j: -m[i][j] / (GDP_2019 * sec_share[j]) * GDP_2019 / prov_gdp[i])[:3]
         print(p, round(prov_gdp[i]), [sec_ids[j] for j in top])
+
+
+def main():
+    build(sys.argv[1], SECTORS, PROVINCES, MACRO,
+          'Przybliżony stan Polski na 1 stycznia 2020 (dane za 2019). Mld zł rocznie, tys. osób, mln mieszkańców.')
 
 
 if __name__ == '__main__':
